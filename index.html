@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Veille des députés normands — Prototype v1</title>
+<title>Veille des députés normands</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
 <style>
 /* required styles */
 
@@ -680,25 +680,41 @@ svg.leaflet-image-layer.leaflet-interactive path {
 //# sourceMappingURL=leaflet.js.map
 </script>
 <style>
+  /* Police de la marque ici / France Télévisions. Sa licence (Lineto) interdit
+     de la stocker sur un serveur public : la page ne l'héberge donc pas et
+     l'utilise seulement si elle est installée sur le poste du lecteur
+     (postes France Télévisions). Ailleurs, repli sur Figtree (Google Fonts).
+     Seules les graisses Bold et Black sont utilisées, pour les titres : sans
+     le Regular, le navigateur mettrait tout le texte courant en gras. Le
+     texte courant est donc en Figtree, très proche. */
+  @font-face{font-family:'FranceTV Brown';font-weight:500 700;font-style:normal;src:local('FranceTVBrown-Bold'),local('FranceTV Brown Bold');}
+  @font-face{font-family:'FranceTV Brown';font-weight:800 900;font-style:normal;src:local('FranceTVBrown-Black'),local('FranceTV Brown Black');}
+
+  /* Couleurs ici Normandie (relevées sur le logo) : bleu #0063F3, bleu foncé
+     #001ED3, noir. Les couleurs de sens (Pour / Contre / Abstention, groupes
+     politiques) restent indépendantes de la marque. */
   :root{
-    --marine:#152238;
-    --marine-2:#1f3654;
-    --parchment:#f4efe4;
-    --parchment-2:#eae2d0;
-    --ochre:#b8862e;
-    --ochre-2:#8f6a24;
-    --red:#8a2e2e;
-    --ink:#241f16;
-    --ink-soft:#5b5648;
-    --line:#d8cfb8;
-    --white:#fffdf8;
+    --marine:#000000;
+    --marine-2:#001ED3;
+    --parchment:#F3F5F9;
+    --parchment-2:#E4E9F2;
+    --ochre:#0063F3;
+    --ochre-2:#001ED3;
+    --red:#C62828;
+    --ink:#0B0B0F;
+    --ink-soft:#545B69;
+    --line:#D9DFEA;
+    --white:#FFFFFF;
+    --abstention:#A86F0A;
+    --font:'Figtree', 'Helvetica Neue', Arial, sans-serif;
+    --font-titre:'FranceTV Brown', 'Figtree', 'Helvetica Neue', Arial, sans-serif;
   }
   *{box-sizing:border-box;}
   body{
     margin:0;
     background:var(--parchment);
     color:var(--ink);
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:var(--font);
     line-height:1.5;
   }
   .dev-warning{
@@ -710,14 +726,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
   .dev-warning a{color:var(--white);font-weight:600;}
   .masthead{
-    background:var(--marine);
-    color:var(--parchment);
-    padding:36px 24px 28px;
-    border-bottom:6px solid var(--ochre);
+    background:var(--white);
+    color:var(--ink);
+    padding:28px 24px 26px;
+    border-bottom:4px solid var(--ochre);
   }
   .masthead-inner{max-width:1100px;margin:0 auto;}
   .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     letter-spacing:.12em;
     text-transform:uppercase;
     font-size:12px;
@@ -725,15 +741,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
     margin:0 0 10px;
   }
   h1{
-    font-family:'Fraunces', serif;
-    font-weight:600;
+    font-family:var(--font-titre);
+    font-weight:900;
     font-size:clamp(28px, 4vw, 44px);
     margin:0 0 10px;
     letter-spacing:-.01em;
   }
   .masthead p{
     max-width:680px;
-    color:#cfd6e2;
+    color:var(--ink-soft);
     margin:0;
     font-size:15px;
   }
@@ -741,11 +757,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
     max-width:1100px;
     margin:22px auto 0;
     padding:16px 20px;
-    background:rgba(184,134,46,.14);
-    border:1px solid rgba(184,134,46,.4);
+    background:rgba(0,99,243,.08);
+    border:1px solid rgba(0,99,243,.3);
     border-radius:6px;
     font-size:13.5px;
-    color:#f0e6d0;
+    color:var(--ink);
   }
   .scope-banner b{color:var(--ochre);}
   main{max-width:1100px;margin:0 auto;padding:32px 24px 80px;}
@@ -770,14 +786,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border:1px solid var(--line);
     border-radius:5px;
     background:var(--white);
-    font-family:'IBM Plex Sans',sans-serif;
+    font-family:var(--font);
     font-size:14px;
     color:var(--ink);
   }
   .search input:focus{outline:2px solid var(--ochre);outline-offset:1px;}
   .dept-filters{display:flex;flex-wrap:wrap;gap:6px;}
   .dept-btn{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:12px;
     padding:7px 11px;
     border-radius:20px;
@@ -796,7 +812,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .dept-group{margin-bottom:36px;}
   .dept-title{
-    font-family:'Fraunces', serif;
+    font-family:var(--font-titre);font-weight:700;
     font-size:22px;
     font-weight:600;
     color:var(--marine);
@@ -808,7 +824,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border-bottom:2px solid var(--marine);
   }
   .dept-title .count{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:12px;
     color:var(--ink-soft);
     font-weight:400;
@@ -847,14 +863,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
     min-width:0;
   }
   .card-name{
-    font-family:'Fraunces', serif;
+    font-family:var(--font-titre);font-weight:700;
     font-size:17px;
     font-weight:600;
     margin:0;
     color:var(--ink);
   }
   .card-circo{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:11.5px;
     color:var(--ochre-2);
     text-transform:uppercase;
@@ -865,7 +881,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     align-items:center;
     gap:5px;
     font-size:11px;
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:var(--font);
     padding:2px 9px 2px 7px;
     border-radius:10px;
     margin-top:4px;
@@ -892,7 +908,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
   .card-links a:hover{
     border-left-color:var(--ochre);
-    color:var(--red);
+    color:var(--ochre);
   }
 
   .qe-block{
@@ -901,7 +917,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border-top:1px dashed var(--line);
   }
   .qe-label{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:10.5px;
     text-transform:uppercase;
     letter-spacing:.05em;
@@ -917,9 +933,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border-bottom:1px solid var(--parchment-2);
   }
   .qe-item:last-of-type{border-bottom:none;}
-  .qe-item:hover .qe-titre{color:var(--red);}
+  .qe-item:hover .qe-titre{color:var(--ochre);}
   .qe-date{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:10.5px;
     color:var(--ochre-2);
     margin-right:6px;
@@ -928,14 +944,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .qe-statut{
     display:inline-block;
     font-size:10px;
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     margin-left:4px;
     color:var(--ink-soft);
   }
   .qe-statut-badge{
     display:inline-block;
     font-size:10px;
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-weight:600;
     margin-left:6px;
     padding:1px 7px;
@@ -953,7 +969,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     margin-top:10px;
   }
   .status-btn{
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:var(--font);
     font-size:12px;
     font-weight:500;
     padding:5px 12px;
@@ -982,7 +998,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     min-width:0;
   }
   .assiduite-name{
-    font-family:'Fraunces', serif;
+    font-family:var(--font-titre);font-weight:700;
     font-size:14.5px;
     font-weight:600;
     color:var(--ink);
@@ -991,7 +1007,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     text-overflow:ellipsis;
   }
   .assiduite-meta{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:10.5px;
     color:var(--ink-soft);
   }
@@ -1010,14 +1026,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
     box-shadow:inset 0 0 0 9999px rgba(0,0,0,.06);
   }
   .assiduite-value{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:12.5px;
     font-weight:600;
     color:var(--ink);
     text-align:right;
   }
   .assiduite-na{
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:var(--font);
     font-size:11.5px;
     color:var(--ink-soft);
     font-style:italic;
@@ -1027,7 +1043,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .qe-pos-abs{color:var(--ochre-2);font-weight:600;}
   .qe-conforme{
     font-size:9.5px;
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     padding:1px 5px;
     border-radius:8px;
     margin-left:4px;
@@ -1044,11 +1060,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
     display:inline-block;
     margin-top:6px;
     font-size:11.5px;
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     color:var(--marine-2);
     text-decoration:none;
   }
-  .qe-more:hover{color:var(--red);}
+  .qe-more:hover{color:var(--ochre);}
 
   #circoMap{
     width:100%;
@@ -1060,7 +1076,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     font-size:12.5px;
     color:var(--ink-soft);
     margin:10px 0 18px;
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:var(--font);
   }
   .map-toolbar{
     display:flex;
@@ -1069,7 +1085,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
   .embed-btn{
     flex:0 0 auto;
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:var(--font);
     font-size:12.5px;
     font-weight:600;
     padding:6px 13px;
@@ -1109,7 +1125,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     margin-bottom:8px;
   }
   .embed-modal-title{
-    font-family:'Fraunces', serif;
+    font-family:var(--font-titre);font-weight:700;
     font-size:18px;
     font-weight:600;
     color:var(--ink);
@@ -1124,7 +1140,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     line-height:1;
     padding:2px;
   }
-  .embed-modal-close:hover{color:var(--red);}
+  .embed-modal-close:hover{color:var(--ochre);}
   .embed-modal-text{
     font-size:13px;
     color:var(--ink-soft);
@@ -1135,7 +1151,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     background:var(--parchment-2);
     padding:1px 5px;
     border-radius:3px;
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:12px;
   }
   .embed-modal-warning{
@@ -1150,7 +1166,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
   .embed-code{
     width:100%;
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:12px;
     color:var(--ink);
     background:var(--parchment);
@@ -1167,7 +1183,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     margin-top:12px;
   }
   .embed-copy-btn{
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:var(--font);
     font-size:13px;
     font-weight:600;
     padding:8px 16px;
@@ -1194,7 +1210,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border:1px solid var(--line);
     border-radius:4px;
     padding:1px 6px;
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:var(--font);
     font-size:11.5px;
     font-weight:600;
     color:var(--ink);
@@ -1203,19 +1219,19 @@ svg.leaflet-image-layer.leaflet-interactive path {
     box-shadow:0 1px 3px rgba(0,0,0,.15);
   }
   .map-popup{
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:var(--font);
     font-size:13px;
     min-width:180px;
   }
   .map-popup .mp-name{
-    font-family:'Fraunces', serif;
+    font-family:var(--font-titre);font-weight:700;
     font-size:15px;
     font-weight:600;
     color:var(--ink);
     margin:0 0 2px;
   }
   .map-popup .mp-circo{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:11px;
     color:var(--ochre-2);
     text-transform:uppercase;
@@ -1236,7 +1252,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     color:var(--ink-soft);
   }
   .legend h2{
-    font-family:'Fraunces', serif;
+    font-family:var(--font-titre);font-weight:700;
     font-size:19px;
     color:var(--marine);
     margin-bottom:10px;
@@ -1248,7 +1264,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border:1px solid var(--line);
     vertical-align:top;
   }
-  .legend th{background:var(--parchment-2);font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;}
+  .legend th{background:var(--parchment-2);font-family:var(--font);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;}
   .empty{
     padding:40px 0;
     text-align:center;
@@ -1263,7 +1279,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     margin-bottom:22px;
   }
   .view-tab{
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:var(--font);
     font-size:13px;
     font-weight:500;
     padding:9px 16px;
@@ -1275,7 +1291,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     cursor:pointer;
     transition:.15s;
   }
-  .view-tab:hover{color:var(--ink);background:#f0ead9;}
+  .view-tab:hover{color:var(--ink);background:#E9EFFB;}
   .view-tab.active{
     background:var(--white);
     color:var(--marine);
@@ -1295,9 +1311,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
     text-decoration:none;
     color:inherit;
   }
-  .chrono-row:hover{background:rgba(184,134,46,.06);}
+  .chrono-row:hover{background:rgba(0,99,243,.05);}
   .chrono-date{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:11.5px;
     color:var(--ochre-2);
     white-space:nowrap;
@@ -1310,7 +1326,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     color:var(--ink);
     line-height:1.4;
   }
-  .chrono-row:hover .chrono-titre{color:var(--red);}
+  .chrono-row:hover .chrono-titre{color:var(--ochre);}
   .chrono-meta{
     margin-top:5px;
     display:flex;
@@ -1319,14 +1335,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
     flex-wrap:wrap;
   }
   .chrono-depute{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:11px;
     color:var(--marine-2);
   }
   .une-intro{margin:0 0 4px;color:var(--ink-soft);font-size:13.5px;max-width:70ch;}
   .une-section{margin-top:30px;}
   .une-section h2{
-    font-family:'Fraunces', serif;
+    font-family:var(--font-titre);font-weight:700;
     font-size:21px;
     color:var(--marine);
     margin:0;
@@ -1336,14 +1352,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
     text-wrap:balance;
   }
   .une-count{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:12px;
     font-weight:500;
     color:var(--ochre-2);
   }
   .une-why{margin:4px 0 6px;color:var(--ink-soft);font-size:13px;}
   .une-sub{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:11px;
     text-transform:uppercase;
     letter-spacing:.06em;
@@ -1351,22 +1367,22 @@ svg.leaflet-image-layer.leaflet-interactive path {
     margin:18px 0 0;
   }
   .une-details summary{cursor:pointer;padding:6px 0;}
-  .une-details summary:hover{color:var(--red);}
+  .une-details summary:hover{color:var(--ochre);}
   .une-empty{padding:12px 0;color:var(--ink-soft);font-size:13.5px;border-bottom:1px solid var(--line);}
   .une-chip{
     display:inline-block;
     font-size:10.5px;
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-weight:600;
     padding:1px 7px;
     border-radius:8px;
-    background:#f3e3c3;
-    color:#7a5518;
+    background:#E3EDFE;
+    color:#001ED3;
   }
   .une-chip-type{background:var(--parchment-2);color:var(--ink-soft);}
   .une-pos-Pour{color:#2f6b3a;font-weight:600;}
   .une-pos-Contre{color:var(--red);font-weight:600;}
-  .une-pos-Abstention{color:var(--ochre-2);font-weight:600;}
+  .une-pos-Abstention{color:var(--abstention);font-weight:600;}
   .une-votes{font-size:13px;line-height:1.55;margin-top:4px;color:var(--ink);}
   .chrono-empty{
     padding:50px 0;
@@ -1398,10 +1414,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     line-height:1.4;
     max-width:640px;
   }
-  .vote-card-objet:hover{color:var(--red);}
+  .vote-card-objet:hover{color:var(--ochre);}
   .vote-card-resultat{
     display:inline-block;
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:10.5px;
     text-transform:uppercase;
     letter-spacing:.03em;
@@ -1409,7 +1425,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     margin-top:6px;
   }
   .vote-csv-btn{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:11.5px;
     padding:6px 12px;
     border-radius:5px;
@@ -1420,7 +1436,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     white-space:nowrap;
     transition:.15s;
   }
-  .vote-csv-btn:hover{border-color:var(--ochre);color:var(--red);}
+  .vote-csv-btn:hover{border-color:var(--ochre);color:var(--ochre);}
 
   .vote-bar{
     display:flex;
@@ -1433,12 +1449,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .vote-bar-seg{height:100%;}
   .vote-bar-pour{background:#2f6b3a;}
   .vote-bar-contre{background:#8a2e2e;}
-  .vote-bar-abs{background:#b8862e;}
+  .vote-bar-abs{background:var(--abstention);}
   .vote-bar-legend{
     display:flex;
     gap:16px;
     margin-top:6px;
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:10.5px;
     color:var(--ink-soft);
   }
@@ -1459,7 +1475,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
   .vote-pos-group:last-child{margin-bottom:0;}
   .vote-pos-heading{
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
     font-size:11.5px;
     text-transform:uppercase;
     letter-spacing:.04em;
@@ -1487,7 +1503,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     padding:24px;
     font-size:12px;
     color:var(--ink-soft);
-    font-family:'IBM Plex Mono', monospace;
+    font-family:var(--font);font-variant-numeric:tabular-nums;
   }
 </style>
 </head>
@@ -20574,7 +20590,7 @@ function renderVotesGrouped(){
         <div class="vote-bar-legend">
           <span><span class="dot" style="background:#2f6b3a"></span>Pour (${counts.Pour})</span>
           <span><span class="dot" style="background:#8a2e2e"></span>Contre (${counts.Contre})</span>
-          <span><span class="dot" style="background:#b8862e"></span>Abstention (${counts.Abstention})</span>
+          <span><span class="dot" style="background:var(--abstention)"></span>Abstention (${counts.Abstention})</span>
         </div>
         <div class="vote-deputes">${deputeRows}</div>
       </div>`;

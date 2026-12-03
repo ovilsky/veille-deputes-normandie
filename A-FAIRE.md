@@ -17,3 +17,4 @@
 - [x] Assiduité : correspondance par identifiant AN vérifiée (run du 03/12) — les 9 absents ne figurent pas du tout dans le flux NosDéputés.fr, ce n'est pas un problème de correspondance — 03/12
 - [x] Onglet « À la une » (premier onglet) : sujets normands, rapporteurs, réponses du gouvernement, votes à rebours du groupe, votes finaux — filtres zone (Basse/Haute-Normandie) et période — 03/12
 - [x] Assiduité : les 9 députés absents de NosDéputés.fr affichés « Non suivi par NosDéputés.fr », avec note explicative et lien vers leur fiche AN — 03/12
+- [x] Page et mail aux couleurs ici Normandie (sans logo pour l'instant, bleu #0063F3 / #001ED3, titres en FranceTV Brown si installée sur le poste — police non hébergée, sa licence l'interdit) — 03/12
