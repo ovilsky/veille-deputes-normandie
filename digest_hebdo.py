@@ -157,9 +157,13 @@ def objet_court(objet):
 
 # ---------- Rendu HTML (compatible messageries) ----------
 
-C = {"marine": "#152238", "ocre": "#b8862e", "rouge": "#8a2e2e", "encre": "#241f16",
-     "gris": "#5b5648", "ligne": "#d8cfb8", "fond": "#f4efe4", "blanc": "#ffffff",
-     "pour": "#2e6b3a", "contre": "#8a2e2e", "abst": "#8f6a24"}
+# Couleurs ici Normandie (bleu #0063F3, bleu foncé #001ED3, noir) ; Pour /
+# Contre / Abstention gardent des couleurs de sens, indépendantes de la marque.
+C = {"marine": "#001ED3", "ocre": "#0063F3", "noir": "#000000", "rouge": "#C62828", "encre": "#0B0B0F",
+     "gris": "#545B69", "ligne": "#D9DFEA", "fond": "#F3F5F9", "blanc": "#ffffff",
+     "pour": "#2e6b3a", "contre": "#C62828", "abst": "#A86F0A"}
+LOGO_URL = DASHBOARD_URL + "logo-ici-normandie.png"
+POLICE = "'FranceTV Brown',Arial,Helvetica,sans-serif"
 POS_COUL = {"Pour": C["pour"], "Contre": C["contre"], "Abstention": C["abst"]}
 e = html.escape
 
@@ -179,7 +183,7 @@ def section(titre, intro, items_html):
                   for i in items_html)
     intro_html = f'<p style="margin:2px 0 6px;color:{C["gris"]};font-size:13px;">{intro}</p>' if intro else ""
     return (f'<tr><td style="padding:22px 28px 4px;">'
-            f'<h2 style="margin:0;font-family:Georgia,serif;font-size:19px;color:{C["marine"]};'
+            f'<h2 style="margin:0;font-family:{POLICE};font-weight:bold;font-size:19px;color:{C["noir"]};'
             f'border-left:4px solid {C["ocre"]};padding-left:10px;">{titre}</h2>{intro_html}'
             f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0">{lis}</table></td></tr>')
 
@@ -229,7 +233,7 @@ def rendre(edition, deps, out, debut, fin, details_scrutins):
     # 3. Questions écrites de la semaine
     questions_html = [f'{qui(v)} — « {e(q["titre"])} » '
                       f'<span style="color:{C["gris"]};">({e(q["rubrique"] or "")})</span> {lien(q["url"], "→")}'
-                      + (' <span style="background:#f3e3c3;padding:1px 5px;font-size:12px;">sujet normand</span>' if est_normand(q["titre"]) else "")
+                      + (' <span style="background:#E3EDFE;color:#001ED3;padding:1px 5px;font-size:12px;">sujet normand</span>' if est_normand(q["titre"]) else "")
                       for v, q, d in sorted(out["questions"], key=lambda t: t[2], reverse=True)]
 
     # 4. Textes et rapports
@@ -263,15 +267,16 @@ def rendre(edition, deps, out, debut, fin, details_scrutins):
 <body style="margin:0;padding:0;background:{C["fond"]};">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{C["fond"]};"><tr><td align="center" style="padding:16px 8px;">
 <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:{C["blanc"]};font-family:Arial,Helvetica,sans-serif;color:{C["encre"]};">
-<tr><td style="background:{C["marine"]};padding:22px 28px;border-bottom:5px solid {C["ocre"]};">
-  <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:{C["ocre"]};">Veille parlementaire · {e(edition["titre"])}</div>
-  <div style="font-family:Georgia,serif;font-size:26px;color:#f4efe4;margin-top:6px;">La semaine de vos députés</div>
-  <div style="font-size:14px;color:#c9c2b2;margin-top:6px;">Du {fmt_date(debut)} au {fmt_date(fin)} {fin.year} · {len(deps)} députés · {e(zone)}</div>
+<tr><td style="background:{C["blanc"]};padding:22px 28px;border-bottom:4px solid {C["ocre"]};">
+  <img src="{LOGO_URL}" alt="ici Normandie" height="36" style="display:block;height:36px;width:auto;border:0;margin:0 0 14px;">
+  <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:{C["marine"]};">Veille parlementaire · {e(edition["titre"])}</div>
+  <div style="font-family:{POLICE};font-weight:900;font-size:26px;color:{C["noir"]};margin-top:6px;">La semaine de vos députés</div>
+  <div style="font-size:14px;color:{C["gris"]};margin-top:6px;">Du {fmt_date(debut)} au {fmt_date(fin)} {fin.year} · {len(deps)} députés · {e(zone)}</div>
 </td></tr>
 {corps}
 <tr><td style="padding:14px 28px 4px;font-size:13px;color:{C["gris"]};">{contre_note}</td></tr>
 <tr><td style="padding:18px 28px 24px;">
-  <a href="{DASHBOARD_URL}" style="display:inline-block;background:{C["marine"]};color:#ffffff;text-decoration:none;padding:10px 18px;font-size:14px;">Ouvrir l’outil de veille complet</a>
+  <a href="{DASHBOARD_URL}" style="display:inline-block;background:{C["noir"]};color:#ffffff;text-decoration:none;padding:10px 18px;font-size:14px;">Ouvrir l’outil de veille complet</a>
 </td></tr>
 <tr><td style="background:#f8f4ea;padding:14px 28px;font-size:12px;color:{C["gris"]};line-height:1.5;">
   Données : Assemblée nationale (assemblee-nationale.fr), extraites automatiquement. Outil en cours de développement : vérifiez les informations avant publication via les liens fournis.
