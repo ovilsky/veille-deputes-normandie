@@ -198,7 +198,6 @@ def fetch_questions(pa_id):
 DOC_NUM_RE = re.compile(r"n°\s*(\d+)")
 
 
-TITLE_SUFFIX_RE = re.compile(r"\s-\s\d+e législature\s-\s")
 
 # Un vrai titre descriptif fait toujours au moins ~45-50 caractères en
 # pratique ("Proposition de loi visant à ..."). Une référence courte, quelle
@@ -209,26 +208,56 @@ TITLE_SUFFIX_RE = re.compile(r"\s-\s\d+e législature\s-\s")
 SHORT_REF_MAX_LEN = 45
 
 
-def fetch_document_theme(url):
+_titres_connus = None
+
+
+def titres_connus(chemin="activite-data.json"):
+    """Intitulés déjà résolus lors des runs précédents (URL → titre), pour ne
+    pas retourner chaque jour sur la page de chaque document : un intitulé
+    de texte déposé ne change pas."""
+    global _titres_connus
+    if _titres_connus is None:
+        _titres_connus = {}
+        try:
+            with open(chemin, encoding="utf-8") as f:
+                precedent = json.load(f)
+            for rec in (precedent.get("deputes") or {}).values():
+                for cat in ("rapports", "propositions"):
+                    for doc in rec.get(cat) or []:
+                        if doc.get("url") and len(doc.get("titre") or "") >= SHORT_REF_MAX_LEN:
+                            _titres_connus[doc["url"]] = doc["titre"]
+        except (OSError, ValueError):
+            pass
+    return _titres_connus
+
+
+def fetch_document_theme(url, ref):
     """Pour un document (rapport ou proposition) dont le libellé sur la page
-    de dépôts n'est qu'une référence courte, va chercher le vrai thème sur la
-    page du document lui-même : son <title> le contient toujours (ex.
-    "Proposition de loi visant à moderniser la lutte contre la contrefaçon,
-    n° 827 - 17e législature - Assemblée nationale", ou "Annexe 33 -
-    Participations financières de l'État : ... - 17e législature -
-    Assemblée nationale")."""
+    de dépôts n'est qu'une référence courte (« Proposition de loi n°2667 »),
+    va chercher son intitulé complet sur la page du document lui-même.
+
+    Le <title> de ces pages ne contient plus le thème (« Proposition de loi,
+    n° 2667 - 17e législature… », constaté en décembre 2026) : l'intitulé
+    complet figure dans le corps de la page, sur une ligne qui se termine
+    par le numéro du document, par exemple « Proposition de loi visant à
+    renforcer la démographie professionnelle des orthophonistes, n° 666 » ou
+    « Rapport sur la proposition de loi de Mme … visant à …, n° 1182 »."""
+    num_m = DOC_NUM_RE.search(ref or "")
+    if not num_m:
+        return None
     try:
         soup = get(url)
     except requests.RequestException:
         return None
-    if not soup.title or not soup.title.string:
-        return None
-    raw = soup.title.string.strip()
-    theme = TITLE_SUFFIX_RE.split(raw)[0].strip()
-    theme = re.sub(r"\s-\sAssemblée nationale\s*$", "", theme).strip()
-    if not theme or theme.lower() in ("documents", "rapport", "proposition"):
-        return None
-    return theme
+    fin_re = re.compile(r",\s*n°\s*" + num_m.group(1) + r"$")
+    candidats = []
+    for ligne in soup.get_text("\n").split("\n"):
+        ligne = " ".join(ligne.split())
+        if (fin_re.search(ligne)
+                and re.match(r"^(Proposition|Projet|Rapport|Avis|Annexe|Texte)\b", ligne)
+                and not re.match(r"^\w+( de loi| de résolution)?, n°", ligne)):
+            candidats.append(fin_re.sub("", ligne).strip())
+    return max(candidats, key=len) if candidats else None
 
 
 def fetch_documents(pa_id, type_document, max_pages=DOCUMENTS_MAX_PAGES):
@@ -301,8 +330,10 @@ def fetch_documents(pa_id, type_document, max_pages=DOCUMENTS_MAX_PAGES):
             # annexe, et pour certaines propositions) : on va le chercher sur
             # la page du document lui-même. Une requête de plus, mais
             # seulement pour les documents qui en ont besoin.
-            if len(titre_complet.strip()) < SHORT_REF_MAX_LEN:
-                theme = fetch_document_theme(doc_url)
+            if len(titre_complet.strip()) < SHORT_REF_MAX_LEN and doc_url in titres_connus():
+                titre_complet = titres_connus()[doc_url]
+            elif len(titre_complet.strip()) < SHORT_REF_MAX_LEN:
+                theme = fetch_document_theme(doc_url, titre)
                 # N'enrichit que si le thème trouvé est vraiment plus complet
                 # que la référence courte déjà en main — sinon (le document
                 # lui-même n'a pas plus d'info, souvent le cas pour un texte
