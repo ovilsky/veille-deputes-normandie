@@ -6,7 +6,6 @@
 - [ ] Mail hebdo : envoi automatique chaque lundi (GitHub Actions + compte mail d'envoi à définir) et listes de destinataires par édition
 - [ ] Supprimer la copie inutile de `update-daily.yml` à la racine du dépôt (le vrai fichier est dans `.github/workflows/`)
 
-- [ ] Assiduité : 9 députés absents du flux NosDéputés.fr (Bruneau, Borne, Liger, Chazé, Herouin-Léautey, Bénard, Martin, Firmin Le Bodo, Le Bourgeois) — décider : message clair « non couvert par NosDéputés.fr » dans l'onglet, ou indicateur maison calculé à partir des données de l'AN
 - [ ] Fiche député à consulter avant une interview
 - [ ] Votes : remonter au-delà des 10 derniers votes par député
 
@@ -17,3 +16,4 @@
 - [x] Vrais intitulés des propositions de loi et rapports (au lieu de « Proposition de loi n°… »), lus sur la page de chaque texte et mémorisés d'un run à l'autre — 03/12
 - [x] Assiduité : correspondance par identifiant AN vérifiée (run du 03/12) — les 9 absents ne figurent pas du tout dans le flux NosDéputés.fr, ce n'est pas un problème de correspondance — 03/12
 - [x] Onglet « À la une » (premier onglet) : sujets normands, rapporteurs, réponses du gouvernement, votes à rebours du groupe, votes finaux — filtres zone (Basse/Haute-Normandie) et période — 03/12
+- [x] Assiduité : les 9 députés absents de NosDéputés.fr affichés « Non suivi par NosDéputés.fr », avec note explicative et lien vers leur fiche AN — 03/12
