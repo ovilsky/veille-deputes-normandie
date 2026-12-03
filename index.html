@@ -1576,6 +1576,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <div class="dept-filters" id="assiduiteDeptFilters"></div>
     </div>
     <p class="map-note" id="assiduitePerime" style="display:none"></p>
+    <p class="map-note" id="assiduiteNonSuivis" hidden></p>
     <div id="assiduiteResults"></div>
   </div>
 
@@ -20274,6 +20275,26 @@ function renderAssiduite(){
   }
   let list = DEPUTES.filter(d => assiduiteDept === 'all' || d.dept === assiduiteDept);
 
+  // Si au moins un député a une valeur, le flux NosDéputés.fr a bien été lu :
+  // un député sans valeur n'y figure tout simplement pas (vérifié en décembre
+  // 2026 par son identifiant AN, ce n'est pas un problème de correspondance).
+  // Si personne n'a de valeur, c'est la récupération qui a échoué.
+  const fluxLu = DEPUTES.some(d => {
+    const a = ACTIVITY_DATA.deputes[d.pa] && ACTIVITY_DATA.deputes[d.pa].assiduite;
+    return a && typeof a.valeur === 'number';
+  });
+  const nonSuivis = DEPUTES.filter(d => {
+    const a = ACTIVITY_DATA.deputes[d.pa] && ACTIVITY_DATA.deputes[d.pa].assiduite;
+    return !(a && typeof a.valeur === 'number');
+  });
+  const note = document.getElementById('assiduiteNonSuivis');
+  if(fluxLu && nonSuivis.length){
+    note.innerHTML = `<b>${nonSuivis.length} députés sur ${DEPUTES.length} ne sont pas suivis par NosDéputés.fr</b>, qui ne publie aucune donnée pour eux : ${nonSuivis.map(d => d.nom).join(', ')}. Ce n'est ni une erreur de l'outil, ni le signe d'une faible activité. Leur activité reste consultable sur leur fiche de l'Assemblée nationale.`;
+    note.hidden = false;
+  } else {
+    note.hidden = true;
+  }
+
   const rows = list.map(d => {
     const record = ACTIVITY_DATA.deputes[d.pa];
     const a = record && record.assiduite;
@@ -20300,13 +20321,17 @@ function renderAssiduite(){
     const pct = valeur !== null ? Math.round((valeur / maxVal) * 100) : 0;
     const barOrNa = valeur !== null
       ? `<div class="assiduite-bar-track"><div class="assiduite-bar-fill" style="width:${pct}%;background:${gc.color.fg}"></div></div>`
-      : `<span class="assiduite-na">Donnée non disponible pour ce député</span>`;
+      : (fluxLu
+        ? `<span class="assiduite-na">Non suivi par NosDéputés.fr</span>`
+        : `<span class="assiduite-na">Donnée non disponible pour ce député</span>`);
     const link = slug ? `https://www.nosdeputes.fr/${slug}` : null;
+    const lienAN = (valeur === null && fluxLu)
+      ? ` · <a href="https://www.assemblee-nationale.fr/dyn/deputes/${depute.pa}" target="_blank" rel="noopener">fiche Assemblée nationale →</a>` : '';
     return `
       <div class="assiduite-row">
         <div class="assiduite-name-block">
           <span class="assiduite-name">${depute.nom}</span>
-          <span class="assiduite-meta">${depute.circo}${link ? ` · <a href="${link}" target="_blank" rel="noopener">fiche NosDéputés.fr →</a>` : ''}</span>
+          <span class="assiduite-meta">${depute.circo}${link ? ` · <a href="${link}" target="_blank" rel="noopener">fiche NosDéputés.fr →</a>` : ''}${lienAN}</span>
         </div>
         ${barOrNa}
         <span class="assiduite-value">${valeur !== null ? valeur : '—'}</span>
