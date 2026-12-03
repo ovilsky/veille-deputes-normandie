@@ -1323,6 +1323,51 @@ svg.leaflet-image-layer.leaflet-interactive path {
     font-size:11px;
     color:var(--marine-2);
   }
+  .une-intro{margin:0 0 4px;color:var(--ink-soft);font-size:13.5px;max-width:70ch;}
+  .une-section{margin-top:30px;}
+  .une-section h2{
+    font-family:'Fraunces', serif;
+    font-size:21px;
+    color:var(--marine);
+    margin:0;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    text-wrap:balance;
+  }
+  .une-count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    font-weight:500;
+    color:var(--ochre-2);
+  }
+  .une-why{margin:4px 0 6px;color:var(--ink-soft);font-size:13px;}
+  .une-sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
+    margin:18px 0 0;
+  }
+  .une-details summary{cursor:pointer;padding:6px 0;}
+  .une-details summary:hover{color:var(--red);}
+  .une-empty{padding:12px 0;color:var(--ink-soft);font-size:13.5px;border-bottom:1px solid var(--line);}
+  .une-chip{
+    display:inline-block;
+    font-size:10.5px;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    padding:1px 7px;
+    border-radius:8px;
+    background:#f3e3c3;
+    color:#7a5518;
+  }
+  .une-chip-type{background:var(--parchment-2);color:var(--ink-soft);}
+  .une-pos-Pour{color:#2f6b3a;font-weight:600;}
+  .une-pos-Contre{color:var(--red);font-weight:600;}
+  .une-pos-Abstention{color:var(--ochre-2);font-weight:600;}
+  .une-votes{font-size:13px;line-height:1.55;margin-top:4px;color:var(--ink);}
   .chrono-empty{
     padding:50px 0;
     text-align:center;
@@ -1463,6 +1508,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 <main>
   <div class="view-tabs" id="viewTabs"></div>
+
+  <div id="uneView" style="display:none">
+    <p class="une-intro">Ce qui ressort de l'activité des députés normands sur la période, en commençant par ce qui touche directement la Normandie. Chaque ligne renvoie à la source officielle sur assemblee-nationale.fr.</p>
+    <div class="toolbar">
+      <div class="dept-filters" id="uneZoneFilters"></div>
+    </div>
+    <div class="status-filters" id="unePeriodFilters"></div>
+    <div id="uneResults"></div>
+  </div>
 
   <div id="deptView">
     <div class="toolbar">
@@ -19913,6 +19967,7 @@ async function loadFreshData(){
     Object.assign(ACTIVITY_DATA.deputes, fresh.deputes);
     ACTIVITY_DATA.generated_at = fresh.generated_at;
     render();
+    if(activeView === 'une') renderUne();
   }catch(e){
     // file:// ou pas de serveur disponible : on reste sur les données embarquées
   }
@@ -20083,6 +20138,7 @@ function parseFrenchDate(str){
 }
 
 const VIEW_TABS = [
+  {id:'une', label:'À la une'},
   {id:'dept', label:'Par département'},
   {id:'map', label:'Carte'},
   {id:'questions', label:'Questions écrites'},
@@ -20094,7 +20150,7 @@ const VIEW_TABS = [
   {id:'about', label:'À propos'},
 ];
 
-let activeView = 'dept';
+let activeView = 'une';
 let chronoQuery = '';
 let chronoDept = 'all';
 let chronoStatut = 'all';
@@ -20118,7 +20174,9 @@ function switchView(viewId){
   const isAbout = viewId === 'about';
   const isMap = viewId === 'map';
   const isAssiduite = viewId === 'assiduite';
-  const isChrono = !isDept && !isAbout && !isMap && !isAssiduite;
+  const isUne = viewId === 'une';
+  const isChrono = !isDept && !isAbout && !isMap && !isAssiduite && !isUne;
+  document.getElementById('uneView').style.display = isUne ? '' : 'none';
   document.getElementById('deptView').style.display = isDept ? '' : 'none';
   document.getElementById('chronoView').style.display = isChrono ? '' : 'none';
   document.getElementById('mapView').style.display = isMap ? '' : 'none';
@@ -20135,6 +20193,10 @@ function switchView(viewId){
   if(isAssiduite){
     buildAssiduiteDeptFilters();
     renderAssiduite();
+  }
+  if(isUne){
+    buildUneFilters();
+    renderUne();
   }
 }
 
@@ -20498,6 +20560,238 @@ function renderVotesGrouped(){
   });
 }
 
+// ---------- À la une : faits saillants de la période ----------
+//
+// Calculé dans le navigateur à partir de ACTIVITY_DATA, sur une période
+// glissante qui se termine à la date de la dernière extraction. Ordre voulu
+// par la rédaction : sujets normands, rapporteurs, réponses du gouvernement,
+// puis votes à rebours du groupe et votes finaux.
+
+const UNE_ZONES = [
+  {id:'all', label:'Toute la Normandie', depts:null},
+  {id:'basse', label:'Basse-Normandie (14, 50, 61)', depts:['14','50','61']},
+  {id:'haute', label:'Haute-Normandie (27, 76)', depts:['27','76']},
+];
+const UNE_PERIODES = [
+  {jours:30, label:'30 derniers jours'},
+  {jours:7, label:'7 derniers jours'},
+  {jours:90, label:'3 derniers mois'},
+];
+let uneZone = 'all';
+let unePeriode = 30;
+
+// Lieux et sujets normands. Recherche sans accents ni majuscules, sur des
+// mots entiers (« Eure » ne doit pas correspondre à « heure »). Le libellé
+// est affiché à côté de l'élément pour expliquer pourquoi il est retenu.
+const UNE_MOTS_NORMANDS = [
+  ['Normandie', ['normandie', 'normand', 'normande', 'normands', 'normandes']],
+  ['Calvados', ['calvados']], ['Manche', ['manche']], ['Orne', ['orne']], ['Eure', ['eure']],
+  ['Seine-Maritime', ['seine maritime']],
+  ['Caen', ['caen']], ['Rouen', ['rouen']], ['Le Havre', ['le havre', 'havrais', 'havraise']],
+  ['Cherbourg', ['cherbourg']], ['Évreux', ['evreux']], ['Alençon', ['alencon']],
+  ['Saint-Lô', ['saint lo']], ['Dieppe', ['dieppe']], ['Lisieux', ['lisieux']], ['Bayeux', ['bayeux']],
+  ['Vernon', ['vernon']], ['Fécamp', ['fecamp']], ['Granville', ['granville']], ['Avranches', ['avranches']],
+  ['Honfleur', ['honfleur']], ['Deauville', ['deauville']], ['Elbeuf', ['elbeuf']], ['Louviers', ['louviers']],
+  ['Flers', ['flers']], ['Argentan', ['argentan']], ['Coutances', ['coutances']], ['Étretat', ['etretat']],
+  ['Mont-Saint-Michel', ['mont saint michel']],
+  ['Flamanville', ['flamanville']], ['La Hague', ['la hague']], ['Penly', ['penly']], ['Paluel', ['paluel']],
+  ['GANIL', ['ganil']], ['Lubrizol', ['lubrizol']],
+  ['pêche', ['peche', 'peches', 'pecheur', 'pecheurs', 'halieutique', 'halieutiques']],
+  ['conchyliculture', ['conchylicole', 'conchylicoles', 'conchyliculture', 'ostreiculture', 'ostreicole', 'mytiliculture']],
+  ['agriculture', ['agriculture', 'agricole', 'agricoles', 'agriculteur', 'agriculteurs', 'agricultrices', 'eleveur', 'eleveurs', 'laitier', 'laitiers', 'laitiere']],
+  ['cidre', ['cidre', 'cidricole', 'cidricoles']],
+  ['lin', ['lin textile', 'filiere lin']],
+  ['éolien en mer', ['eolien en mer', 'eoliennes en mer', 'eolien offshore', 'parc eolien en mer']],
+];
+
+function uneNormalise(s){
+  return ' ' + (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+}
+
+function uneMotsTrouves(texte){
+  const t = uneNormalise(texte);
+  return UNE_MOTS_NORMANDS.filter(([, variantes]) => variantes.some(v => t.includes(' ' + v + ' '))).map(([label]) => label);
+}
+
+// Rapports : l'adresse du document dit quel rôle a eu le député.
+function uneTypeRapport(item){
+  const url = item.url || '';
+  const titre = item.titre || '';
+  if(/_rapport-avis/.test(url)) return 'Rapporteur pour avis';
+  if(/_rapport-fond/.test(url)){
+    if(/^(Annexe|Tome)\b/.test(titre) || /-a\d+_rapport-fond/.test(url)) return 'Rapporteur budgétaire';
+    return 'Rapporteur du texte';
+  }
+  if(/_rapport-enquete/.test(url)) return "Commission d'enquête";
+  return null; // rapports d'information : pas un texte de loi
+}
+
+function uneEcartGroupe(item){ return item.conforme_groupe === false; }
+
+function uneRow(date, titre, url, depute, chips){
+  const gc = groupeColorFor(depute.pa);
+  return `
+    <a class="chrono-row" href="${url}" target="_blank" rel="noopener">
+      <span class="chrono-date">${date || 'date inconnue'}</span>
+      <span class="chrono-main">
+        <span class="chrono-titre">${titre}</span>
+        <span class="chrono-meta">
+          <span class="chrono-depute">${depute.nom} · ${DEPT_NAMES[depute.dept]}</span>
+          <span class="card-groupe" style="background:${gc.color.bg};color:${gc.color.fg}"><span class="dot" style="background:${gc.color.fg}"></span>${gc.groupe}</span>
+          ${chips || ''}
+        </span>
+      </span>
+    </a>`;
+}
+
+function uneChips(labels, cls){
+  return labels.map(l => `<span class="une-chip ${cls || ''}">${l}</span>`).join(' ');
+}
+
+function uneSection(titre, explication, lignes, vide){
+  return `
+    <section class="une-section">
+      <h2>${titre} <span class="une-count">${lignes.length}</span></h2>
+      <p class="une-why">${explication}</p>
+      ${lignes.length ? lignes.join('') : `<div class="une-empty">${vide}</div>`}
+    </section>`;
+}
+
+function buildUneFilters(){
+  const zones = document.getElementById('uneZoneFilters');
+  zones.innerHTML = '';
+  UNE_ZONES.forEach(z => {
+    const btn = document.createElement('button');
+    btn.className = 'dept-btn' + (uneZone === z.id ? ' active' : '');
+    btn.textContent = z.label;
+    btn.onclick = () => { uneZone = z.id; buildUneFilters(); renderUne(); };
+    zones.appendChild(btn);
+  });
+  const periodes = document.getElementById('unePeriodFilters');
+  periodes.innerHTML = '';
+  UNE_PERIODES.forEach(pr => {
+    const btn = document.createElement('button');
+    btn.className = 'status-btn' + (unePeriode === pr.jours ? ' active' : '');
+    btn.textContent = pr.label;
+    btn.onclick = () => { unePeriode = pr.jours; buildUneFilters(); renderUne(); };
+    periodes.appendChild(btn);
+  });
+}
+
+function renderUne(){
+  const container = document.getElementById('uneResults');
+  const zone = UNE_ZONES.find(z => z.id === uneZone);
+  const deputes = DEPUTES.filter(d => !zone.depts || zone.depts.includes(d.dept));
+
+  const ref = new Date(ACTIVITY_DATA.generated_at);
+  const fin = isNaN(ref) ? new Date() : new Date(ref.getFullYear(), ref.getMonth(), ref.getDate());
+  const debut = new Date(fin); debut.setDate(debut.getDate() - (unePeriode - 1));
+  const dansPeriode = d => d && d >= debut && d <= fin;
+  const parDate = (a, b) => b.d - a.d;
+
+  const sujets = [], rapporteurs = [], reponsesLocales = [], autresReponses = [], ecarts = [];
+  const scrutins = new Map();
+
+  deputes.forEach(depute => {
+    const rec = ACTIVITY_DATA.deputes[depute.pa];
+    if(!rec) return;
+
+    (rec.questions || []).forEach(q => {
+      const mots = uneMotsTrouves(`${q.titre || ''} ${q.rubrique || ''}`);
+      const dq = parseFrenchDate(q.date);
+      const type = /au Gouvernement/.test(q.numero || '') ? 'Question au gouvernement' : (/orale/i.test(q.numero || '') ? 'Question orale' : 'Question écrite');
+      if(mots.length && dansPeriode(dq)){
+        sujets.push({d: dq, html: uneRow(q.date, q.titre, q.url, depute, uneChips([type], 'une-chip-type') + ' ' + uneChips(mots))});
+      }
+      const rep = /^Réponse publiée le (.+)$/.exec(q.statut || '');
+      const dr = rep && parseFrenchDate(rep[1]);
+      if(dansPeriode(dr)){
+        const ligne = {d: dr, html: uneRow(rep[1], `Réponse du gouvernement : ${q.titre}`, q.url, depute,
+          uneChips([`question du ${q.date || '?'}`], 'une-chip-type') + (mots.length ? ' ' + uneChips(mots) : ''))};
+        (mots.length ? reponsesLocales : autresReponses).push(ligne);
+      }
+    });
+
+    (rec.propositions || []).forEach(t => {
+      const mots = uneMotsTrouves(t.titre);
+      const dt = parseFrenchDate(t.date);
+      if(mots.length && dansPeriode(dt)){
+        sujets.push({d: dt, html: uneRow(t.date, t.titre, t.url, depute, uneChips(['Proposition de loi'], 'une-chip-type') + ' ' + uneChips(mots))});
+      }
+    });
+
+    (rec.rapports || []).forEach(r => {
+      const role = uneTypeRapport(r);
+      const dr = parseFrenchDate(r.date);
+      if(role && dansPeriode(dr)){
+        const mots = uneMotsTrouves(r.titre);
+        rapporteurs.push({d: dr, html: uneRow(r.date, r.titre, r.url, depute, uneChips([role], 'une-chip-type') + (mots.length ? ' ' + uneChips(mots) : ''))});
+      }
+    });
+
+    (rec.votes || []).forEach(v => {
+      const dv = parseFrenchDate(v.date);
+      if(!dansPeriode(dv)) return;
+      if(!scrutins.has(v.url)) scrutins.set(v.url, {d: dv, date: v.date, objet: v.objet, resultat: v.resultat, url: v.url, positions: []});
+      scrutins.get(v.url).positions.push({depute, position: v.position});
+      if(uneEcartGroupe(v)){
+        const final = /sur l'ensemble|motion de (censure|rejet)/i.test(v.objet || '');
+        ecarts.push({d: dv, final, html: uneRow(v.date,
+          `A voté <span class="une-pos-${v.position}">${v.position.toLowerCase()}</span>, contrairement à la majorité de son groupe — ${(v.objet || '').replace(/^Scrutin public n°\s*\d+\s+sur\s+/, 'sur ')}`,
+          v.url, depute, '')});
+      }
+    });
+  });
+
+  sujets.sort(parDate); rapporteurs.sort(parDate); reponsesLocales.sort(parDate); autresReponses.sort(parDate);
+  ecarts.sort((a, b) => (b.final - a.final) || (b.d - a.d));
+
+  const votesFinaux = Array.from(scrutins.values())
+    .filter(s => /sur l'ensemble|motion de (censure|rejet)/i.test(s.objet || ''))
+    .sort((a, b) => b.d - a.d)
+    .map(s => {
+      const parPos = {};
+      s.positions.forEach(({depute, position}) => (parPos[position] = parPos[position] || []).push(depute.nom));
+      const ordre = ['Pour', 'Contre', 'Abstention'];
+      const detail = Object.keys(parPos).sort((a, b) => ((ordre.indexOf(a) + 1) || 9) - ((ordre.indexOf(b) + 1) || 9))
+        .map(p => `<span class="une-pos-${p}">${p}</span> : ${parPos[p].sort().join(', ')}`).join(' · ');
+      const objet = (s.objet || '').replace(/^Scrutin public n°\s*\d+\s+sur\s+/, '');
+      return `
+        <a class="chrono-row" href="${s.url}" target="_blank" rel="noopener">
+          <span class="chrono-date">${s.date || ''}</span>
+          <span class="chrono-main">
+            <span class="chrono-titre">${objet.charAt(0).toUpperCase() + objet.slice(1)}${s.resultat ? ` — <b>${s.resultat}</b>` : ''}</span>
+            <span class="une-votes">${detail}</span>
+          </span>
+        </a>`;
+    });
+
+  const fmt = d => d.toLocaleDateString('fr-FR', {day:'numeric', month:'long'});
+  const periode = `du ${fmt(debut)} au ${fmt(fin)}`;
+
+  container.innerHTML = `
+    <p class="une-why" style="margin-top:14px">Période : ${periode} ${fin.getFullYear()} · ${deputes.length} députés.</p>
+    ${uneSection('Sujets normands',
+      'Questions et propositions de loi qui citent un lieu ou un sujet normand. Le mot repéré est indiqué en étiquette : vérifiez qu\'il s\'agit bien de la Normandie.',
+      sujets.map(x => x.html), 'Aucune question ni proposition sur un sujet normand sur la période.')}
+    ${uneSection('Rapporteurs',
+      'Rapports déposés sur un texte de loi, sur le budget ou au nom d\'une commission d\'enquête : le député en est le rapporteur. La date est celle du dépôt du rapport, pas de la nomination.',
+      rapporteurs.map(x => x.html), 'Aucun rapport sur un texte déposé par un député de la zone sur la période.')}
+    ${uneSection('Réponses du gouvernement',
+      'Réponses publiées sur la période aux questions des députés, en commençant par celles qui portent sur un sujet normand.',
+      reponsesLocales.map(x => x.html), 'Aucune réponse sur un sujet normand sur la période.')}
+    ${autresReponses.length ? `<details class="une-details"><summary class="une-sub">Autres réponses du gouvernement (${autresReponses.length}) — afficher</summary>${autresReponses.map(x => x.html).join('')}</details>` : ''}
+    ${uneSection('À rebours de leur groupe',
+      'Votes finaux et motions où le député s\'est écarté de la position majoritaire de son groupe.',
+      ecarts.filter(x => x.final).map(x => x.html), 'Aucun vote final à rebours du groupe sur la période.')}
+    ${ecarts.some(x => !x.final) ? `<details class="une-details"><summary class="une-sub">Votes sur des amendements à rebours du groupe (${ecarts.filter(x => !x.final).length}) — afficher</summary>${ecarts.filter(x => !x.final).map(x => x.html).join('')}</details>` : ''}
+    ${uneSection('Votes finaux et motions',
+      'Position des députés de la zone sur les votes qui concluent l\'examen d\'un texte, et sur les motions.',
+      votesFinaux, 'Aucun vote final sur la période.')}
+    <p class="une-why" style="margin-top:24px">Les votes ne couvrent que les 10 derniers scrutins de chaque député, complétés par la page de chaque scrutin : sur 30 jours ou 3 mois, la liste des votes est incomplète.</p>`;
+}
+
 document.getElementById('chronoSearchInput').addEventListener('input', (e) => {
   chronoQuery = e.target.value;
   renderChrono();
@@ -20507,6 +20801,7 @@ buildViewTabs();
 buildFilters();
 renderFreshnessBanner();
 render();
+switchView(activeView);
 loadFreshData();
 </script>
 </body>
