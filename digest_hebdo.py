@@ -162,7 +162,6 @@ def objet_court(objet):
 C = {"marine": "#001ED3", "ocre": "#0063F3", "noir": "#000000", "rouge": "#C62828", "encre": "#0B0B0F",
      "gris": "#545B69", "ligne": "#D9DFEA", "fond": "#F3F5F9", "blanc": "#ffffff",
      "pour": "#2e6b3a", "contre": "#C62828", "abst": "#A86F0A"}
-LOGO_URL = DASHBOARD_URL + "logo-ici-normandie.png"
 POLICE = "'FranceTV Brown',Arial,Helvetica,sans-serif"
 POS_COUL = {"Pour": C["pour"], "Contre": C["contre"], "Abstention": C["abst"]}
 e = html.escape
@@ -268,7 +267,6 @@ def rendre(edition, deps, out, debut, fin, details_scrutins):
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:{C["fond"]};"><tr><td align="center" style="padding:16px 8px;">
 <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%;background:{C["blanc"]};font-family:Arial,Helvetica,sans-serif;color:{C["encre"]};">
 <tr><td style="background:{C["blanc"]};padding:22px 28px;border-bottom:4px solid {C["ocre"]};">
-  <img src="{LOGO_URL}" alt="ici Normandie" height="36" style="display:block;height:36px;width:auto;border:0;margin:0 0 14px;">
   <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:{C["marine"]};">Veille parlementaire · {e(edition["titre"])}</div>
   <div style="font-family:{POLICE};font-weight:900;font-size:26px;color:{C["noir"]};margin-top:6px;">La semaine de vos députés</div>
   <div style="font-size:14px;color:{C["gris"]};margin-top:6px;">Du {fmt_date(debut)} au {fmt_date(fin)} {fin.year} · {len(deps)} députés · {e(zone)}</div>
