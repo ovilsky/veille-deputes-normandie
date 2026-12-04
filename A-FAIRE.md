@@ -4,7 +4,6 @@
 
 - [ ] Mail hebdomadaire « La semaine de vos députés » (2 éditions : Basse- et Haute-Normandie) — exemple généré par `digest_hebdo.py`, à faire valider par 3-4 journalistes
 - [ ] Mail hebdo : envoi automatique chaque lundi (GitHub Actions + compte mail d'envoi à définir) et listes de destinataires par édition
-- [ ] Supprimer la copie inutile de `update-daily.yml` à la racine du dépôt (le vrai fichier est dans `.github/workflows/`)
 
 - [ ] Votes : historique complet de la législature via les données ouvertes de l'AN (data.assemblee-nationale.fr) — nécessite une session dans l'environnement « veille-deputes-normandie »
 
@@ -19,3 +18,4 @@
 - [x] Page et mail aux couleurs ici Normandie (sans logo pour l'instant, bleu #0063F3 / #001ED3, titres en FranceTV Brown si installée sur le poste — police non hébergée, sa licence l'interdit) — 03/12
 - [x] Fiche député (bouton « Fiche complète » sur chaque carte, adresse partageable #depute-PA…, imprimable) : chiffres clés, angles pour une interview, votes, questions, textes, rapports, vidéos — 04/12
 - [x] Votes : seuls les votes finaux, motions et amendements de députés normands sont conservés ; 50 derniers votes lus par député ; historique gardé d'un run à l'autre (12 mois glissants) ; limites affichées dans l'onglet Votes, la fiche et « À la une » — 04/12
+- [x] Robot quotidien : intègre les changements de main avant de pousser (un run du 04/12 avait perdu ses données après une fusion en cours de run) ; copie inutile de `update-daily.yml` supprimée — 04/12
