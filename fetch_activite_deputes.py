@@ -81,7 +81,7 @@ DEPUTES = [
 
 QUESTIONS_MAX_PAGES = 2   # 10 résultats/page
 DOCUMENTS_MAX_PAGES = 1   # rapports / propositions : peu fréquents, 1 page suffit en veille
-VOTES_MAX_PAGES = 1       # positions de vote : très nombreuses, 1 page = 10 votes les plus récents
+VOTES_MAX_PAGES = 5       # positions de vote : 5 pages = 50 votes les plus récents, avant tri (voir type_vote)
 REQUEST_DELAY = 1.5       # secondes entre deux requêtes (politesse envers le serveur de l'AN —
                           # relevé de 1.0 à 1.5 après des 503 "Backend fetch failed" en rafale
                           # constatés sur un run réel une fois un certain volume de requêtes atteint)
@@ -466,6 +466,58 @@ def fetch_scrutin_group_breakdown(scrutin_url):
     return group_counts
 
 
+# ---------- Tri des votes conservés ----------
+#
+# Choix de la rédaction (décembre 2026) : pour limiter la masse d'infos, on
+# ne garde que les votes finaux sur un texte (« l'ensemble du projet de
+# loi… », première partie du budget, vote unique sur une proposition de loi
+# ou de résolution), les motions (censure, rejet…) et les déclarations du
+# gouvernement, plus les amendements déposés par l'un des 28 députés
+# normands. Les autres amendements, les articles et les votes de procédure
+# (suspension de séance…) sont écartés avant même d'ouvrir la page du
+# scrutin.
+
+VOTES_HISTORIQUE_JOURS = 365   # historique glissant conservé d'un run à l'autre
+OBJET_PREFIXE_RE = re.compile(r"^Scrutin public n°\s*\d+\s+sur\s+", re.I)
+AMENDEMENT_RE = re.compile(r"^(l'amendement|les amendements|le sous-amendement|les sous-amendements)\b", re.I)
+VOTE_EXCLU_RE = re.compile(r"^(l'article|les articles|la demande de suspension|le rappel au règlement)\b", re.I)
+# Noms de famille partagés avec d'autres députés : l'AN ajoute alors le
+# prénom (« M. Philippe Brun »), on l'exige pour éviter les confusions.
+NOMS_HOMONYMES = {"martin", "brun"}
+
+
+def _prenom_nom(nom_complet):
+    prenom, _, nom = nom_complet.partition(" ")
+    return prenom, nom
+
+
+def auteurs_normands(objet):
+    """Députés normands cités comme auteurs dans l'intitulé d'un scrutin
+    (« l'amendement n° 36 de Mme Voynet… »)."""
+    trouves = []
+    for d in DEPUTES:
+        prenom, nom = _prenom_nom(d["nom"])
+        motif = re.compile(r"\b(?:M\.|Mme)\s+(?:(\S+)\s+)?" + re.escape(nom) + r"(?![\w-])")
+        for m in motif.finditer(objet or ""):
+            if m.group(1) and normalize_name(m.group(1)) != normalize_name(prenom):
+                continue
+            if not m.group(1) and normalize_name(nom) in NOMS_HOMONYMES:
+                continue
+            trouves.append(d["nom"])
+            break
+    return trouves
+
+
+def type_vote(objet):
+    """« final », « amendement normand », ou None si le vote n'est pas conservé."""
+    o = OBJET_PREFIXE_RE.sub("", objet or "").strip()
+    if AMENDEMENT_RE.match(o):
+        return "amendement normand" if auteurs_normands(o) else None
+    if VOTE_EXCLU_RE.match(o):
+        return None
+    return "final"
+
+
 def majority_position(counts):
     """Position majoritaire d'un groupe pour un scrutin, en ignorant les
     non-votants (sauf s'il n'y a que ça)."""
@@ -573,6 +625,11 @@ def fetch_votes(pa_id, groupe, nom, max_pages=VOTES_MAX_PAGES):
             result_m = RESULT_RE.search(text)
 
             scrutin_url = href if href.startswith("http") else f"https://www.assemblee-nationale.fr{href}"
+            objet = scrutin_m.group(1).strip() if scrutin_m else link.get_text(strip=True)
+            found += 1
+            tv = type_vote(objet)
+            if tv is None:
+                continue  # amendement d'un autre député, article, procédure : non conservé
 
             # Position : on privilégie la liste nominative de la page du
             # scrutin lui-même (section "Votes des groupes" — chaque groupe y
@@ -591,7 +648,8 @@ def fetch_votes(pa_id, groupe, nom, max_pages=VOTES_MAX_PAGES):
 
             results.append({
                 "date": date_m.group(1) if date_m else None,
-                "objet": scrutin_m.group(1).strip() if scrutin_m else link.get_text(strip=True),
+                "objet": objet,
+                "type_vote": tv,
                 "position": position,
                 "resultat": ("Adopté" if result_m and "a adopté" in result_m.group(1) else
                              "Rejeté" if result_m else None),
@@ -599,7 +657,6 @@ def fetch_votes(pa_id, groupe, nom, max_pages=VOTES_MAX_PAGES):
                 "conforme_groupe": conforme_groupe,
                 "detail_groupe": group_counts if group_counts else None,
             })
-            found += 1
         if found == 0:
             break
         time.sleep(REQUEST_DELAY)
@@ -835,6 +892,32 @@ def fetch_assiduite():
     return result
 
 
+MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+           "septembre", "octobre", "novembre", "décembre"]
+
+
+def parse_date_fr(s):
+    m = re.search(r"(\d{1,2})(?:er)?\s+(" + "|".join(MOIS_FR) + r")\s+(\d{4})", s or "")
+    if not m:
+        return None
+    from datetime import date
+    return date(int(m.group(3)), MOIS_FR.index(m.group(2)) + 1, int(m.group(1)))
+
+
+def votes_precedents(chemin="activite-data.json"):
+    """Votes du run précédent (par député) et date de début de l'historique."""
+    try:
+        with open(chemin, encoding="utf-8") as f:
+            precedent = json.load(f)
+    except (OSError, ValueError):
+        return {"votes": {}, "depuis": None}
+    politique = precedent.get("votes_politique") or {}
+    return {
+        "votes": {pa: rec.get("votes") or [] for pa, rec in (precedent.get("deputes") or {}).items()},
+        "depuis": politique.get("historique_depuis"),
+    }
+
+
 def reprendre_assiduite_precedente(chemin="activite-data.json"):
     """Si NosDéputés.fr est injoignable pendant ce run, on reprend les
     valeurs d'indice d'activité du run précédent (déjà dans le dépôt) plutôt
@@ -896,6 +979,7 @@ def inject_into_html(data):
 def main():
     output = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "votes_politique": None,
         "note": "",
         "sources": {
             "questions": "https://www.assemblee-nationale.fr/dyn/deputes/{PA}/questions",
@@ -931,7 +1015,7 @@ def main():
         propositions = fetch_documents(depute["pa"], "proposition")
         print(f"    {len(propositions)} proposition(s)")
         votes = fetch_votes(depute["pa"], depute["groupe"], depute["nom"])
-        print(f"    {len(votes)} position(s) de vote (page la plus récente)")
+        print(f"    {len(votes)} vote(s) retenu(s) (finaux, motions, amendements normands)")
         interventions = fetch_interventions(depute["pa"])
         print(f"    {len(interventions)} intervention(s) vidéo")
 
@@ -963,12 +1047,17 @@ def main():
     # donc chercher sur la page du scrutin lui-même la liste nominative de
     # TOUS les votants, et on complète le dossier de chaque député normand
     # qui y figure mais dont ce scrutin n'était pas dans son propre top 10.
+    precedent = votes_precedents()
+    deja_vus = {v["url"] for votes in precedent["votes"].values() for v in votes}
+
     print("\n→ Complétion croisée des scrutins partagés entre députés normands")
+    # Les scrutins déjà présents dans l'historique ont été complétés lors
+    # d'un run précédent : inutile de rouvrir leur page.
     scrutin_urls = sorted({
         v["url"]
         for depute in DEPUTES
         for v in output["deputes"][depute["pa"]]["votes"]
-    })
+    } - deja_vus)
     ajouts = 0
     for url in scrutin_urls:
         group_counts, votes_by_name = fetch_scrutin_detail(url)
@@ -992,12 +1081,42 @@ def main():
                 "position": position,
                 "resultat": ref["resultat"] if ref else None,
                 "url": url,
+                "type_vote": ref.get("type_vote") if ref else None,
                 "conforme_groupe": (position == groupe_majorite) if groupe_majorite else None,
                 "detail_groupe": group_counts.get(depute["groupe"]) or None,
             })
             ajouts += 1
             print(f"    + {depute['nom']} ajouté au scrutin {url} (absent de son historique perso)")
     print(f"    {ajouts} vote(s) complété(s) au total")
+
+    # ---- Historique : on garde les votes des runs précédents ----
+    #
+    # La page « positions de vote » de chaque député ne montre que ses
+    # derniers votes : sans mémoire, un vote disparaît de l'outil dès qu'il
+    # sort de cette fenêtre. Un vote ne change plus une fois émis : on
+    # reprend donc ceux du run précédent (triés avec la même règle), sur
+    # VOTES_HISTORIQUE_JOURS jours glissants.
+    limite = datetime.now().date().toordinal() - VOTES_HISTORIQUE_JOURS
+    repris = 0
+    for depute in DEPUTES:
+        dvotes = output["deputes"][depute["pa"]]["votes"]
+        presents = {v["url"] for v in dvotes}
+        for v in precedent["votes"].get(depute["pa"], []):
+            if v["url"] in presents:
+                continue
+            tv = v.get("type_vote") or type_vote(v.get("objet"))
+            d = parse_date_fr(v.get("date"))
+            if tv is None or (d and d.toordinal() < limite):
+                continue
+            dvotes.append({**v, "type_vote": tv})
+            repris += 1
+        dvotes.sort(key=lambda v: (parse_date_fr(v.get("date")) or datetime.min.date()), reverse=True)
+    print(f"    {repris} vote(s) repris de l'historique")
+    output["votes_politique"] = {
+        "historique_depuis": precedent["depuis"] or output["generated_at"][:10],
+        "fenetre_jours": VOTES_HISTORIQUE_JOURS,
+        "types": "votes finaux, motions et amendements de députés normands",
+    }
 
     with open("activite-data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
