@@ -108,7 +108,8 @@ def collecter(data, edition, debut, fin):
             if not dans(d):
                 continue
             s = out["scrutins"].setdefault(x["url"], {"objet": x["objet"], "date": d,
-                                                      "resultat": x["resultat"], "positions": {}})
+                                                      "resultat": x["resultat"], "type_vote": x.get("type_vote"),
+                                                      "positions": {}})
             s["positions"][pa] = x["position"]
             if x.get("conforme_groupe") is False:
                 out["contre_groupe"].append((v, x, d))
@@ -144,9 +145,11 @@ def collecter(data, edition, debut, fin):
 def scrutins_marquants(scrutins):
     """Votes finaux sur un texte et motions (censure, rejet) : ce qui fait
     l'actualité. Les amendements sont laissés de côté."""
-    retenus = [(u, s) for u, s in scrutins.items()
-               if re.search(r"sur l'ensemble|motion de (censure|rejet)|déclaration du Gouvernement",
-                            s["objet"], re.I)]
+    def est_final(s):
+        if s.get("type_vote"):
+            return s["type_vote"] == "final"
+        return re.search(r"sur l'ensemble|motion de (censure|rejet)|déclaration du Gouvernement", s["objet"], re.I)
+    retenus = [(u, s) for u, s in scrutins.items() if est_final(s)]
     return sorted(retenus, key=lambda us: us[1]["date"], reverse=True)
 
 

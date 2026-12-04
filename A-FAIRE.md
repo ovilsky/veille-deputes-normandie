@@ -6,7 +6,7 @@
 - [ ] Mail hebdo : envoi automatique chaque lundi (GitHub Actions + compte mail d'envoi à définir) et listes de destinataires par édition
 - [ ] Supprimer la copie inutile de `update-daily.yml` à la racine du dépôt (le vrai fichier est dans `.github/workflows/`)
 
-- [ ] Votes : remonter au-delà des 10 derniers votes par député
+- [ ] Votes : historique complet de la législature via les données ouvertes de l'AN (data.assemblee-nationale.fr) — nécessite une session dans l'environnement « veille-deputes-normandie »
 
 ## Fait
 
@@ -18,3 +18,4 @@
 - [x] Assiduité : les 9 députés absents de NosDéputés.fr affichés « Non suivi par NosDéputés.fr », avec note explicative et lien vers leur fiche AN — 03/12
 - [x] Page et mail aux couleurs ici Normandie (sans logo pour l'instant, bleu #0063F3 / #001ED3, titres en FranceTV Brown si installée sur le poste — police non hébergée, sa licence l'interdit) — 03/12
 - [x] Fiche député (bouton « Fiche complète » sur chaque carte, adresse partageable #depute-PA…, imprimable) : chiffres clés, angles pour une interview, votes, questions, textes, rapports, vidéos — 04/12
+- [x] Votes : seuls les votes finaux, motions et amendements de députés normands sont conservés ; 50 derniers votes lus par député ; historique gardé d'un run à l'autre (12 mois glissants) ; limites affichées dans l'onglet Votes, la fiche et « À la une » — 04/12

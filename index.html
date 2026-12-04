@@ -1421,6 +1421,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     .chrono-row{break-inside:avoid;}
     .une-details:not([open]) > *:not(summary){display:block;}
   }
+  .votes-limite{
+    background:#E9EFFB;
+    border-left:4px solid var(--ochre);
+    padding:12px 16px;
+    margin:0 0 18px;
+    font-size:13.5px;
+    line-height:1.5;
+    color:var(--ink);
+  }
+  .votes-limite b{color:var(--ochre-2);}
   .chrono-empty{
     padding:50px 0;
     text-align:center;
@@ -1653,7 +1663,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <tr><td>Questions écrites</td><td>Fiche AN — <code>/dyn/deputes/{PA}/questions</code></td><td><b>Automatisé.</b> Titre, date, statut.</td></tr>
       <tr><td>Rapports</td><td>Fiche AN — <code>/dyn/deputes/{PA}/documents?typeDocument=rapport</code></td><td><b>Automatisé.</b> Titre, date, lien vers le texte.</td></tr>
       <tr><td>Propositions de loi</td><td>Fiche AN — <code>/dyn/deputes/{PA}/documents?typeDocument=proposition</code></td><td><b>Automatisé.</b> Titre, date, lien vers le texte.</td></tr>
-      <tr><td>Positions de vote</td><td>Fiche AN — <code>/dyn/deputes/{PA}/positions-de-vote</code> + détail par groupe de chaque scrutin</td><td><b>Automatisé</b> (10 votes les plus récents). Pour/Contre/Abstention affiché, avec badge « comme son groupe » / « contre son groupe » calculé en comparant à la position majoritaire du groupe sur ce scrutin.</td></tr>
+      <tr><td>Positions de vote</td><td>Fiche AN — <code>/dyn/deputes/{PA}/positions-de-vote</code> + détail par groupe de chaque scrutin</td><td><b>Automatisé</b>. Seuls sont conservés les votes finaux sur un texte, les motions et les amendements déposés par un député normand ; historique gardé d'un jour à l'autre sur 12 mois glissants, à partir de sa mise en place (décembre 2026). Pour/Contre/Abstention affiché, avec badge « comme son groupe » / « contre son groupe » calculé en comparant à la position majoritaire du groupe sur ce scrutin.</td></tr>
       <tr><td>Groupe politique</td><td>Liste officielle par groupe, Assemblée nationale (17e législature)</td><td>Affiché sous le nom de chaque député, avec une couleur.</td></tr>
       <tr><td>Interventions vidéo</td><td>Fiche AN — <code>/dyn/deputes/{PA}/interventions</code></td><td><b>Automatisé.</b> Les 2 interventions les plus récentes (commission ou séance), avec lien direct vers l'extrait vidéo horodaté.</td></tr>
       <tr><td>Amendements déposés</td><td>Aucune page par député trouvée ; uniquement un moteur de recherche global ou l'archive complète en XML/JSON</td><td>Hors périmètre pour l'instant (sur demande).</td></tr>
@@ -20571,11 +20581,11 @@ function renderVotesGrouped(){
   voteGroupsCache = groups;
 
   if(groups.length === 0){
-    container.innerHTML = '<div class="chrono-empty">Rien à afficher — pas encore extrait, ou aucun résultat pour cette recherche.</div>';
+    container.innerHTML = votesLimiteHtml() + '<div class="chrono-empty">Rien à afficher — pas encore extrait, ou aucun résultat pour cette recherche.</div>';
     return;
   }
 
-  container.innerHTML = groups.map((g, idx) => {
+  container.innerHTML = votesLimiteHtml() + groups.map((g, idx) => {
     const counts = {Pour: 0, Contre: 0, Abstention: 0};
     g.items.forEach(({item}) => { if(counts[item.position] !== undefined) counts[item.position]++; });
     const total = g.items.length || 1;
@@ -20653,6 +20663,25 @@ function renderVotesGrouped(){
   container.querySelectorAll('.vote-csv-btn').forEach(btn => {
     btn.addEventListener('click', () => downloadVoteCSV(parseInt(btn.dataset.idx, 10)));
   });
+}
+
+// ---------- Votes conservés : règle et limites, affichées partout où il y a des votes ----------
+
+function voteEstFinal(v){
+  if(v.type_vote) return v.type_vote === 'final';
+  return /sur l'ensemble|motion de (censure|rejet)|première partie du projet de loi de finances/i.test(v.objet || '');
+}
+function voteEstAmendementNormand(v){ return v.type_vote === 'amendement normand'; }
+
+function votesLimiteHtml(){
+  const pol = ACTIVITY_DATA.votes_politique || {};
+  const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'});
+  const depuis = pol.historique_depuis ? fmt(pol.historique_depuis) : null;
+  return `<div class="votes-limite" role="note">
+    <b>Quels votes figurent ici ?</b> Seulement les <b>votes finaux</b> sur un texte, les <b>motions</b> (censure, rejet…) et les <b>amendements déposés par un député normand</b>. Les votes sur les autres amendements et sur les articles ne sont pas conservés.<br>
+    <b>Depuis quand ?</b> ${depuis ? `L'historique est conservé depuis le ${depuis}` : 'L\'historique est conservé à partir de la mise en place'}, sur 12 mois glissants. Avant cette date, seuls les votes les plus récents de chaque député sont présents : un vote absent ici n'est pas forcément un vote manqué.<br>
+    Pour la liste complète des votes d'un député, consultez sa fiche sur le site de l'Assemblée nationale.
+  </div>`;
 }
 
 // ---------- À la une : faits saillants de la période ----------
@@ -20828,10 +20857,10 @@ function renderUne(){
     (rec.votes || []).forEach(v => {
       const dv = parseFrenchDate(v.date);
       if(!dansPeriode(dv)) return;
-      if(!scrutins.has(v.url)) scrutins.set(v.url, {d: dv, date: v.date, objet: v.objet, resultat: v.resultat, url: v.url, positions: []});
+      if(!scrutins.has(v.url)) scrutins.set(v.url, {d: dv, date: v.date, objet: v.objet, resultat: v.resultat, url: v.url, type_vote: v.type_vote, positions: []});
       scrutins.get(v.url).positions.push({depute, position: v.position});
       if(uneEcartGroupe(v)){
-        const final = /sur l'ensemble|motion de (censure|rejet)/i.test(v.objet || '');
+        const final = voteEstFinal(v);
         ecarts.push({d: dv, final, html: uneRow(v.date,
           `A voté <span class="une-pos-${v.position}">${v.position.toLowerCase()}</span>, contrairement à la majorité de son groupe — ${(v.objet || '').replace(/^Scrutin public n°\s*\d+\s+sur\s+/, 'sur ')}`,
           v.url, depute, '')});
@@ -20843,7 +20872,7 @@ function renderUne(){
   ecarts.sort((a, b) => (b.final - a.final) || (b.d - a.d));
 
   const votesFinaux = Array.from(scrutins.values())
-    .filter(s => /sur l'ensemble|motion de (censure|rejet)/i.test(s.objet || ''))
+    .filter(s => voteEstFinal(s))
     .sort((a, b) => b.d - a.d)
     .map(s => {
       const parPos = {};
@@ -20852,6 +20881,22 @@ function renderUne(){
       const detail = Object.keys(parPos).sort((a, b) => ((ordre.indexOf(a) + 1) || 9) - ((ordre.indexOf(b) + 1) || 9))
         .map(p => `<span class="une-pos-${p}">${p}</span> : ${parPos[p].sort().join(', ')}`).join(' · ');
       const objet = (s.objet || '').replace(/^Scrutin public n°\s*\d+\s+sur\s+/, '');
+      return `
+        <a class="chrono-row" href="${s.url}" target="_blank" rel="noopener">
+          <span class="chrono-date">${s.date || ''}</span>
+          <span class="chrono-main">
+            <span class="chrono-titre">${objet.charAt(0).toUpperCase() + objet.slice(1)}${s.resultat ? ` — <b>${s.resultat}</b>` : ''}</span>
+            <span class="une-votes">${detail}</span>
+          </span>
+        </a>`;
+    });
+
+  const amendementsNormands = Array.from(scrutins.values())
+    .filter(s => s.type_vote === 'amendement normand')
+    .sort((a, b) => b.d - a.d)
+    .map(s => {
+      const objet = (s.objet || '').replace(/^Scrutin public n°\s*\d+\s+sur\s+/, '');
+      const detail = s.positions.map(({depute, position}) => `${depute.nom} : <span class="une-pos-${position}">${position}</span>`).join(' · ');
       return `
         <a class="chrono-row" href="${s.url}" target="_blank" rel="noopener">
           <span class="chrono-date">${s.date || ''}</span>
@@ -20880,18 +20925,22 @@ function renderUne(){
     ${uneSection('À rebours de leur groupe',
       'Votes finaux et motions où le député s\'est écarté de la position majoritaire de son groupe.',
       ecarts.filter(x => x.final).map(x => x.html), 'Aucun vote final à rebours du groupe sur la période.')}
-    ${ecarts.some(x => !x.final) ? `<details class="une-details"><summary class="une-sub">Votes sur des amendements à rebours du groupe (${ecarts.filter(x => !x.final).length}) — afficher</summary>${ecarts.filter(x => !x.final).map(x => x.html).join('')}</details>` : ''}
+    ${ecarts.some(x => !x.final) ? `<details class="une-details"><summary class="une-sub">Amendements de députés normands votés à rebours du groupe (${ecarts.filter(x => !x.final).length}) — afficher</summary>${ecarts.filter(x => !x.final).map(x => x.html).join('')}</details>` : ''}
     ${uneSection('Votes finaux et motions',
       'Position des députés de la zone sur les votes qui concluent l\'examen d\'un texte, et sur les motions.',
       votesFinaux, 'Aucun vote final sur la période.')}
-    <p class="une-why" style="margin-top:24px">Les votes ne couvrent que les 10 derniers scrutins de chaque député, complétés par la page de chaque scrutin : sur 30 jours ou 3 mois, la liste des votes est incomplète.</p>`;
+    ${uneSection('Amendements des députés normands',
+      'Amendements déposés par un des 28 députés normands et soumis à un scrutin public, avec le résultat.',
+      amendementsNormands, 'Aucun amendement de député normand soumis à un scrutin public sur la période.')}
+    <div style="margin-top:24px">${votesLimiteHtml()}</div>`;
 }
 
 // ---------- Fiche député : tout ce qu'on sait d'un député, pour préparer une interview ----------
 //
 // Adresse partageable : …/#depute-PA793394. Les chiffres portent sur ce que
 // le script extrait (20 dernières questions, 10 derniers textes de chaque
-// type, 10 derniers votes complétés par les pages de scrutin), pas sur
+// type, votes finaux / motions / amendements normands conservés depuis la
+// mise en place de l'historique), pas sur
 // toute la législature : c'est écrit sur la fiche.
 
 let fichePa = null;
@@ -20937,7 +20986,7 @@ function renderFiche(){
   const sansReponse = questions.filter(q => q.statut === 'Question sans réponse');
   const repondues = questions.filter(q => /^Réponse publiée/.test(q.statut || ''));
   const ecarts = votes.filter(v => v.conforme_groupe === false);
-  const estFinal = v => /sur l'ensemble|motion de (censure|rejet)/i.test(v.objet || '');
+  const estFinal = voteEstFinal;
 
   const a = rec.assiduite;
   const fluxLu = DEPUTES.some(x => { const r = ACTIVITY_DATA.deputes[x.pa]; return r && r.assiduite && typeof r.assiduite.valeur === 'number'; });
@@ -20967,7 +21016,7 @@ function renderFiche(){
   const ligneVote = v => uneRow(v.date, (v.objet || '').replace(/^Scrutin public n°\s*(\d+)\s+sur\s+/, (m, n) => `Scrutin n°${n} : `), v.url, d,
     `<span class="une-chip une-chip-type">vote : <span class="une-pos-${v.position}">${v.position}</span></span>`
     + (v.conforme_groupe === false ? ' ' + uneChips(['à rebours du groupe']) : '')
-    + (estFinal(v) ? ' ' + uneChips(['vote final ou motion'], 'une-chip-type') : ''));
+    + (voteEstAmendementNormand(v) ? ' ' + uneChips(['amendement d\'un député normand'], 'une-chip-type') : ''));
   const ligneQuestion = q => {
     const si = qeStatutInfo(q.statut);
     return uneRow(q.date, q.titre, q.url, d,
@@ -21003,12 +21052,17 @@ function renderFiche(){
       ${chiffre(rapports.length, `rapport${rapports.length > 1 ? 's' : ''}`)}
       ${chiffre(indice !== null ? indice : '—', indice !== null ? 'indice d\'activité NosDéputés.fr' : (fluxLu ? 'non suivi par NosDéputés.fr' : 'indice d\'activité indisponible'))}
     </div>
-    <p class="fiche-note">Chiffres calculés sur les éléments extraits de l'Assemblée nationale (dernière extraction : ${isNaN(ref) ? ACTIVITY_DATA.generated_at : ref.toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'})}) : ses 20 dernières questions, ses 10 derniers textes de chaque type et ses derniers votes. Ce n'est pas un bilan de toute la législature.</p>
+    <p class="fiche-note">Chiffres calculés sur les éléments extraits de l'Assemblée nationale (dernière extraction : ${isNaN(ref) ? ACTIVITY_DATA.generated_at : ref.toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'})}) : ses 20 dernières questions, ses 10 derniers textes de chaque type et ses votes finaux conservés (voir l'encadré des votes ci-dessous). Ce n'est pas un bilan de toute la législature.</p>
 
     ${uneSection('Angles pour une interview',
       'Votes finaux à rebours de son groupe, questions restées sans réponse depuis plus de deux mois, et sujets normands qu\'il ou elle a portés.',
       angles.map(x => x.html), 'Rien de saillant dans les éléments extraits.')}
-    ${uneSection('Ses derniers votes', 'Les votes à rebours de son groupe sont signalés.', votes.map(ligneVote), 'Aucun vote relevé.')}
+    <section class="une-section">
+      <h2>Ses votes <span class="une-count">${votes.length}</span></h2>
+      <p class="une-why">Les votes à rebours de son groupe sont signalés.</p>
+      ${votesLimiteHtml()}
+      ${votes.length ? votes.map(ligneVote).join('') : '<div class="une-empty">Aucun vote relevé.</div>'}
+    </section>
     ${uneSection('Ses questions au gouvernement', '', questions.map(ligneQuestion), 'Aucune question relevée.')}
     ${uneSection('Ses propositions de loi', '', propositions.map(t => ligneTexte(t, 'Proposition')), 'Aucune proposition de loi relevée.')}
     ${uneSection('Ses rapports', 'Le rôle du député est indiqué en étiquette.', rapports.map(ligneRapport), 'Aucun rapport relevé.')}
