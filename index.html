@@ -1384,6 +1384,43 @@ svg.leaflet-image-layer.leaflet-interactive path {
   .une-pos-Contre{color:var(--red);font-weight:600;}
   .une-pos-Abstention{color:var(--abstention);font-weight:600;}
   .une-votes{font-size:13px;line-height:1.55;margin-top:4px;color:var(--ink);}
+  /* ---------- Fiche député ---------- */
+  .fiche-barre{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px;}
+  .fiche-choix{display:flex;gap:8px;align-items:center;font-size:13.5px;flex:1 1 220px;min-width:0;justify-content:center;}
+  .fiche-barre select{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--white);color:var(--ink);flex:1;min-width:0;max-width:340px;}
+  .fiche-btn{font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:6px;border:1px solid var(--marine);background:var(--white);color:var(--marine);cursor:pointer;text-decoration:none;}
+  .fiche-btn:hover{border-color:var(--ochre);color:var(--ochre);}
+  .fiche-btn-plein{background:var(--marine);color:var(--white);}
+  .fiche-btn-plein:hover{background:var(--ochre);border-color:var(--ochre);color:var(--white);}
+  .fiche-btn:focus-visible, .fiche-barre select:focus-visible, .card-fiche-btn:focus-visible{outline:3px solid var(--ochre);outline-offset:2px;}
+  .fiche-entete{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid var(--line);}
+  .fiche-photo{width:96px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--parchment-2);flex-shrink:0;}
+  .fiche-identite{flex:1;min-width:0;}
+  .fiche-nom{font-family:var(--font-titre);font-weight:900;font-size:clamp(26px,3.6vw,36px);margin:0 0 4px;line-height:1.1;text-wrap:balance;}
+  .fiche-circo{margin:0 0 10px;color:var(--ink-soft);font-size:15px;}
+  .fiche-liens{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13.5px;}
+  .fiche-liens a{color:var(--marine-2);}
+  .fiche-chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0 6px;}
+  .fiche-chiffre{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0;}
+  .fiche-chiffre b{display:block;font-family:var(--font-titre);font-size:26px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;}
+  .fiche-chiffre span{font-size:12.5px;color:var(--ink-soft);}
+  .fiche-chiffre.alerte b{color:var(--red);}
+  .fiche-note{font-size:12.5px;color:var(--ink-soft);margin:4px 0 0;}
+  .card-fiche-btn{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--white);background:var(--marine);border:0;border-radius:6px;padding:7px 12px;cursor:pointer;font-family:inherit;}
+  .card-fiche-btn:hover{background:var(--ochre);}
+  @media (max-width:600px){
+    .fiche-choix{flex-basis:100%;justify-content:flex-start;}
+    .fiche-barre select{max-width:none;}
+    .chrono-row{flex-direction:column;gap:4px;}
+    .chrono-date{min-width:0;}
+  }
+  @media print{
+    .dev-warning, .masthead, .view-tabs, .fiche-barre, .fiche-sans-impression{display:none !important;}
+    body{background:#fff;}
+    main{padding:0;}
+    .chrono-row{break-inside:avoid;}
+    .une-details:not([open]) > *:not(summary){display:block;}
+  }
   .chrono-empty{
     padding:50px 0;
     text-align:center;
@@ -1532,6 +1569,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
     <div class="status-filters" id="unePeriodFilters"></div>
     <div id="uneResults"></div>
+  </div>
+
+  <div id="ficheView" style="display:none">
+    <div class="fiche-barre">
+      <button class="fiche-btn" id="ficheRetour" type="button">← Retour aux députés</button>
+      <label class="fiche-sans-impression fiche-choix" for="ficheChoix">Autre député
+        <select id="ficheChoix"></select>
+      </label>
+      <button class="fiche-btn fiche-btn-plein" id="ficheImprimer" type="button">Imprimer la fiche</button>
+    </div>
+    <div id="ficheContenu"></div>
   </div>
 
   <div id="deptView">
@@ -19985,6 +20033,7 @@ async function loadFreshData(){
     ACTIVITY_DATA.generated_at = fresh.generated_at;
     render();
     if(activeView === 'une') renderUne();
+    if(activeView === 'fiche') renderFiche();
   }catch(e){
     // file:// ou pas de serveur disponible : on reste sur les données embarquées
   }
@@ -20123,6 +20172,7 @@ function render(){
           <a href="https://www.assemblee-nationale.fr/dyn/deputes/${d.pa}" target="_blank" rel="noopener">Fiche AN complète</a>
           <a href="https://www.civix.fr/deputes" target="_blank" rel="noopener">Rechercher sur CIVIX (votes commentés)</a>
         </div>
+        <button class="card-fiche-btn" type="button" data-fiche="${d.pa}">Fiche complète →</button>
         ${activityHtml}
       `;
       grid.appendChild(card);
@@ -20131,6 +20181,7 @@ function render(){
     group.appendChild(grid);
     results.appendChild(group);
   });
+  results.querySelectorAll('[data-fiche]').forEach(b => b.addEventListener('click', () => ouvrirFiche(b.dataset.fiche)));
 }
 
 document.getElementById('searchInput').addEventListener('input', (e) => {
@@ -20192,8 +20243,11 @@ function switchView(viewId){
   const isMap = viewId === 'map';
   const isAssiduite = viewId === 'assiduite';
   const isUne = viewId === 'une';
-  const isChrono = !isDept && !isAbout && !isMap && !isAssiduite && !isUne;
+  const isFiche = viewId === 'fiche';
+  const isChrono = !isDept && !isAbout && !isMap && !isAssiduite && !isUne && !isFiche;
   document.getElementById('uneView').style.display = isUne ? '' : 'none';
+  document.getElementById('ficheView').style.display = isFiche ? '' : 'none';
+  if(!isFiche && location.hash.startsWith('#depute-')) history.replaceState(null, '', location.pathname + location.search);
   document.getElementById('deptView').style.display = isDept ? '' : 'none';
   document.getElementById('chronoView').style.display = isChrono ? '' : 'none';
   document.getElementById('mapView').style.display = isMap ? '' : 'none';
@@ -20833,6 +20887,143 @@ function renderUne(){
     <p class="une-why" style="margin-top:24px">Les votes ne couvrent que les 10 derniers scrutins de chaque député, complétés par la page de chaque scrutin : sur 30 jours ou 3 mois, la liste des votes est incomplète.</p>`;
 }
 
+// ---------- Fiche député : tout ce qu'on sait d'un député, pour préparer une interview ----------
+//
+// Adresse partageable : …/#depute-PA793394. Les chiffres portent sur ce que
+// le script extrait (20 dernières questions, 10 derniers textes de chaque
+// type, 10 derniers votes complétés par les pages de scrutin), pas sur
+// toute la législature : c'est écrit sur la fiche.
+
+let fichePa = null;
+
+function ouvrirFiche(pa){
+  if(!DEPUTES.some(d => d.pa === pa)) return;
+  fichePa = pa;
+  if(location.hash !== '#depute-' + pa) history.replaceState(null, '', '#depute-' + pa);
+  switchView('fiche');
+  renderFiche();
+  window.scrollTo(0, 0);
+}
+
+function ficheAnciennete(date, ref){
+  const mois = Math.floor((ref - date) / (1000 * 60 * 60 * 24 * 30.44));
+  if(mois < 1) return 'moins d\'un mois';
+  if(mois < 12) return `${mois} mois`;
+  const ans = Math.floor(mois / 12), reste = mois % 12;
+  return `${ans} an${ans > 1 ? 's' : ''}${reste ? ` et ${reste} mois` : ''}`;
+}
+
+function renderFiche(){
+  const d = DEPUTES.find(x => x.pa === fichePa);
+  const container = document.getElementById('ficheContenu');
+  const choix = document.getElementById('ficheChoix');
+  choix.innerHTML = DEPUTES.slice().sort((a, b) => a.nom.localeCompare(b.nom))
+    .map(x => `<option value="${x.pa}" ${x.pa === fichePa ? 'selected' : ''}>${x.nom} — ${x.circo}</option>`).join('');
+  if(!d){ container.innerHTML = '<div class="chrono-empty">Choisissez un député.</div>'; return; }
+
+  const rec = ACTIVITY_DATA.deputes[d.pa] || {};
+  const gc = groupeColorFor(d.pa);
+  const ref = new Date(ACTIVITY_DATA.generated_at);
+  const aujourdhui = isNaN(ref) ? new Date() : ref;
+  const photoUrl = `https://www2.assemblee-nationale.fr/static/tribun/17/photos/${d.pa.replace('PA','')}.jpg`;
+  const parDateDesc = (a, b) => (parseFrenchDate(b.date) || 0) - (parseFrenchDate(a.date) || 0);
+
+  const questions = (rec.questions || []).slice().sort(parDateDesc);
+  const propositions = (rec.propositions || []).slice().sort(parDateDesc);
+  const rapports = (rec.rapports || []).slice().sort(parDateDesc);
+  const votes = (rec.votes || []).slice().sort(parDateDesc);
+  const videos = (rec.interventions || []).slice().sort(parDateDesc);
+
+  const sansReponse = questions.filter(q => q.statut === 'Question sans réponse');
+  const repondues = questions.filter(q => /^Réponse publiée/.test(q.statut || ''));
+  const ecarts = votes.filter(v => v.conforme_groupe === false);
+  const estFinal = v => /sur l'ensemble|motion de (censure|rejet)/i.test(v.objet || '');
+
+  const a = rec.assiduite;
+  const fluxLu = DEPUTES.some(x => { const r = ACTIVITY_DATA.deputes[x.pa]; return r && r.assiduite && typeof r.assiduite.valeur === 'number'; });
+  const indice = a && typeof a.valeur === 'number' ? a.valeur : null;
+
+  // --- Angles pour l'interview ---
+  const angles = [];
+  ecarts.filter(estFinal).forEach(v => angles.push({d: parseFrenchDate(v.date), html: uneRow(v.date,
+    `A voté <span class="une-pos-${v.position}">${v.position.toLowerCase()}</span>, contrairement à la majorité de son groupe — ${(v.objet || '').replace(/^Scrutin public n°\s*\d+\s+sur\s+/, 'sur ')}`, v.url, d, uneChips(['à rebours du groupe']))}));
+  sansReponse.forEach(q => {
+    const dq = parseFrenchDate(q.date);
+    if(dq && (aujourdhui - dq) > 1000 * 60 * 60 * 24 * 60){
+      angles.push({d: dq, html: uneRow(q.date, `Toujours sans réponse du gouvernement : ${q.titre}`, q.url, d,
+        uneChips([`en attente depuis ${ficheAnciennete(dq, aujourdhui)}`]) + ' ' + uneChips(uneMotsTrouves(`${q.titre} ${q.rubrique || ''}`)))});
+    }
+  });
+  [...questions, ...propositions].forEach(t => {
+    const mots = uneMotsTrouves(`${t.titre || ''} ${t.rubrique || ''}`);
+    if(mots.length && !(t.statut === 'Question sans réponse')){
+      angles.push({d: parseFrenchDate(t.date), html: uneRow(t.date, t.titre, t.url, d,
+        uneChips([t.statut !== undefined ? 'Question' : 'Proposition de loi'], 'une-chip-type') + ' ' + uneChips(mots))});
+    }
+  });
+  angles.sort((x, y) => (y.d || 0) - (x.d || 0));
+
+  // --- Listes complètes ---
+  const ligneVote = v => uneRow(v.date, (v.objet || '').replace(/^Scrutin public n°\s*(\d+)\s+sur\s+/, (m, n) => `Scrutin n°${n} : `), v.url, d,
+    `<span class="une-chip une-chip-type">vote : <span class="une-pos-${v.position}">${v.position}</span></span>`
+    + (v.conforme_groupe === false ? ' ' + uneChips(['à rebours du groupe']) : '')
+    + (estFinal(v) ? ' ' + uneChips(['vote final ou motion'], 'une-chip-type') : ''));
+  const ligneQuestion = q => {
+    const si = qeStatutInfo(q.statut);
+    return uneRow(q.date, q.titre, q.url, d,
+      (si ? `<span class="qe-statut-badge ${si.cls}" style="margin-left:0">${si.label}</span>` : '')
+      + (q.rubrique ? ' ' + uneChips([q.rubrique], 'une-chip-type') : '') + ' ' + uneChips(uneMotsTrouves(`${q.titre} ${q.rubrique || ''}`)));
+  };
+  const ligneTexte = (t, type) => uneRow(t.date, t.titre, t.url, d, uneChips([type], 'une-chip-type') + ' ' + uneChips(uneMotsTrouves(t.titre)));
+  const ligneRapport = r => ligneTexte(r, uneTypeRapport(r) || (/_rapport-information/.test(r.url) ? "Rapport d'information" : 'Rapport'));
+  const ligneVideo = v => uneRow(v.date, '▶ ' + v.titre, v.url, d, '');
+
+  const chiffre = (n, label, alerte) => `<div class="fiche-chiffre${alerte ? ' alerte' : ''}"><b>${n}</b><span>${label}</span></div>`;
+
+  container.innerHTML = `
+    <div class="fiche-entete">
+      <img class="fiche-photo" src="${photoUrl}" alt="Photo de ${d.nom}" onerror="this.style.display='none'">
+      <div class="fiche-identite">
+        <h2 class="fiche-nom">${d.nom}</h2>
+        <p class="fiche-circo">${d.circo.replace(' · ', ', ').replace(/circ\.$/, 'circonscription')}</p>
+        <span class="card-groupe" style="background:${gc.color.bg};color:${gc.color.fg}"><span class="dot" style="background:${gc.color.fg}"></span>${gc.groupe}</span>
+        <div class="fiche-liens">
+          <a href="https://www.assemblee-nationale.fr/dyn/deputes/${d.pa}" target="_blank" rel="noopener">Fiche Assemblée nationale →</a>
+          ${a && a.slug ? `<a href="https://www.nosdeputes.fr/${a.slug}" target="_blank" rel="noopener">Fiche NosDéputés.fr →</a>` : ''}
+          <a href="https://www.assemblee-nationale.fr/dyn/deputes/${d.pa}/positions-de-vote" target="_blank" rel="noopener">Tous ses votes →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fiche-chiffres">
+      ${chiffre(ecarts.length, `vote${ecarts.length > 1 ? 's' : ''} à rebours de son groupe, sur ${votes.length} relevé${votes.length > 1 ? 's' : ''}`, ecarts.length > 0)}
+      ${chiffre(sansReponse.length, `question${sansReponse.length > 1 ? 's' : ''} sans réponse, sur ${questions.length}`)}
+      ${chiffre(repondues.length, `réponse${repondues.length > 1 ? 's' : ''} du gouvernement`)}
+      ${chiffre(propositions.length, `proposition${propositions.length > 1 ? 's' : ''} de loi déposée${propositions.length > 1 ? 's' : ''}`)}
+      ${chiffre(rapports.length, `rapport${rapports.length > 1 ? 's' : ''}`)}
+      ${chiffre(indice !== null ? indice : '—', indice !== null ? 'indice d\'activité NosDéputés.fr' : (fluxLu ? 'non suivi par NosDéputés.fr' : 'indice d\'activité indisponible'))}
+    </div>
+    <p class="fiche-note">Chiffres calculés sur les éléments extraits de l'Assemblée nationale (dernière extraction : ${isNaN(ref) ? ACTIVITY_DATA.generated_at : ref.toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'})}) : ses 20 dernières questions, ses 10 derniers textes de chaque type et ses derniers votes. Ce n'est pas un bilan de toute la législature.</p>
+
+    ${uneSection('Angles pour une interview',
+      'Votes finaux à rebours de son groupe, questions restées sans réponse depuis plus de deux mois, et sujets normands qu\'il ou elle a portés.',
+      angles.map(x => x.html), 'Rien de saillant dans les éléments extraits.')}
+    ${uneSection('Ses derniers votes', 'Les votes à rebours de son groupe sont signalés.', votes.map(ligneVote), 'Aucun vote relevé.')}
+    ${uneSection('Ses questions au gouvernement', '', questions.map(ligneQuestion), 'Aucune question relevée.')}
+    ${uneSection('Ses propositions de loi', '', propositions.map(t => ligneTexte(t, 'Proposition')), 'Aucune proposition de loi relevée.')}
+    ${uneSection('Ses rapports', 'Le rôle du député est indiqué en étiquette.', rapports.map(ligneRapport), 'Aucun rapport relevé.')}
+    ${uneSection('Ses dernières interventions en vidéo', 'Lien direct vers le passage, minutage compris.', videos.map(ligneVideo), 'Aucune intervention vidéo relevée.')}
+  `;
+}
+
+document.getElementById('ficheRetour').addEventListener('click', () => switchView('dept'));
+document.getElementById('ficheChoix').addEventListener('change', e => ouvrirFiche(e.target.value));
+document.getElementById('ficheImprimer').addEventListener('click', () => window.print());
+window.addEventListener('hashchange', () => {
+  const m = /^#depute-(PA\d+)$/.exec(location.hash);
+  if(m) ouvrirFiche(m[1]);
+});
+
 document.getElementById('chronoSearchInput').addEventListener('input', (e) => {
   chronoQuery = e.target.value;
   renderChrono();
@@ -20842,7 +21033,9 @@ buildViewTabs();
 buildFilters();
 renderFreshnessBanner();
 render();
-switchView(activeView);
+const ficheInitiale = /^#depute-(PA\d+)$/.exec(location.hash);
+if(ficheInitiale && DEPUTES.some(d => d.pa === ficheInitiale[1])) ouvrirFiche(ficheInitiale[1]);
+else switchView(activeView);
 loadFreshData();
 </script>
 </body>
