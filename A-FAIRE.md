@@ -3,7 +3,7 @@
 ## À faire
 
 - [ ] Mail hebdomadaire « La semaine de vos députés » (2 éditions : Basse- et Haute-Normandie) — exemple généré par `digest_hebdo.py`, à faire valider par 3-4 journalistes
-- [ ] Mail hebdo : envoi automatique chaque lundi (GitHub Actions + compte mail d'envoi à définir) et listes de destinataires par édition
+- [ ] Mail hebdo : choisir le compte d'envoi et renseigner les secrets GitHub (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, MAIL_FROM, MAIL_DEST_BASSE, MAIL_DEST_HAUTE, MAIL_TEST), puis faire un envoi de test
 
 - [ ] Votes : historique complet de la législature via les données ouvertes de l'AN (data.assemblee-nationale.fr) — nécessite une session dans l'environnement « veille-deputes-normandie »
 
@@ -20,3 +20,4 @@
 - [x] Votes : seuls les votes finaux, motions et amendements de députés normands sont conservés ; 50 derniers votes lus par député ; historique gardé d'un run à l'autre (12 mois glissants) ; limites affichées dans l'onglet Votes, la fiche et « À la une » — 04/12
 - [x] Robot quotidien : intègre les changements de main avant de pousser (un run du 04/12 avait perdu ses données après une fusion en cours de run) ; copie inutile de `update-daily.yml` supprimée — 04/12
 - [x] Page « rangée » : en-tête compact, 7 onglets sur une ligne (Députés = liste ou carte, Textes = propositions + rapports, À propos en pied de page), cartes députés épurées (clic → fiche), listes par paquets de 20 — 07/12
+- [x] Mail hebdo : préparé et envoyé chaque dimanche (semaine du lundi au dimanche), deux éditions, destinataires en copie cachée, mode test — 07/12
