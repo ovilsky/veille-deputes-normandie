@@ -314,6 +314,10 @@ def main():
         chemin = f"digest-{slug}.html"
         with open(chemin, "w", encoding="utf-8") as f:
             f.write(page)
+        # Objet du mail, lu par envoi_mail_hebdo.py
+        with open(f"digest-{slug}.sujet.txt", "w", encoding="utf-8") as f:
+            f.write(f"La semaine de vos députés — {edition['titre']} — "
+                    f"du {fmt_date(debut)} au {fmt_date(fin)} {fin.year}")
         print(f"✓ {chemin} — {len(out['scrutins'])} scrutins, {len(out['questions'])} questions, "
               f"{len(out['reponses'])} réponses, {len(out['textes'])} textes, {len(out['videos'])} vidéos")
 

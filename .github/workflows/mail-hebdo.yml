@@ -1,0 +1,56 @@
+name: Mail hebdomadaire « La semaine de vos députés »
+
+on:
+  schedule:
+    # Dimanche 12h UTC (13h en hiver, 14h en été). GitHub retarde parfois
+    # les tâches planifiées de plusieurs heures : partir le dimanche midi
+    # garantit une arrivée avant le lundi matin.
+    - cron: '0 12 * * 0'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Envoi de test (les deux éditions à l'adresse MAIL_TEST seulement)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Préparer les deux éditions (semaine du lundi au dimanche)
+        run: |
+          # La semaine se termine le dimanche de l'envoi (ou le dernier dimanche
+          # pour un lancement manuel un autre jour).
+          FIN=$(date -u -d "$( [ "$(date -u +%u)" = 7 ] && echo today || echo 'last sunday')" +%F)
+          python digest_hebdo.py --fin "$FIN"
+
+      - name: Envoyer
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+          MAIL_DEST_BASSE: ${{ secrets.MAIL_DEST_BASSE }}
+          MAIL_DEST_HAUTE: ${{ secrets.MAIL_DEST_HAUTE }}
+          MAIL_TEST: ${{ secrets.MAIL_TEST }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.test }}" = "true" ]; then
+            python envoi_mail_hebdo.py --test
+          else
+            python envoi_mail_hebdo.py
+          fi
