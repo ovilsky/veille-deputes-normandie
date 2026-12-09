@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T17:55:45",
+  "generated_at": "2026-12-09T20:18:53",
   "votes_politique": {
     "historique_depuis": "2026-12-04",
     "fenetre_jours": 365,
@@ -217,6 +217,30 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 12
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 18
+          }
+        },
         {
           "date": "7 décembre 2026",
           "objet": "Scrutin public n°10381 sur l'ensemble de la proposition de loi visant à faciliter la création et le fonctionnement des communes nouvelles (première lecture).",
@@ -618,14 +642,14 @@
       ],
       "interventions": [
         {
-          "date": "jeudi 3 décembre 2026",
-          "titre": "OPECST : Enseignement des sciences",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19808883?timeCode=6750.63&depute=PA840817"
+          "date": "mardi 8 décembre 2026",
+          "titre": "1ère séance : Questions orales sans débat",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19835825?timeCode=9193.33&depute=PA840817"
         },
         {
-          "date": "mercredi 2 décembre 2026",
-          "titre": "Commission des affaires culturelles : Filière cinématographique en France ; Information sur les travaux de l’Assemblée parlementaire franco-allemande (APFA) ; apprentissage de la langue du partenaire",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19797986?timeCode=2678.21&depute=PA840817"
+          "date": "mardi 8 décembre 2026",
+          "titre": "1ère séance : Questions orales sans débat",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19835825?timeCode=8831.11&depute=PA840817"
         }
       ],
       "assiduite": null
@@ -837,6 +861,31 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 40
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Abstention",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 2,
+            "Abstention": 51
+          }
+        },
         {
           "date": "7 décembre 2026",
           "objet": "Scrutin public n°10363 sur l'ensemble de la proposition de loi visant à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à faciliter l'exercice des missions d'expert judiciaire (texte de la commission mixte paritaire).",
@@ -1090,21 +1139,21 @@
       ],
       "interventions": [
         {
-          "date": "mercredi 2 décembre 2026",
-          "titre": "Commission des lois : Lutte contre les ingérences étrangères dans la vie démocratique",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19797649?timeCode=3543.78&depute=PA793394"
+          "date": "mardi 8 décembre 2026",
+          "titre": "2ème séance : Questions au Gouvernement ; Projet de loi de financement de la sécurité sociale pour 2027(nouvelle lecture)",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19838085?timeCode=1368.12&depute=PA793394"
         },
         {
-          "date": "jeudi 19 novembre 2026",
-          "titre": "2ème séance : Retrouver la confiance et l'équilibre dans les rapports locatifs (suite) ; Lutter contre la vie chère en renforçant le droit de la concurrence et de la régulation économique Outre-mer",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19733714?timeCode=12222.95&depute=PA793394"
+          "date": "mardi 8 décembre 2026",
+          "titre": "1ère séance : Questions orales sans débat",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19835825?timeCode=1468.51&depute=PA793394"
         }
       ],
       "assiduite": {
         "valeur": 74,
         "champ_source": "semaines_presence",
         "slug": "arthur-delaporte",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA793398": {
@@ -1401,7 +1450,7 @@
         "valeur": 71,
         "champ_source": "semaines_presence",
         "slug": "jeremie-patrier-leitus",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA719024": {
@@ -1636,6 +1685,30 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 28
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 30
+          }
+        },
         {
           "date": "7 décembre 2026",
           "objet": "Scrutin public n°10363 sur l'ensemble de la proposition de loi visant à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à faciliter l'exercice des missions d'expert judiciaire (texte de la commission mixte paritaire).",
@@ -1936,7 +2009,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "christophe-blanchet",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA719032": {
@@ -2161,6 +2234,30 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 26
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 27
+          }
+        },
         {
           "date": "2 décembre 2026",
           "objet": "Scrutin public n°10285 sur l'ensemble de la proposition de loi autorisant le diagnostic préimplantatoire des aneuploïdies au bénéfice des couples, et des femmes non mariées engagées dans une démarche d'assistance médicale à la procréation (première lecture).",
@@ -2521,7 +2618,7 @@
         "valeur": 64,
         "champ_source": "semaines_presence",
         "slug": "bertrand-bouyx",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA717161": {
@@ -2533,6 +2630,19 @@
       "rapports": [],
       "propositions": [],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 75,
+            "Non votant": 1
+          }
+        },
         {
           "date": "26 novembre 2026",
           "objet": "Scrutin public n°10168 sur l'ensemble de la proposition de loi visant à maintenir les pharmacies existantes dans les communes rurales (première lecture).",
@@ -2992,6 +3102,30 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 95
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 102
+          }
+        },
         {
           "date": "7 décembre 2026",
           "objet": "Scrutin public n°10363 sur l'ensemble de la proposition de loi visant à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à faciliter l'exercice des missions d'expert judiciaire (texte de la commission mixte paritaire).",
@@ -3465,7 +3599,7 @@
         "valeur": 72,
         "champ_source": "semaines_presence",
         "slug": "christine-loir",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA793608": {
@@ -3644,6 +3778,30 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 95
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 102
+          }
+        },
         {
           "date": "3 décembre 2026",
           "objet": "Scrutin public n°10315 sur l'ensemble de la proposition de loi visant à garantir l'accès à un panier diversifié de denrées alimentaires favorables à la santé et vendues à prix coûtant (première lecture).",
@@ -4111,7 +4269,7 @@
         "valeur": 64,
         "champ_source": "semaines_presence",
         "slug": "katiana-levavasseur",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA793616": {
@@ -4273,6 +4431,30 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 95
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 102
+          }
+        },
         {
           "date": "7 décembre 2026",
           "objet": "Scrutin public n°10363 sur l'ensemble de la proposition de loi visant à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à faciliter l'exercice des missions d'expert judiciaire (texte de la commission mixte paritaire).",
@@ -4722,7 +4904,7 @@
         "valeur": 75,
         "champ_source": "semaines_presence",
         "slug": "kevin-mauvieux",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA793624": {
@@ -4922,6 +5104,31 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 40
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": false,
+          "detail_groupe": {
+            "Pour": 2,
+            "Abstention": 51
+          }
+        },
         {
           "date": "7 décembre 2026",
           "objet": "Scrutin public n°10381 sur l'ensemble de la proposition de loi visant à faciliter la création et le fonctionnement des communes nouvelles (première lecture).",
@@ -5368,7 +5575,7 @@
         "valeur": 76,
         "champ_source": "semaines_presence",
         "slug": "philippe-brun",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA793632": {
@@ -5541,6 +5748,30 @@
       "rapports": [],
       "propositions": [],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 95
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 102
+          }
+        },
         {
           "date": "7 décembre 2026",
           "objet": "Scrutin public n°10381 sur l'ensemble de la proposition de loi visant à faciliter la création et le fonctionnement des communes nouvelles (première lecture).",
@@ -6099,7 +6330,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "timothee-houssin",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA266797": {
@@ -6349,6 +6580,30 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 35
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 41
+          }
+        },
         {
           "date": "7 décembre 2026",
           "objet": "Scrutin public n°10363 sur l'ensemble de la proposition de loi visant à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à faciliter l'exercice des missions d'expert judiciaire (texte de la commission mixte paritaire).",
@@ -6740,21 +6995,21 @@
       ],
       "interventions": [
         {
-          "date": "jeudi 3 décembre 2026",
-          "titre": "1ère séance : Diverses propositions de résolution et de loi dans le cadre de la journée réservée du groupe écologiste et social",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19808340?timeCode=9468.07&depute=PA266797"
+          "date": "mardi 8 décembre 2026",
+          "titre": "1ère séance : Questions orales sans débat",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19835825?timeCode=3566.81&depute=PA266797"
         },
         {
-          "date": "mercredi 18 novembre 2026",
-          "titre": "Commission des lois : Exécution effective d'une peine minimale dès la première condamnation pour violences volontaires ; Suspendre les prestations sociales pour les fraudeurs multirécidivistes ; Instaurer la responsabilité pénale des mineurs à 16 ans",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19718994?timeCode=1548.23&depute=PA266797"
+          "date": "mardi 8 décembre 2026",
+          "titre": "1ère séance : Questions orales sans débat",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19835825?timeCode=3228.94&depute=PA266797"
         }
       ],
       "assiduite": {
         "valeur": 69,
         "champ_source": "semaines_presence",
         "slug": "philippe-gosselin",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA720190": {
@@ -6964,6 +7219,32 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 75,
+            "Non votant": 1
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 74,
+            "Non votant": 1
+          }
+        },
         {
           "date": "7 décembre 2026",
           "objet": "Scrutin public n°10363 sur l'ensemble de la proposition de loi visant à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à faciliter l'exercice des missions d'expert judiciaire (texte de la commission mixte paritaire).",
@@ -7313,7 +7594,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "bertrand-sorre",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA607395": {
@@ -7518,6 +7799,19 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 75,
+            "Non votant": 1
+          }
+        },
         {
           "date": "30 novembre 2026",
           "objet": "Scrutin public n°10215 sur l'amendement n° 17 de Mme Levavasseur à l'article 2 de la proposition de loi visant à favoriser le travail en continu et en journée via la commande publique afin d'améliorer les conditions relatives au domaine social et à l'emploi (première lecture).",
@@ -7985,21 +8279,21 @@
       ],
       "interventions": [
         {
-          "date": "jeudi 3 décembre 2026",
-          "titre": "2ème séance : Diverses propositions de résolution et de loi dans le cadre de la journée réservée du groupe écologiste et social",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19812139?timeCode=3067.69&depute=PA607395"
+          "date": "mardi 8 décembre 2026",
+          "titre": "Commission des affaires économiques : Relance et décentralisation du logement (nouvelle lecture) (suite)",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19841291?timeCode=3622.16&depute=PA607395"
         },
         {
-          "date": "mercredi 2 décembre 2026",
-          "titre": "Commission des finances et Commission des affaires économiques : M. Joël Barre, délégué interministériel au nouveau nucléaire, M. Kosta Kastrindis, dir. adjoint de la Banque des territoires et M. Claude Laruelle, dir. exécutif Groupe du groupe EDF",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19800025?timeCode=7155.94&depute=PA607395"
+          "date": "mardi 8 décembre 2026",
+          "titre": "Commission des affaires économiques : Relance et décentralisation du logement (nouvelle lecture) (suite)",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19841291?timeCode=655.87&depute=PA607395"
         }
       ],
       "assiduite": {
         "valeur": 69,
         "champ_source": "semaines_presence",
         "slug": "stephane-travert",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA794270": {
@@ -8219,6 +8513,31 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 40
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Abstention",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 2,
+            "Abstention": 51
+          }
+        },
         {
           "date": "26 novembre 2026",
           "objet": "Scrutin public n°10168 sur l'ensemble de la proposition de loi visant à maintenir les pharmacies existantes dans les communes rurales (première lecture).",
@@ -8487,7 +8806,7 @@
         "valeur": 67,
         "champ_source": "semaines_presence",
         "slug": "anna-pic",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA643192": {
@@ -8666,6 +8985,31 @@
       ],
       "propositions": [],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 40
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Abstention",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 2,
+            "Abstention": 51
+          }
+        },
         {
           "date": "3 décembre 2026",
           "objet": "Scrutin public n°10315 sur l'ensemble de la proposition de loi visant à garantir l'accès à un panier diversifié de denrées alimentaires favorables à la santé et vendues à prix coûtant (première lecture).",
@@ -8966,21 +9310,21 @@
       ],
       "interventions": [
         {
-          "date": "jeudi 3 décembre 2026",
-          "titre": "2ème séance : Diverses propositions de résolution et de loi dans le cadre de la journée réservée du groupe écologiste et social",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19812139?timeCode=16988.33&depute=PA643192"
+          "date": "mardi 8 décembre 2026",
+          "titre": "1ère séance : Questions orales sans débat",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19835825?timeCode=13206.66&depute=PA643192"
         },
         {
-          "date": "mercredi 2 décembre 2026",
-          "titre": "Commission du développement durable : Mieux protéger, mieux gérer et mieux valoriser la forêt et ses produits",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19798029?timeCode=1796.56&depute=PA643192"
+          "date": "mardi 8 décembre 2026",
+          "titre": "1ère séance : Questions orales sans débat",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19835825?timeCode=12927.77&depute=PA643192"
         }
       ],
       "assiduite": {
         "valeur": 74,
         "champ_source": "semaines_presence",
         "slug": "chantal-jourdan",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA794750": {
@@ -9170,6 +9514,18 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 41
+          }
+        },
         {
           "date": "26 novembre 2026",
           "objet": "Scrutin public n°10168 sur l'ensemble de la proposition de loi visant à maintenir les pharmacies existantes dans les communes rurales (première lecture).",
@@ -9601,6 +9957,30 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 35
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 41
+          }
+        },
         {
           "date": "7 décembre 2026",
           "objet": "Scrutin public n°10381 sur l'ensemble de la proposition de loi visant à faciliter la création et le fonctionnement des communes nouvelles (première lecture).",
@@ -10256,6 +10636,31 @@
       ],
       "votes": [
         {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 40
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Abstention",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 2,
+            "Abstention": 51
+          }
+        },
+        {
           "date": "3 décembre 2026",
           "objet": "Scrutin public n°10286 sur la proposition de résolution visant à faire reconnaître l'origine professionnelle du cancer du sein (article 34-1 de la Constitution).",
           "type_vote": "final",
@@ -10767,6 +11172,32 @@
       ],
       "votes": [
         {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 75,
+            "Non votant": 1
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 74,
+            "Non votant": 1
+          }
+        },
+        {
           "date": "2 décembre 2026",
           "objet": "Scrutin public n°10285 sur l'ensemble de la proposition de loi autorisant le diagnostic préimplantatoire des aneuploïdies au bénéfice des couples, et des femmes non mariées engagées dans une démarche d'assistance médicale à la procréation (première lecture).",
           "type_vote": "final",
@@ -11089,7 +11520,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "annie-vidal",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA796106": {
@@ -11284,6 +11715,32 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 13
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Abstention",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": false,
+          "detail_groupe": {
+            "Pour": 4,
+            "Contre": 5,
+            "Abstention": 4
+          }
+        },
         {
           "date": "3 décembre 2026",
           "objet": "Scrutin public n°10288 sur l'ensemble de la proposition de loi visant à mieux indemniser les dégâts sur les biens immobiliers causés par le retrait-gonflement de l'argile (deuxième lecture).",
@@ -11752,6 +12209,18 @@
       ],
       "votes": [
         {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Abstention",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Abstention": 56
+          }
+        },
+        {
           "date": "7 décembre 2026",
           "objet": "Scrutin public n°10381 sur l'ensemble de la proposition de loi visant à faciliter la création et le fonctionnement des communes nouvelles (première lecture).",
           "type_vote": "final",
@@ -12037,7 +12506,7 @@
         "valeur": 69,
         "champ_source": "semaines_presence",
         "slug": "alma-dufour",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA774958": {
@@ -12272,6 +12741,31 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 40
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Abstention",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 2,
+            "Abstention": 51
+          }
+        },
         {
           "date": "3 décembre 2026",
           "objet": "Scrutin public n°10287 sur l'ensemble de la proposition de loi visant à la réparation des préjudices résultant de la traite et de l'esclavage (première lecture).",
@@ -12700,12 +13194,12 @@
       "interventions": [
         {
           "date": "mercredi 2 décembre 2026",
-          "titre": "1ère séance : Questions au gouvernement ; Prestation de serment de deux juges suppléants à la Cour de justice de la République ; Création d'un ordre national des audioprothésistes ; Diagnostic préimplantatoire des aneuploïdies",
+          "titre": "1ère séance : Questions au Gouvernement ; Prestation de serment de deux juges suppléants à la Cour de justice de la République ; Création d'un ordre national des audioprothésistes ; Diagnostic préimplantatoire des aneuploïdies",
           "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19802800?timeCode=1967.48&depute=PA774958"
         },
         {
           "date": "mercredi 2 décembre 2026",
-          "titre": "1ère séance : Questions au gouvernement ; Prestation de serment de deux juges suppléants à la Cour de justice de la République ; Création d'un ordre national des audioprothésistes ; Diagnostic préimplantatoire des aneuploïdies",
+          "titre": "1ère séance : Questions au Gouvernement ; Prestation de serment de deux juges suppléants à la Cour de justice de la République ; Création d'un ordre national des audioprothésistes ; Diagnostic préimplantatoire des aneuploïdies",
           "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19802800?timeCode=1695.42&depute=PA774958"
         }
       ],
@@ -12713,7 +13207,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "gerard-leseul",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA841825": {
@@ -12892,6 +13386,30 @@
         }
       ],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 95
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 102
+          }
+        },
         {
           "date": "3 décembre 2026",
           "objet": "Scrutin public n°10287 sur l'ensemble de la proposition de loi visant à la réparation des préjudices résultant de la traite et de l'esclavage (première lecture).",
@@ -13643,6 +14161,30 @@
       ],
       "votes": [
         {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 26
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 27
+          }
+        },
+        {
           "date": "7 décembre 2026",
           "objet": "Scrutin public n°10363 sur l'ensemble de la proposition de loi visant à améliorer les moyens d'action de l'Agence de gestion et de recouvrement des avoirs saisis et confisqués et à faciliter l'exercice des missions d'expert judiciaire (texte de la commission mixte paritaire).",
           "type_vote": "final",
@@ -14077,6 +14619,32 @@
       ],
       "votes": [
         {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10383",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 13
+          }
+        },
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 4,
+            "Contre": 5,
+            "Abstention": 4
+          }
+        },
+        {
           "date": "3 décembre 2026",
           "objet": "Scrutin public n°10315 sur l'ensemble de la proposition de loi visant à garantir l'accès à un panier diversifié de denrées alimentaires favorables à la santé et vendues à prix coûtant (première lecture).",
           "type_vote": "final",
@@ -14388,21 +14956,21 @@
       ],
       "interventions": [
         {
+          "date": "mardi 8 décembre 2026",
+          "titre": "2ème séance : Questions au Gouvernement ; Projet de loi de financement de la sécurité sociale pour 2027(nouvelle lecture)",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19838085?timeCode=4571.71&depute=PA335612"
+        },
+        {
           "date": "mercredi 18 novembre 2026",
           "titre": "Commission des affaires étrangères : M. Jérémie Pellet, directeur général d’Expertise France ; Déplacement d’une délégation à Oulan-Bator à l’occasion de la COP 17",
           "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19718982?timeCode=3624.02&depute=PA335612"
-        },
-        {
-          "date": "mercredi 4 novembre 2026",
-          "titre": "Commission des affaires étrangères : Accord France-Tanzanie relatif aux services aériens ; Accord France-Antigua-et-Barbuda relatif aux services aériens",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19679720?timeCode=4831.11&depute=PA335612"
         }
       ],
       "assiduite": {
         "valeur": 73,
         "champ_source": "semaines_presence",
         "slug": "jean-paul-lecoq",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA795270": {
@@ -14575,6 +15143,18 @@
       "rapports": [],
       "propositions": [],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 27
+          }
+        },
         {
           "date": "24 novembre 2026",
           "objet": "Scrutin public n°10102 sur l'ensemble du projet de loi visant la relance et la décentralisation du logement (première lecture).",
@@ -14850,7 +15430,7 @@
         "valeur": 76,
         "champ_source": "semaines_presence",
         "slug": "marie-agnes-poussier-winsback",
-        "date_donnees": "2026-12-08"
+        "date_donnees": "2026-12-09"
       }
     },
     "PA841837": {
@@ -15029,6 +15609,18 @@
       ],
       "propositions": [],
       "votes": [
+        {
+          "date": "9 décembre 2026",
+          "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10382",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 102
+          }
+        },
         {
           "date": "2 décembre 2026",
           "objet": "Scrutin public n°10271 sur l'ensemble de la proposition de loi portant création d'un ordre national des audioprothésistes (première lecture).",
@@ -15318,6 +15910,6 @@
   },
   "assiduite_statut": {
     "a_jour": true,
-    "date_donnees": "2026-12-08"
+    "date_donnees": "2026-12-09"
   }
 }
