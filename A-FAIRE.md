@@ -1,11 +1,15 @@
 # À faire — Veille des députés normands
 
+## Priorité
+
+- [ ] **Passer aux données ouvertes de l'Assemblée** (data.assemblee-nationale.fr) : historique complet des votes depuis juillet 2024, collecte plus rapide et plus fiable, condition pour étendre l'outil à d'autres régions. À faire dans une nouvelle session ouverte dans l'environnement « veille-deputes-normandie » (accès réseau au site des données ouvertes). Rappel hebdomadaire programmé.
+
 ## À faire
 
-- [ ] Mail hebdomadaire « La semaine de vos députés » (2 éditions : Basse- et Haute-Normandie) — exemple généré par `digest_hebdo.py`, à faire valider par 3-4 journalistes
-- [ ] Mail hebdo : choisir le compte d'envoi et renseigner les secrets GitHub (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, MAIL_FROM, MAIL_DEST_BASSE, MAIL_DEST_HAUTE, MAIL_TEST), puis faire un envoi de test
-
-- [ ] Votes : historique complet de la législature via les données ouvertes de l'AN (data.assemblee-nationale.fr) — nécessite une session dans l'environnement « veille-deputes-normandie »
+- [ ] Mail hebdo : faire valider le format par 3-4 journalistes testeurs (mail de recrutement prêt)
+- [ ] Mail hebdo : mettre les listes de destinataires définitives dans les secrets MAIL_DEST_BASSE et MAIL_DEST_HAUTE
+- [ ] Hébergement interne : transmettre la note au service concerné (dépôt privé, serveur web avec contrôle d'accès, relais SMTP interne)
+- [ ] Extension à d'autres régions : un fichier de configuration par région, puis une région pilote (après les données ouvertes)
 
 ## Fait
 
@@ -21,3 +25,4 @@
 - [x] Robot quotidien : intègre les changements de main avant de pousser (un run du 04/12 avait perdu ses données après une fusion en cours de run) ; copie inutile de `update-daily.yml` supprimée — 04/12
 - [x] Page « rangée » : en-tête compact, 7 onglets sur une ligne (Députés = liste ou carte, Textes = propositions + rapports, À propos en pied de page), cartes députés épurées (clic → fiche), listes par paquets de 20 — 07/12
 - [x] Mail hebdo : préparé et envoyé chaque dimanche (semaine du lundi au dimanche), deux éditions, destinataires en copie cachée, mode test — 07/12
+- [x] Mail hebdo : compte Brevo configuré, secrets GitHub renseignés, envoi de test réussi — 07/12
