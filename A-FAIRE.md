@@ -11,6 +11,11 @@
 - [ ] Hébergement interne : transmettre la note au service concerné (dépôt privé, serveur web avec contrôle d'accès, relais SMTP interne)
 - [ ] Extension à d'autres régions : un fichier de configuration par région, puis une région pilote (après les données ouvertes)
 
+### Préparer le passage de relais (indispensable avant un déploiement national)
+
+- [ ] **Procédure simple pour gérer les destinataires de la newsletter**, utilisable sans compétence technique ni accès au dépôt. Aujourd'hui, ajouter ou retirer une adresse impose de modifier un secret GitHub. Piste la plus simple : une liste de diffusion interne par édition, gérée par chaque rédaction ; le robot n'envoie qu'à l'adresse de la liste. Rédiger ensuite une fiche pas à pas d'une page.
+- [ ] **Brief pour un agent IA** (fichier `CLAUDE.md` à la racine du dépôt, lu automatiquement par Claude Code) : objectif de l'outil, architecture, rôle de chaque fichier, procédures courantes (vérifier un run, corriger une collecte, envoyer un mail de test, ajouter une région), pièges connus (historique des votes dans `activite-data.json`, licence de la police, homonymes, politesse envers le site de l'Assemblée, retards de GitHub) et règles de travail (tester avant de pousser, passer par des pull requests). But : qu'une autre personne puisse maintenir et faire évoluer l'outil avec un agent IA, sans dépendre de François.
+
 ## Fait
 
 - [x] Assiduité : ne plus vider l'onglet quand NosDéputés.fr ne répond pas (réessais + reprise des valeurs précédentes + bandeau d'avertissement) — 25/09
