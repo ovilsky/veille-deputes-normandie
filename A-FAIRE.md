@@ -14,7 +14,6 @@
 ### Préparer le passage de relais (indispensable avant un déploiement national)
 
 - [ ] **Procédure simple pour gérer les destinataires de la newsletter**, utilisable sans compétence technique ni accès au dépôt. Aujourd'hui, ajouter ou retirer une adresse impose de modifier un secret GitHub. Piste la plus simple : une liste de diffusion interne par édition, gérée par chaque rédaction ; le robot n'envoie qu'à l'adresse de la liste. Rédiger ensuite une fiche pas à pas d'une page.
-- [ ] **Brief pour un agent IA** (fichier `CLAUDE.md` à la racine du dépôt, lu automatiquement par Claude Code) : objectif de l'outil, architecture, rôle de chaque fichier, procédures courantes (vérifier un run, corriger une collecte, envoyer un mail de test, ajouter une région), pièges connus (historique des votes dans `activite-data.json`, licence de la police, homonymes, politesse envers le site de l'Assemblée, retards de GitHub) et règles de travail (tester avant de pousser, passer par des pull requests). But : qu'une autre personne puisse maintenir et faire évoluer l'outil avec un agent IA, sans dépendre de François.
 
 ## Fait
 
@@ -31,3 +30,4 @@
 - [x] Page « rangée » : en-tête compact, 7 onglets sur une ligne (Députés = liste ou carte, Textes = propositions + rapports, À propos en pied de page), cartes députés épurées (clic → fiche), listes par paquets de 20 — 07/12
 - [x] Mail hebdo : préparé et envoyé chaque dimanche (semaine du lundi au dimanche), deux éditions, destinataires en copie cachée, mode test — 07/12
 - [x] Mail hebdo : compte Brevo configuré, secrets GitHub renseignés, envoi de test réussi — 07/12
+- [x] Brief pour un agent IA : `CLAUDE.md` à la racine (objectif, architecture, fichiers, règles de collecte, procédures, pièges, priorités) — 09/12
