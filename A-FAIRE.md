@@ -1,15 +1,11 @@
 # À faire — Veille des députés normands
 
-## Priorité
-
-- [ ] **Passer aux données ouvertes de l'Assemblée** (data.assemblee-nationale.fr) : historique complet des votes depuis juillet 2024, collecte plus rapide et plus fiable, condition pour étendre l'outil à d'autres régions. À faire dans une nouvelle session ouverte dans l'environnement « veille-deputes-normandie » (accès réseau au site des données ouvertes). Rappel hebdomadaire programmé.
-
 ## À faire
 
 - [ ] Mail hebdo : faire valider le format par 3-4 journalistes testeurs (mail de recrutement prêt)
 - [ ] Mail hebdo : mettre les listes de destinataires définitives dans les secrets MAIL_DEST_BASSE et MAIL_DEST_HAUTE
 - [ ] Hébergement interne : transmettre la note au service concerné (dépôt privé, serveur web avec contrôle d'accès, relais SMTP interne)
-- [ ] Extension à d'autres régions : un fichier de configuration par région, puis une région pilote (après les données ouvertes)
+- [ ] Extension à d'autres régions : un fichier de configuration par région, puis une région pilote (les votes sont prêts : les données ouvertes couvrent tous les députés)
 
 ### Préparer le passage de relais (indispensable avant un déploiement national)
 
@@ -31,3 +27,4 @@
 - [x] Mail hebdo : préparé et envoyé chaque dimanche (semaine du lundi au dimanche), deux éditions, destinataires en copie cachée, mode test — 07/12
 - [x] Mail hebdo : compte Brevo configuré, secrets GitHub renseignés, envoi de test réussi — 07/12
 - [x] Brief pour un agent IA : `CLAUDE.md` à la racine (objectif, architecture, fichiers, règles de collecte, procédures, pièges, priorités) — 09/12
+- [x] Votes lus dans les données ouvertes de l'AN : toute la législature depuis le 8 octobre 2024 (plus de limite des 50 derniers votes), groupe au moment du vote (Philippe Brun non inscrit depuis le 17/09), majorité du groupe recalculée (champ de l'AN faux dans ~3 % des cas), mises au point et votes par délégation signalés, article unique compté comme vote final, procédure et amendements mal orthographiés par l'AN correctement écartés, encadré des limites réécrit — 11/12

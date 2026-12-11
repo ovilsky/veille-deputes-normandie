@@ -1052,6 +1052,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   }
   .qe-conforme-oui{background:#eaf2ec;color:#2f6b3a;}
   .qe-conforme-non{background:#f7e9e2;color:var(--red);font-weight:700;}
+  .qe-conforme-info{background:var(--parchment-2);color:var(--ink-soft);}
   .qe-empty{
     font-size:12px;
     color:var(--ink-soft);
@@ -1682,7 +1683,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   <div id="aboutView" class="legend" style="display:none">
     <h2>À propos de cet outil</h2>
-    <p>Répertoire consolidé des 28 députés des cinq départements normands, avec accès direct aux votes, textes, questions écrites et interventions vidéo. Les données sont extraites chaque jour du site de l'Assemblée nationale.</p>
+    <p>Répertoire consolidé des 28 députés des cinq départements normands, avec accès direct aux votes, textes, questions écrites et interventions vidéo. Les données sont extraites chaque jour du site de l'Assemblée nationale et, pour les votes, de ses données ouvertes.</p>
     <h2>Note méthodologique</h2>
     <p>Cet outil v1 est un <b>répertoire curé</b>, pas encore un flux automatisé. Il pointe vers les bonnes sources pour chaque type de suivi, en attendant le branchement de l'automatisation (étape 2).</p>
     <table>
@@ -1691,15 +1692,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <tr><td>Questions écrites</td><td>Fiche AN — <code>/dyn/deputes/{PA}/questions</code></td><td><b>Automatisé.</b> Titre, date, statut.</td></tr>
       <tr><td>Rapports</td><td>Fiche AN — <code>/dyn/deputes/{PA}/documents?typeDocument=rapport</code></td><td><b>Automatisé.</b> Titre, date, lien vers le texte.</td></tr>
       <tr><td>Propositions de loi</td><td>Fiche AN — <code>/dyn/deputes/{PA}/documents?typeDocument=proposition</code></td><td><b>Automatisé.</b> Titre, date, lien vers le texte.</td></tr>
-      <tr><td>Positions de vote</td><td>Fiche AN — <code>/dyn/deputes/{PA}/positions-de-vote</code> + détail par groupe de chaque scrutin</td><td><b>Automatisé</b>. Seuls sont conservés les votes finaux sur un texte, les motions et les amendements déposés par un député normand ; historique gardé d'un jour à l'autre sur 12 mois glissants, à partir de sa mise en place (décembre 2026). Pour/Contre/Abstention affiché, avec badge « comme son groupe » / « contre son groupe » calculé en comparant à la position majoritaire du groupe sur ce scrutin.</td></tr>
+      <tr><td>Positions de vote</td><td>Données ouvertes de l'AN — <code>data.assemblee-nationale.fr</code> : fichier de tous les scrutins de la législature et fichier des groupes politiques</td><td><b>Automatisé</b>, chaque jour. Tous les scrutins publics depuis le premier (8 octobre 2024) sont lus ; seuls sont conservés les votes finaux sur un texte, les motions, les déclarations du gouvernement et les amendements déposés par un député normand. Pour / Contre / Abstention / Non votant, avec badge « comme son groupe » / « contre son groupe » calculé sur le décompte du groupe auquel le député appartenait au moment du vote ; votes par délégation et mises au point signalés.</td></tr>
       <tr><td>Groupe politique</td><td>Liste officielle par groupe, Assemblée nationale (17e législature)</td><td>Affiché sous le nom de chaque député, avec une couleur.</td></tr>
       <tr><td>Interventions vidéo</td><td>Fiche AN — <code>/dyn/deputes/{PA}/interventions</code></td><td><b>Automatisé.</b> Les 2 interventions les plus récentes (commission ou séance), avec lien direct vers l'extrait vidéo horodaté.</td></tr>
       <tr><td>Amendements déposés</td><td>Aucune page par député trouvée ; uniquement un moteur de recherche global ou l'archive complète en XML/JSON</td><td>Hors périmètre pour l'instant (sur demande).</td></tr>
       <tr><td>Assiduité / indice d'activité</td><td>API ouverte NosDéputés.fr (Regards Citoyens) — <code>/synthese/data/json</code>, licence ODbL</td><td><b>Automatisé.</b> N'est <u>pas</u> un taux de présence brute (voir avertissement dans l'onglet « Assiduité ») — indicateur composite d'activité parlementaire, affiché tel quel avec sa source.</td></tr>
     </table>
-    <p><b>Vue « Positions de vote » :</b> les votes y sont regroupés par scrutin (et non plus un par député) — chaque carte montre le sujet, le résultat global, un graphique Pour/Contre/Abstention parmi les députés normands suivis, et la liste de leurs positions individuelles. Un bouton « ⬇ CSV » exporte les données de ce scrutin (député, département, groupe, position, conformité à son groupe).</p>
+    <p><b>Vue « Positions de vote » :</b> les votes y sont regroupés par scrutin (et non plus un par député) — chaque carte montre le sujet, le résultat global, un graphique Pour/Contre/Abstention parmi les députés normands suivis, et la liste de leurs positions individuelles. Un bouton « ⬇ CSV » exporte les données de ce scrutin (député, département, groupe actuel et groupe au moment du vote, position, conformité à son groupe, précisions).</p>
     <p><b>À propos des couleurs de groupe :</b> l'Assemblée nationale ne publie pas de couleur officielle par groupe politique. Les couleurs affichées suivent une convention éditoriale courante dans la presse française (proche de celle utilisée pour les graphiques d'hémicycle) — ce ne sont pas des couleurs officielles.</p>
-    <p><b>Limite du badge « contre son groupe » :</b> il compare la position individuelle à la position <i>majoritaire</i> du groupe sur ce scrutin précis. Si le groupe est partagé de façon quasi égale (ex. 30 pour / 28 contre), le badge « dissident » peut apparaître alors que le vote reflète une vraie division interne plutôt qu'un désaccord isolé — le détail du décompte du groupe est inclus dans les données pour vérification.</p>
+    <p><b>Limite du badge « contre son groupe » :</b> il compare la position individuelle à la position <i>majoritaire</i> du groupe (celui auquel le député appartenait ce jour-là) sur ce scrutin précis, recalculée sur le décompte officiel. Aucun badge pour les non-inscrits ni en cas d'égalité dans le groupe. Si le groupe est partagé de façon quasi égale (ex. 30 pour / 28 contre), le badge « dissident » peut apparaître alors que le vote reflète une vraie division interne plutôt qu'un désaccord isolé — le détail du décompte du groupe est inclus dans les données pour vérification.</p>
     <p><b>Mise à jour des données :</b> le script planifié réécrit directement ce fichier HTML chaque jour avec les données fraîches. Pas de serveur ni de manipulation nécessaire : il suffit d'ouvrir (ou de rafraîchir, si déjà ouvert) ce fichier pour voir les dernières données. Voir le guide d'installation fourni séparément.</p>
   </div>
 </main>
@@ -1894,7 +1895,7 @@ const GROUPES_PAR_DEFAUT = {
   "PA793672": "Rassemblement National",
   "PA793608": "Rassemblement National",
   "PA793616": "Rassemblement National",
-  "PA793624": "Socialistes et apparentés",
+  "PA793624": "Non inscrit",
   "PA793632": "Rassemblement National",
   "PA266797": "Droite Républicaine",
   "PA720190": "Ensemble pour la République",
@@ -18275,6 +18276,7 @@ const GROUP_COLORS = {
   "Libertés, Indépendants, Outre-mer et Territoires": { bg: "#eaf0e6", fg: "#4b6b3c" },
   "Gauche Démocrate et Républicaine": { bg: "#f6e1e1", fg: "#7a1f2b" },
   "Union des droites pour la République": { bg: "#e6e2ea", fg: "#3a2255" },
+  "Non inscrit": { bg: "#ececec", fg: "#4d4d4d" },
 };
 const DEFAULT_GROUP_COLOR = { bg: "#ece7d8", fg: "#5b5648" };
 
@@ -18289,6 +18291,8 @@ async function loadFreshData(){
     const fresh = await res.json();
     Object.assign(ACTIVITY_DATA.deputes, fresh.deputes);
     ACTIVITY_DATA.generated_at = fresh.generated_at;
+    if(fresh.votes_politique) ACTIVITY_DATA.votes_politique = fresh.votes_politique;
+    if(fresh.assiduite_statut) ACTIVITY_DATA.assiduite_statut = fresh.assiduite_statut;
     render();
     if(activeView === 'une') renderUne();
     if(activeView === 'fiche') renderFiche();
@@ -18781,11 +18785,12 @@ function csvEscape(val){
 function downloadVoteCSV(groupIdx){
   const group = voteGroupsCache[groupIdx];
   if(!group) return;
-  const header = ['Député', 'Département', 'Groupe politique', 'Position', 'Conforme à son groupe', 'Date', 'Objet du scrutin', 'Lien'];
+  const header = ['Député', 'Département', 'Groupe politique actuel', 'Groupe au moment du vote', 'Position', 'Conforme à son groupe', 'Précisions', 'Date', 'Objet du scrutin', 'Lien'];
   const rows = group.items.map(({item, depute}) => {
     const gc = groupeColorFor(depute.pa);
     const conforme = item.conforme_groupe === true ? 'Oui' : item.conforme_groupe === false ? 'Non' : 'Non déterminé';
-    return [depute.nom, DEPT_NAMES[depute.dept], gc.groupe, item.position || '', conforme, item.date || '', group.objet || '', item.url || ''];
+    const precisions = [item.par_delegation ? 'par délégation' : '', item.mise_au_point ? `mise au point : souhaitait voter ${item.mise_au_point}` : ''].filter(Boolean).join(' ; ');
+    return [depute.nom, DEPT_NAMES[depute.dept], gc.groupe, item.groupe || gc.groupe, item.position || '', conforme, precisions, item.date || '', group.objet || '', item.url || ''];
   });
   const csv = [header, ...rows].map(r => r.map(csvEscape).join(';')).join('\r\n');
   const blob = new Blob(['\ufeff' + csv], {type: 'text/csv;charset=utf-8;'});
@@ -18851,11 +18856,14 @@ function renderVotesGrouped(){
       let conformeBadge = '';
       if(item.conforme_groupe === true) conformeBadge = `<span class="qe-conforme qe-conforme-oui">comme son groupe</span>`;
       else if(item.conforme_groupe === false) conformeBadge = `<span class="qe-conforme qe-conforme-non">⚡ contre son groupe</span>`;
+      const precisions = votePrecisions(item, depute)
+        .map(t => `<span class="qe-conforme qe-conforme-info">${t}</span>`).join('');
+      const posAutre = byPosition[item.position] ? '' : `<span class="qe-conforme qe-conforme-info">${item.position || 'position inconnue'}</span>`;
       return `
         <div class="vote-depute-row">
           <span class="vote-depute-nom">${depute.nom}</span>
           <span class="card-groupe" style="background:${gc.color.bg};color:${gc.color.fg}"><span class="dot" style="background:${gc.color.fg}"></span>${gc.groupe}</span>
-          ${conformeBadge}
+          ${posAutre}${conformeBadge}${precisions}
         </div>`;
     };
 
@@ -18872,7 +18880,7 @@ function renderVotesGrouped(){
 
     const autresSection = autres.length ? `
       <div class="vote-pos-group">
-        <p class="vote-pos-heading">Autre / non déterminé <span class="vote-pos-count">(${autres.length})</span></p>
+        <p class="vote-pos-heading">Non votant / non enregistré <span class="vote-pos-count">(${autres.length})</span></p>
         ${autres.sort((a,b) => a.depute.nom.localeCompare(b.depute.nom)).map(renderDeputeLine).join('')}
       </div>` : '';
 
@@ -18911,14 +18919,36 @@ function voteEstFinal(v){
 }
 function voteEstAmendementNormand(v){ return v.type_vote === 'amendement normand'; }
 
+// Précisions sur un vote, à afficher à côté de la position : groupe au
+// moment du vote s'il a changé depuis, vote par délégation, mise au point.
+function votePrecisions(v, depute){
+  const out = [];
+  const actuel = groupeColorFor(depute.pa).groupe;
+  if(v.groupe && v.groupe !== actuel) out.push(`groupe au moment du vote : ${v.groupe}`);
+  if(v.par_delegation) out.push('par délégation');
+  if(v.mise_au_point && v.mise_au_point !== v.position) out.push(`mise au point : souhaitait voter ${v.mise_au_point.toLowerCase()}`);
+  return out;
+}
+
 function votesLimiteHtml(){
   const pol = ACTIVITY_DATA.votes_politique || {};
   const fmt = iso => new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'});
   const depuis = pol.historique_depuis ? fmt(pol.historique_depuis) : null;
-  return `<div class="votes-limite" role="note">
+  if(!pol.source){
+    // Données produites avant le passage aux données ouvertes (décembre 2026).
+    return `<div class="votes-limite" role="note">
     <b>Quels votes figurent ici ?</b> Seulement les <b>votes finaux</b> sur un texte, les <b>motions</b> (censure, rejet…) et les <b>amendements déposés par un député normand</b>. Les votes sur les autres amendements et sur les articles ne sont pas conservés.<br>
     <b>Depuis quand ?</b> ${depuis ? `L'historique est conservé depuis le ${depuis}` : 'L\'historique est conservé à partir de la mise en place'}, sur 12 mois glissants. Avant cette date, seuls les votes les plus récents de chaque député sont présents : un vote absent ici n'est pas forcément un vote manqué.<br>
     Pour la liste complète des votes d'un député, consultez sa fiche sur le site de l'Assemblée nationale.
+  </div>`;
+  }
+  const perime = pol.a_jour === false
+    ? `<b>⚠ Votes non actualisés :</b> les données de l'Assemblée nationale étaient injoignables lors de la dernière mise à jour. Les votes ci-dessous ${pol.date_donnees ? `sont à jour au ${fmt(pol.date_donnees)}` : 'proviennent d\'une mise à jour précédente'} : les scrutins plus récents manquent.<br>`
+    : '';
+  return `<div class="votes-limite" role="note">
+    ${perime}<b>D'où viennent ces votes ?</b> Des données ouvertes officielles de l'Assemblée nationale, publiées chaque nuit${pol.dernier_scrutin ? ` (dernier scrutin pris en compte : n°${pol.dernier_scrutin})` : ''}. Tous les scrutins publics de la législature sont lus, ${depuis ? `depuis le premier, le ${depuis}` : 'depuis le premier'}.<br>
+    <b>Quels votes figurent ici ?</b> Seulement les <b>votes finaux</b> sur un texte (ensemble d'un texte, parties du budget, article unique d'une proposition de loi ou de résolution), les <b>motions</b> (censure, rejet…), les <b>déclarations du gouvernement</b> et les <b>amendements déposés par un député normand</b>. Les votes sur les autres amendements, sur les articles et sur la procédure ne sont pas conservés.<br>
+    <b>À savoir avant de publier :</b> un député absent d'un scrutin n'y apparaît pas. « Non votant » ne veut pas dire absent : le député présidant la séance et les membres du gouvernement ne votent pas. Une <b>mise au point</b> (« souhaitait voter pour ») est signalée mais ne change pas le vote officiel ; « Non enregistré » : le député ne figure pas dans le décompte officiel, seulement dans une mise au point. « À rebours du groupe » : position différente de celle de la majorité de son groupe <b>au moment du vote</b> (rien n'est indiqué pour les non-inscrits ni en cas d'égalité dans le groupe). Un député élu en cours de législature, ou parti au gouvernement, n'a de votes que pour sa période de mandat.
   </div>`;
 }
 
@@ -19101,7 +19131,7 @@ function renderUne(){
         const final = voteEstFinal(v);
         ecarts.push({d: dv, final, html: uneRow(v.date,
           `A voté <span class="une-pos-${v.position}">${v.position.toLowerCase()}</span>, contrairement à la majorité de son groupe — ${(v.objet || '').replace(/^Scrutin public n°\s*\d+\s+sur\s+/, 'sur ')}`,
-          v.url, depute, '')});
+          v.url, depute, uneChips(votePrecisions(v, depute), 'une-chip-type'))});
       }
     });
   });
@@ -19233,7 +19263,7 @@ function renderFiche(){
   // --- Angles pour l'interview ---
   const angles = [];
   ecarts.filter(estFinal).forEach(v => angles.push({d: parseFrenchDate(v.date), html: uneRow(v.date,
-    `A voté <span class="une-pos-${v.position}">${v.position.toLowerCase()}</span>, contrairement à la majorité de son groupe — ${(v.objet || '').replace(/^Scrutin public n°\s*\d+\s+sur\s+/, 'sur ')}`, v.url, d, uneChips(['à rebours du groupe']))}));
+    `A voté <span class="une-pos-${v.position}">${v.position.toLowerCase()}</span>, contrairement à la majorité de son groupe — ${(v.objet || '').replace(/^Scrutin public n°\s*\d+\s+sur\s+/, 'sur ')}`, v.url, d, uneChips(['à rebours du groupe']) + ' ' + uneChips(votePrecisions(v, d), 'une-chip-type'))}));
   sansReponse.forEach(q => {
     const dq = parseFrenchDate(q.date);
     if(dq && (aujourdhui - dq) > 1000 * 60 * 60 * 24 * 60){
@@ -19254,7 +19284,13 @@ function renderFiche(){
   const ligneVote = v => uneRow(v.date, (v.objet || '').replace(/^Scrutin public n°\s*(\d+)\s+sur\s+/, (m, n) => `Scrutin n°${n} : `), v.url, d,
     `<span class="une-chip une-chip-type">vote : <span class="une-pos-${v.position}">${v.position}</span></span>`
     + (v.conforme_groupe === false ? ' ' + uneChips(['à rebours du groupe']) : '')
-    + (voteEstAmendementNormand(v) ? ' ' + uneChips(['amendement d\'un député normand'], 'une-chip-type') : ''));
+    + (voteEstAmendementNormand(v) ? ' ' + uneChips(['amendement d\'un député normand'], 'une-chip-type') : '')
+    + (votePrecisions(v, d).length ? ' ' + uneChips(votePrecisions(v, d), 'une-chip-type') : ''));
+  const FICHE_VOTES_VISIBLES = 50;
+  const votesHtml = votes.length <= FICHE_VOTES_VISIBLES
+    ? votes.map(ligneVote).join('')
+    : votes.slice(0, FICHE_VOTES_VISIBLES).map(ligneVote).join('')
+      + `<details class="une-details"><summary>Afficher les ${votes.length - FICHE_VOTES_VISIBLES} votes plus anciens</summary>${votes.slice(FICHE_VOTES_VISIBLES).map(ligneVote).join('')}</details>`;
   const ligneQuestion = q => {
     const si = qeStatutInfo(q.statut);
     return uneRow(q.date, q.titre, q.url, d,
@@ -19291,7 +19327,7 @@ function renderFiche(){
       ${chiffre(rapports.length, `rapport${rapports.length > 1 ? 's' : ''}`)}
       ${chiffre(indice !== null ? indice : '—', indice !== null ? 'indice d\'activité NosDéputés.fr' : (fluxLu ? 'non suivi par NosDéputés.fr' : 'indice d\'activité indisponible'))}
     </div>
-    <p class="fiche-note">Chiffres calculés sur les éléments extraits de l'Assemblée nationale (dernière extraction : ${isNaN(ref) ? ACTIVITY_DATA.generated_at : ref.toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'})}) : ses 20 dernières questions, ses 10 derniers textes de chaque type et ses votes finaux conservés (voir l'encadré des votes ci-dessous). Ce n'est pas un bilan de toute la législature.</p>
+    <p class="fiche-note">Chiffres calculés sur les éléments extraits de l'Assemblée nationale (dernière extraction : ${isNaN(ref) ? ACTIVITY_DATA.generated_at : ref.toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'})}) : ses 20 dernières questions et ses 10 derniers textes de chaque type, qui ne font pas un bilan de toute la législature ; ses votes conservés depuis le début de la législature (voir l'encadré des votes ci-dessous).</p>
 
     ${uneSection('Angles pour une interview',
       'Votes finaux à rebours de son groupe, questions restées sans réponse depuis plus de deux mois, et sujets normands qu\'il ou elle a portés.',
@@ -19300,7 +19336,7 @@ function renderFiche(){
       <h2>Ses votes <span class="une-count">${votes.length}</span></h2>
       <p class="une-why">Les votes à rebours de son groupe sont signalés.</p>
       ${votesLimiteHtml()}
-      ${votes.length ? votes.map(ligneVote).join('') : '<div class="une-empty">Aucun vote relevé.</div>'}
+      ${votes.length ? votesHtml : '<div class="une-empty">Aucun vote relevé.</div>'}
     </section>
     ${uneSection('Ses questions au gouvernement', '', questions.map(ligneQuestion), 'Aucune question relevée.')}
     ${uneSection('Ses propositions de loi', '', propositions.map(t => ligneTexte(t, 'Proposition')), 'Aucune proposition de loi relevée.')}

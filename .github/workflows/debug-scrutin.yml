@@ -4,17 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       scrutin_url:
-        description: "URL du scrutin à diagnostiquer"
+        description: "Numéro ou URL du scrutin (debug : ce que le script en retient dans les données ouvertes ; dump : texte brut de la page web)"
         required: true
         default: "https://www.assemblee-nationale.fr/dyn/17/scrutins/7987"
       mode:
         description: "Type de diagnostic"
         required: true
-        default: "dump"
+        default: "debug"
         type: choice
         options:
-          - dump
           - debug
+          - dump
 
 jobs:
   debug:

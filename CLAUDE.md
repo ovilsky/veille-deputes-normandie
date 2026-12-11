@@ -25,7 +25,8 @@ l'architecture, une procédure ou une règle change.
 ## L'outil en bref
 
 Suivi de l'activité des **28 députés de Normandie** (départements 14, 27, 50,
-61, 76 ; 17e législature) à partir du site de l'Assemblée nationale (AN).
+61, 76 ; 17e législature) à partir du site de l'Assemblée nationale (AN) et,
+pour les votes, de ses données ouvertes (`data.assemblee-nationale.fr`).
 
 - **Une page web statique** (`index.html`), publiée par GitHub Pages
   (https://ovilsky.github.io/veille-deputes-normandie/), mise à jour chaque
@@ -40,15 +41,15 @@ Suivi de l'activité des **28 députés de Normandie** (départements 14, 27, 50
 
 | Fichier | Rôle |
 | --- | --- |
-| `fetch_activite_deputes.py` | Collecte quotidienne : lit les pages AN de chaque député (questions, rapports, propositions, votes, vidéos) et l'indice NosDéputés.fr, écrit `activite-data.json` et réinjecte les données dans `index.html` |
-| `activite-data.json` | Toutes les données. **Contient l'historique des votes** : il est relu à chaque collecte, ne jamais le perdre |
+| `fetch_activite_deputes.py` | Collecte quotidienne : votes depuis les données ouvertes de l'AN, pages AN de chaque député (questions, rapports, propositions, vidéos), indice NosDéputés.fr ; écrit `activite-data.json` et réinjecte les données dans `index.html` |
+| `activite-data.json` | Toutes les données. Relu à chaque collecte : filet de sécurité si les données ouvertes ou NosDéputés.fr ne répondent pas, ne jamais le perdre |
 | `index.html` | La page (HTML/CSS/JS sans framework, Leaflet inliné). Les données y sont injectées entre `// __ACTIVITY_DATA_START__` et `// __ACTIVITY_DATA_END__` ; au chargement, la page tente aussi `fetch('activite-data.json')` |
 | `digest_hebdo.py` | Génère les deux éditions du mail (`digest-<édition>.html` + `.sujet.txt`, ignorés par git) |
 | `envoi_mail_hebdo.py` | Envoie les deux éditions par SMTP (destinataires en Cci, mode `--test`) |
 | `carte-deputes-normandie-embed.html` | Carte + fiches à intégrer sur le site public de la rédaction (sans lien vers l'outil interne) |
 | `.github/workflows/update-daily.yml` | Robot quotidien (cron `0 6 * * *`) : collecte puis commit des données sur `main` |
 | `.github/workflows/mail-hebdo.yml` | Newsletter (cron `0 12 * * 0`, dimanche) ; lancement manuel en mode test par défaut |
-| `.github/workflows/debug-scrutin.yml` | Diagnostic d'une page de scrutin (`--dump-scrutin` / `--debug-scrutin`) |
+| `.github/workflows/debug-scrutin.yml` | Diagnostic d'un scrutin : `--debug-scrutin <numéro>` (ce que le script retient des données ouvertes) / `--dump-scrutin <url>` (texte brut de la page web) |
 | `A-FAIRE.md` | Liste des tâches et priorités : **lis-la au début de chaque session** |
 | `requirements.txt` | `requests`, `beautifulsoup4` |
 
@@ -61,26 +62,49 @@ Clés : `generated_at`, `votes_politique`, `assiduite_statut`, `sources`,
 
 - Les dates sont en toutes lettres (« 24 novembre 2026 ») ;
   `parse_date_fr` (Python) et `parseFrenchDate` (JS) les lisent.
-- Un vote : `date`, `objet`, `type_vote` (`final` ou `amendement normand`),
-  `position` (Pour / Contre / Abstention), `resultat`, `url`,
-  `conforme_groupe`, `detail_groupe`.
+- Un vote : `date`, `objet` (« Scrutin public n°… sur … »), `type_vote`
+  (`final` ou `amendement normand`), `position` (Pour / Contre / Abstention /
+  Non votant / Non enregistré), `resultat`, `url`, `conforme_groupe`,
+  `detail_groupe` (décompte du groupe du député), `groupe` (groupe **au moment
+  du vote**) ; facultatifs : `par_delegation`, `mise_au_point` (position que le
+  député dit avoir voulu exprimer ; ne change pas le vote officiel).
+- `votes_politique` : `source`, `historique_depuis` (2024-10-08),
+  `dernier_scrutin`, `a_jour` (false = données ouvertes injoignables, bandeau
+  dans la page), `date_donnees`.
 
 ## Collecte : règles importantes
 
+- **Votes : données ouvertes de l'AN** (depuis décembre 2026). Deux archives
+  téléchargées à chaque collecte (quelques secondes) :
+  `17/loi/scrutins/Scrutins.json.zip` (un JSON par scrutin, toute la
+  législature depuis le n° 1 du 8 octobre 2024, mis à jour chaque nuit) et
+  `17/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_…zip` (noms des
+  groupes et appartenance datée de chaque député). Structure vérifiée le
+  11/12/2026, documentée en tête de la section « Positions de vote » du script.
+  Pièges : un élément seul n'est pas dans une liste (`_liste()`) ; 146
+  scrutins ont tous leurs groupes codés `PO0` (groupe retrouvé par les
+  mandats) ; **le champ `positionMajoritaire` de l'AN est faux dans ~3 % des
+  cas** : la majorité du groupe est recalculée sur le décompte
+  (`position_majoritaire()`, égalité = non déterminé) ; « Non votant » =
+  président de séance ou membre du gouvernement, pas un absent.
 - **Votes conservés (choix de la rédaction)** : votes finaux sur un texte
-  (y compris première partie du budget, vote unique sur une proposition de loi
-  ou de résolution), motions, déclarations du gouvernement, **et** amendements
-  déposés par un des 28 députés. Le reste (autres amendements, articles,
-  procédure) est écarté par `type_vote()` **avant** d'ouvrir la page du
-  scrutin. L'auteur d'un amendement est repéré dans l'intitulé par
-  `auteurs_normands()` ; pour les noms partagés (`NOMS_HOMONYMES` : Martin,
-  Brun), le prénom est exigé.
-- **50 derniers votes lus par député** (`VOTES_MAX_PAGES = 5`), puis tri.
-- **Historique** : les votes du run précédent sont repris
-  (`votes_precedents()`, 12 mois glissants, depuis le 4 décembre 2026). Les
-  scrutins déjà complétés ne sont pas rouverts.
-- **Complétion croisée** : pour chaque nouveau scrutin, `fetch_scrutin_detail()`
-  lit la page du scrutin et complète la position de tous les députés normands.
+  (ensemble, parties du budget, article unique d'une proposition de loi ou de
+  résolution, proposition de résolution), motions, déclarations du
+  gouvernement, **et** amendements ou sous-amendements déposés par un des 28
+  députés. Liste blanche (`VOTE_FINAL_RE`) : tout le reste (autres
+  amendements, articles, procédure) est écarté par `type_vote()`. Apostrophes
+  typographiques et fautes de frappe de l'AN (« amendemement ») tolérées.
+  L'auteur d'un amendement est repéré dans l'intitulé par `auteurs_normands()`
+  (sans tenir compte des accents ; pour un sous-amendement, seul son auteur
+  compte) ; pour les noms partagés (`NOMS_HOMONYMES` : Martin, Brun), le
+  prénom est exigé.
+- **Historique** : toute la législature est relue à chaque collecte. Les votes
+  du run précédent sur un scrutin pas encore publié dans les données ouvertes
+  sont gardés. Si l'AN ne répond pas (ou si aucun vote n'est lu), les votes du
+  run précédent sont repris tels quels et `votes_politique.a_jour = false`.
+- **Groupe d'un député** : relu chaque jour dans les données ouvertes
+  (`groupe_actuel()`) ; le groupe écrit dans `DEPUTES` n'est qu'une valeur de
+  secours (Philippe Brun est non inscrit depuis le 17/09/2026).
 - **Intitulés des textes** : la page AN d'un texte porte son intitulé sur une
   ligne finissant par « , n° <numéro> » (`fetch_document_theme`) ; les
   intitulés déjà trouvés sont repris (`titres_connus()`).
@@ -89,8 +113,8 @@ Clés : `generated_at`, `votes_politique`, `assiduite_statut`, `sources`,
   des valeurs précédentes avec `assiduite_statut.a_jour = false` (bandeau dans
   la page). **9 députés n'y figurent pas** (vérifié) : c'est un manque de
   couverture, pas un bug.
-- **Politesse envers l'AN** : 1,5 s entre deux requêtes, réessais sur 502/503
-  (`get()`). Ne pas réduire. Une collecte dure environ 15 minutes.
+- **Politesse envers l'AN** : 1,5 s entre deux requêtes sur les pages web,
+  réessais sur 502/503 (`get()`). Ne pas réduire.
 
 ## Page (`index.html`)
 
@@ -154,8 +178,9 @@ Clés : `generated_at`, `votes_politique`, `assiduite_statut`, `sources`,
 
 ## Pièges connus
 
-- **Historique des votes** : il n'existe que dans `activite-data.json`. Ne
-  jamais repartir d'un fichier vide.
+- **Votes** : l'historique se reconstruit à partir des données ouvertes, mais
+  `activite-data.json` reste le filet de sécurité en cas de panne : ne jamais
+  repartir d'un fichier vide.
 - **Fusion pendant un run** : le workflow quotidien fait un `git pull
   --rebase` avant de pousser (3 essais). Ne pas retirer cette étape.
 - **Retards de GitHub** : les tâches planifiées partent avec plusieurs heures
@@ -163,9 +188,12 @@ Clés : `generated_at`, `votes_politique`, `assiduite_statut`, `sources`,
 - **Licence de la police FranceTV Brown** (Lineto) : réservée aux salariés de
   France Télévisions, interdite sur un serveur public. Le dépôt et la page sont
   publics : ne jamais ajouter les fichiers de police au dépôt.
-- **Structure des pages AN** : la collecte lit du HTML ; si l'AN change sa mise
-  en page, des rubriques se vident. Diagnostiquer avec `debug-scrutin.yml` ou
-  `--dump-scrutin` avant de corriger, sans deviner la structure.
+- **Structure des pages AN** : la collecte lit du HTML (questions, textes,
+  vidéos) ; si l'AN change sa mise en page, des rubriques se vident. Pour les
+  votes, si la structure des fichiers ouverts change, la collecte garde les
+  votes précédents et affiche le bandeau. Diagnostiquer (`debug-scrutin.yml`,
+  `--debug-scrutin`, `--dump-scrutin`) avant de corriger, sans deviner la
+  structure.
 - **Accès réseau de l'agent** : dans Claude Code sur le web, utiliser
   l'environnement « veille-deputes-normandie », qui autorise
   `www.assemblee-nationale.fr`, `www.nosdeputes.fr` et
@@ -176,16 +204,12 @@ Clés : `generated_at`, `votes_politique`, `assiduite_statut`, `sources`,
 
 ## Priorités (détail dans `A-FAIRE.md`)
 
-1. **Passer aux données ouvertes de l'AN** (`data.assemblee-nationale.fr`) pour
-   les votes : historique complet depuis juillet 2024, plus rapide et plus
-   fiable, condition d'une extension aux autres régions. Commencer par
-   télécharger le fichier des scrutins et **vérifier sa structure réelle**
-   avant d'écrire le code.
-2. Hébergement interne (une note détaillée a été rédigée pour le service
+1. Hébergement interne (une note détaillée a été rédigée pour le service
    concerné) : dépôt privé, serveur web avec contrôle d'accès, relais SMTP
    interne.
-3. Extension à d'autres régions : regrouper les éléments régionaux (liste des
+2. Extension à d'autres régions : regrouper les éléments régionaux (liste des
    députés, carte des circonscriptions, mots-clés, éditions, textes) dans un
-   fichier de configuration par région.
-4. Passage de relais : procédure simple pour gérer les destinataires de la
+   fichier de configuration par région. Les votes sont prêts : les données
+   ouvertes couvrent tous les députés.
+3. Passage de relais : procédure simple pour gérer les destinataires de la
    newsletter.
