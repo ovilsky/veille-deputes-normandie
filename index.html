@@ -987,7 +987,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   .assiduite-row{
     display:grid;
-    grid-template-columns:230px 1fr 60px;
+    grid-template-columns:230px minmax(0,1fr) 60px;
     align-items:center;
     gap:12px;
     padding:9px 0;
@@ -1424,6 +1424,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     .fiche-barre select{max-width:none;}
     .chrono-row{flex-direction:column;gap:4px;}
     .chrono-date{min-width:0;}
+    /* Assiduité sur téléphone : nom et circonscription sur une ligne, barre
+       et valeur en dessous (sinon la ligne dépasse de l'écran). */
+    .assiduite-row{grid-template-columns:minmax(0,1fr) 44px;row-gap:6px;}
+    .assiduite-name-block{grid-column:1 / -1;}
   }
   @media print{
     .dev-warning, .masthead, .view-tabs, .fiche-barre, .fiche-sans-impression{display:none !important;}
