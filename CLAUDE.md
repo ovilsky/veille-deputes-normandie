@@ -143,6 +143,9 @@ Clés : `generated_at`, `votes_politique`, `assiduite_statut`, `sources`,
   sur le poste** (`@font-face` en `local()`), texte en Figtree.
 - Bandeau rouge « outil en cours de développement » en haut de page : à
   garder tant que l'outil est un prototype.
+- Balise `<meta name="robots" content="noindex, nofollow">` : la page ne doit
+  pas être indexée par les moteurs de recherche. Ce n'est pas un contrôle
+  d'accès : toute personne qui a l'adresse peut ouvrir la page.
 
 ## Newsletter
 
