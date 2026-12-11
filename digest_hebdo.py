@@ -195,12 +195,13 @@ def badge_pos(p):
     return f'<span style="color:{coul};font-weight:bold;">{e(p)}</span>'
 
 
-def rendre(edition, deps, out, debut, fin, details_scrutins):
+def rendre(edition, deps, out, debut, fin):
     # 1. À retenir
     retenir = []
     for v, x, d in out["contre_groupe"]:
-        if re.search(r"sur l'ensemble|motion", x["objet"], re.I):
-            retenir.append(f'🔀 {qui(v)} a voté <b>{e(x["position"].lower())}</b>, à rebours de son groupe, '
+        if x.get("type_vote") == "final" or re.search(r"sur l'ensemble|motion", x["objet"], re.I):
+            alors = (f' (alors {e(x["groupe"])})' if x.get("groupe") and x["groupe"] != v.get("groupe") else "")
+            retenir.append(f'🔀 {qui(v)} a voté <b>{e(x["position"].lower())}</b>, à rebours de son groupe{alors}, '
                            f'sur {e(objet_court(x["objet"])[0].lower() + objet_court(x["objet"])[1:])} — {lien(x["url"], "scrutin")}')
     for v, q, d in out["reponses"]:
         retenir.append(f'📩 Le gouvernement a répondu le {fmt_date(d)} à {qui(v)} : '
@@ -218,11 +219,6 @@ def rendre(edition, deps, out, debut, fin, details_scrutins):
     votes_html = []
     for url, s in scrutins_marquants(out["scrutins"])[:6]:
         positions = dict(s["positions"])
-        votes_by_name = details_scrutins.get(url) or {}
-        for pa, v in deps.items():
-            p = votes_by_name.get(an.normalize_name(v["nom"]))
-            if p and pa not in positions:
-                positions[pa] = p
         par_pos = {}
         for pa, p in positions.items():
             par_pos.setdefault(p, []).append(deps[pa]["nom"])
@@ -300,17 +296,14 @@ def main():
     debut = fin - timedelta(days=args.jours - 1)
     print(f"Semaine du {debut} au {fin}")
 
-    details_scrutins = {}
     for slug, edition in EDITIONS.items():
         deps, out = collecter(data, edition, debut, fin)
         for v, t, d, cat in out["textes"]:
             t["titre_complet"] = vrai_titre(t["url"], t["titre"])
-        # Position de TOUS les députés de la zone sur les votes marquants (la
-        # page perso de chaque député ne liste que ses 10 derniers votes).
-        for url, s in scrutins_marquants(out["scrutins"])[:6]:
-            if url not in details_scrutins:
-                _, details_scrutins[url] = an.fetch_scrutin_detail(url)
-        page = rendre(edition, deps, out, debut, fin, details_scrutins)
+        # Les votes viennent des données ouvertes de l'AN : la position de
+        # chaque député de la zone est déjà dans les données, inutile de
+        # rouvrir la page des scrutins.
+        page = rendre(edition, deps, out, debut, fin)
         chemin = f"digest-{slug}.html"
         with open(chemin, "w", encoding="utf-8") as f:
             f.write(page)
