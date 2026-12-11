@@ -1267,6 +1267,11 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border:1px solid var(--line);
     vertical-align:top;
   }
+  .legend ul.apropos-liste{margin:6px 0 14px 20px;}
+  .legend ul.apropos-liste li{margin:6px 0;line-height:1.5;}
+  .legend p{line-height:1.55;margin:0 0 10px;}
+  .legend h2{margin-top:22px;}
+  .apropos-tableau{overflow-x:auto;}
   .legend th{background:var(--parchment-2);font-family:var(--font);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;}
   .empty{
     padding:40px 0;
@@ -1683,25 +1688,55 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   <div id="aboutView" class="legend" style="display:none">
     <h2>À propos de cet outil</h2>
-    <p>Répertoire consolidé des 28 députés des cinq départements normands, avec accès direct aux votes, textes, questions écrites et interventions vidéo. Les données sont extraites chaque jour du site de l'Assemblée nationale et, pour les votes, de ses données ouvertes.</p>
-    <h2>Note méthodologique</h2>
-    <p>Cet outil v1 est un <b>répertoire curé</b>, pas encore un flux automatisé. Il pointe vers les bonnes sources pour chaque type de suivi, en attendant le branchement de l'automatisation (étape 2).</p>
+    <p>Cet outil suit l'activité des <b>28 députés de Normandie</b> (Calvados, Eure, Manche, Orne, Seine-Maritime) : leurs votes, leurs questions au gouvernement, leurs propositions de loi et rapports, leurs interventions en vidéo et un indice d'activité. Il est <b>en phase de test</b> et réservé à un usage interne : merci de ne pas diffuser son adresse à l'extérieur de la rédaction.</p>
+
+    <h2>Comment il fonctionne</h2>
+    <p>Une fois par jour, en général l'après-midi, un programme récupère les données publiques du <b>site de l'Assemblée nationale</b>, de ses <b>données ouvertes officielles</b> (pour les votes) et de <b>NosDéputés.fr</b> (pour l'indice d'activité). Il les trie selon des <b>règles fixes</b>, écrites à l'avance et identiques pour les 28 députés, puis les met en forme. Chaque élément renvoie vers sa source.</p>
+    <p><b>Et l'intelligence artificielle ?</b> L'outil a été <b>développé avec l'aide d'une IA</b>, qui a servi à écrire le programme. En revanche, <b>aucune IA n'intervient dans son fonctionnement</b> : rien n'est rédigé, résumé, choisi ou interprété par une IA. Tout ce qui s'affiche ici vient des sources officielles, trié et mis en forme automatiquement.</p>
+
+    <h2>Les limites à connaître avant de publier</h2>
+    <p>Cet outil sert à <b>repérer</b> des sujets, pas à les vérifier : <b>avant toute publication, vérifiez l'information à la source</b> (lien sur chaque élément).</p>
+    <ul class="apropos-liste">
+      <li><b>Votes.</b> Seuls sont conservés les votes sur l'ensemble d'un texte (y compris les parties du budget et l'article unique d'une proposition de loi ou de résolution), les motions (censure, rejet…), les déclarations du gouvernement et les amendements déposés par un député normand. Les votes sur les autres amendements, sur les articles et sur la procédure n'y figurent pas. L'historique remonte au premier scrutin public de la législature, le 8 octobre 2024.</li>
+      <li><b>Un député absent d'un scrutin n'apparaît pas</b>. « Non votant » ne veut pas dire absent : le député qui préside la séance et les membres du gouvernement ne votent pas. Une <b>mise au point</b> (« souhaitait voter pour ») est signalée mais ne change pas le vote officiel.</li>
+      <li><b>« À rebours de son groupe »</b> : le député a voté autrement que la majorité de son groupe <b>ce jour-là</b>. Ce n'est pas forcément une rupture : un groupe peut être divisé (le décompte du groupe est affiché). Rien n'est indiqué pour les non-inscrits ni en cas d'égalité dans le groupe.</li>
+      <li><b>Questions, textes, vidéos : les plus récents seulement</b> — les 20 dernières questions, les 10 dernières propositions de loi, les 10 derniers rapports et les 2 dernières vidéos de chaque député. <b>Ce n'est pas un bilan de mandat.</b></li>
+      <li><b>L'indice d'activité n'est pas un taux de présence.</b> Calculé par NosDéputés.fr, il compte des marques d'activité (interventions, questions, amendements…). Neuf de nos députés ne figurent pas dans leurs données.</li>
+      <li><b>Les « sujets normands »</b> sont repérés par des mots-clés (Normandie, noms des départements et des grandes villes…) : un sujet peut être manqué, ou retenu à tort.</li>
+      <li><b>Un député élu en cours de législature</b>, ou parti au gouvernement, n'a de données que pour sa période de mandat.</li>
+      <li><b>Si un site source ne répond pas</b>, un bandeau l'indique et les données de la veille sont conservées.</li>
+    </ul>
+
+    <h2>La newsletter « La semaine de vos députés »</h2>
+    <p>Chaque dimanche, une newsletter fait le point sur la semaine écoulée (du lundi au dimanche), pour une <b>lecture le lundi matin</b>. Elle existe en deux éditions : <b>Basse-Normandie</b> (Calvados, Manche, Orne) et <b>Haute-Normandie</b> (Eure, Seine-Maritime).</p>
+    <ul class="apropos-liste">
+      <li><b>À retenir</b> : votes à rebours du groupe, réponses du gouvernement, questions sur des sujets normands, propositions de loi déposées ;</li>
+      <li><b>Les votes de la semaine</b> : les principaux votes, avec la position de chaque député de la zone ;</li>
+      <li><b>Les questions au gouvernement</b> posées dans la semaine ;</li>
+      <li><b>Les rapports publiés</b> ;</li>
+      <li><b>Dans l'hémicycle, en vidéo</b> : lien direct vers le passage, utile pour le montage.</li>
+    </ul>
+    <p>Elle repose sur les mêmes données et les mêmes règles que cet outil : les mêmes limites s'appliquent.</p>
+
+    <h2>Signaler une erreur, faire une suggestion</h2>
+    <p>Toute erreur, incohérence ou idée d'amélioration est la bienvenue, ainsi que les demandes d'inscription ou de désinscription à la newsletter : <a href="mailto:francois.hauville@francetv.fr">francois.hauville@francetv.fr</a>.</p>
+
+    <h2>Détail des sources</h2>
+    <div class="apropos-tableau">
     <table>
-      <tr><th>Donnée</th><th>Source confirmée</th><th>Statut dans cet outil</th></tr>
-      <tr><td>Votes / scrutins (vue CIVIX)</td><td>API CIVIX (civix.fr/api)</td><td>Lien direct vers la fiche CIVIX du député</td></tr>
-      <tr><td>Questions écrites</td><td>Fiche AN — <code>/dyn/deputes/{PA}/questions</code></td><td><b>Automatisé.</b> Titre, date, statut.</td></tr>
-      <tr><td>Rapports</td><td>Fiche AN — <code>/dyn/deputes/{PA}/documents?typeDocument=rapport</code></td><td><b>Automatisé.</b> Titre, date, lien vers le texte.</td></tr>
-      <tr><td>Propositions de loi</td><td>Fiche AN — <code>/dyn/deputes/{PA}/documents?typeDocument=proposition</code></td><td><b>Automatisé.</b> Titre, date, lien vers le texte.</td></tr>
-      <tr><td>Positions de vote</td><td>Données ouvertes de l'AN — <code>data.assemblee-nationale.fr</code> : fichier de tous les scrutins de la législature et fichier des groupes politiques</td><td><b>Automatisé</b>, chaque jour. Tous les scrutins publics depuis le premier (8 octobre 2024) sont lus ; seuls sont conservés les votes finaux sur un texte, les motions, les déclarations du gouvernement et les amendements déposés par un député normand. Pour / Contre / Abstention / Non votant, avec badge « comme son groupe » / « contre son groupe » calculé sur le décompte du groupe auquel le député appartenait au moment du vote ; votes par délégation et mises au point signalés.</td></tr>
-      <tr><td>Groupe politique</td><td>Liste officielle par groupe, Assemblée nationale (17e législature)</td><td>Affiché sous le nom de chaque député, avec une couleur.</td></tr>
-      <tr><td>Interventions vidéo</td><td>Fiche AN — <code>/dyn/deputes/{PA}/interventions</code></td><td><b>Automatisé.</b> Les 2 interventions les plus récentes (commission ou séance), avec lien direct vers l'extrait vidéo horodaté.</td></tr>
-      <tr><td>Amendements déposés</td><td>Aucune page par député trouvée ; uniquement un moteur de recherche global ou l'archive complète en XML/JSON</td><td>Hors périmètre pour l'instant (sur demande).</td></tr>
-      <tr><td>Assiduité / indice d'activité</td><td>API ouverte NosDéputés.fr (Regards Citoyens) — <code>/synthese/data/json</code>, licence ODbL</td><td><b>Automatisé.</b> N'est <u>pas</u> un taux de présence brute (voir avertissement dans l'onglet « Assiduité ») — indicateur composite d'activité parlementaire, affiché tel quel avec sa source.</td></tr>
+      <tr><th>Donnée</th><th>Source</th><th>Ce que reprend l'outil</th></tr>
+      <tr><td>Positions de vote</td><td>Données ouvertes de l'Assemblée nationale (<code>data.assemblee-nationale.fr</code>) : tous les scrutins de la législature et les groupes politiques</td><td>Tous les scrutins publics depuis le 8 octobre 2024, triés selon la règle ci-dessus. Pour / Contre / Abstention / Non votant, groupe du député au moment du vote, votes par délégation et mises au point signalés.</td></tr>
+      <tr><td>Questions au gouvernement</td><td>Site de l'Assemblée nationale, page de chaque député</td><td>Les 20 dernières (écrites, orales, questions au gouvernement en séance) : titre, date, rubrique, statut (réponse publiée ou non).</td></tr>
+      <tr><td>Propositions de loi</td><td>Site de l'Assemblée nationale, page de chaque député</td><td>Les 10 dernières dont le député est auteur (pas les simples cosignatures) : titre, date, lien vers le texte.</td></tr>
+      <tr><td>Rapports</td><td>Site de l'Assemblée nationale, page de chaque député</td><td>Les 10 derniers : titre, date, rôle du député, lien vers le texte.</td></tr>
+      <tr><td>Interventions vidéo</td><td>Site de l'Assemblée nationale, page de chaque député</td><td>Les 2 dernières (commission ou séance), avec lien direct vers le passage.</td></tr>
+      <tr><td>Groupe politique</td><td>Données ouvertes de l'Assemblée nationale</td><td>Groupe actuel, relu chaque jour, affiché avec une couleur.</td></tr>
+      <tr><td>Indice d'activité</td><td>NosDéputés.fr (Regards Citoyens), licence ODbL</td><td>Affiché tel quel, avec sa source. Pas un taux de présence.</td></tr>
+      <tr><td>Amendements déposés</td><td>—</td><td>Non suivis, sauf lorsqu'ils font l'objet d'un scrutin public (voir « Votes »).</td></tr>
     </table>
-    <p><b>Vue « Positions de vote » :</b> les votes y sont regroupés par scrutin (et non plus un par député) — chaque carte montre le sujet, le résultat global, un graphique Pour/Contre/Abstention parmi les députés normands suivis, et la liste de leurs positions individuelles. Un bouton « ⬇ CSV » exporte les données de ce scrutin (député, département, groupe actuel et groupe au moment du vote, position, conformité à son groupe, précisions).</p>
-    <p><b>À propos des couleurs de groupe :</b> l'Assemblée nationale ne publie pas de couleur officielle par groupe politique. Les couleurs affichées suivent une convention éditoriale courante dans la presse française (proche de celle utilisée pour les graphiques d'hémicycle) — ce ne sont pas des couleurs officielles.</p>
-    <p><b>Limite du badge « contre son groupe » :</b> il compare la position individuelle à la position <i>majoritaire</i> du groupe (celui auquel le député appartenait ce jour-là) sur ce scrutin précis, recalculée sur le décompte officiel. Aucun badge pour les non-inscrits ni en cas d'égalité dans le groupe. Si le groupe est partagé de façon quasi égale (ex. 30 pour / 28 contre), le badge « dissident » peut apparaître alors que le vote reflète une vraie division interne plutôt qu'un désaccord isolé — le détail du décompte du groupe est inclus dans les données pour vérification.</p>
-    <p><b>Mise à jour des données :</b> le script planifié réécrit directement ce fichier HTML chaque jour avec les données fraîches. Pas de serveur ni de manipulation nécessaire : il suffit d'ouvrir (ou de rafraîchir, si déjà ouvert) ce fichier pour voir les dernières données. Voir le guide d'installation fourni séparément.</p>
+    </div>
+    <p><b>Couleurs des groupes :</b> l'Assemblée nationale ne publie pas de couleur officielle par groupe. Les couleurs affichées suivent une convention courante dans la presse ; ce ne sont pas des couleurs officielles.</p>
+    <p><b>Export :</b> dans l'onglet Votes, le bouton « ⬇ CSV » de chaque scrutin exporte les positions des députés normands (groupe actuel et au moment du vote, position, conformité au groupe, précisions), à ouvrir dans un tableur.</p>
   </div>
 </main>
 
@@ -110435,6 +110470,9 @@ function switchView(viewId){
   document.getElementById('uneView').style.display = isUne ? '' : 'none';
   document.getElementById('ficheView').style.display = isFiche ? '' : 'none';
   if(!isFiche && location.hash.startsWith('#depute-')) history.replaceState(null, '', location.pathname + location.search);
+  // Adresse directe de « À propos » (…/#a-propos), utilisée dans les mails.
+  if(isAbout && location.hash !== '#a-propos') history.replaceState(null, '', '#a-propos');
+  if(!isAbout && location.hash === '#a-propos') history.replaceState(null, '', location.pathname + location.search);
   document.getElementById('deptView').style.display = isDept ? '' : 'none';
   document.getElementById('chronoView').style.display = isChrono ? '' : 'none';
   document.getElementById('mapView').style.display = isMap ? '' : 'none';
@@ -111310,6 +111348,7 @@ document.getElementById('ficheImprimer').addEventListener('click', () => window.
 window.addEventListener('hashchange', () => {
   const m = /^#depute-(PA\d+)$/.exec(location.hash);
   if(m) ouvrirFiche(m[1]);
+  else if(location.hash === '#a-propos'){ switchView('about'); window.scrollTo(0, 0); }
 });
 
 document.getElementById('chronoSearchInput').addEventListener('input', (e) => {
@@ -111324,6 +111363,7 @@ renderFreshnessBanner();
 render();
 const ficheInitiale = /^#depute-(PA\d+)$/.exec(location.hash);
 if(ficheInitiale && DEPUTES.some(d => d.pa === ficheInitiale[1])) ouvrirFiche(ficheInitiale[1]);
+else if(location.hash === '#a-propos') switchView('about');
 else switchView(activeView);
 loadFreshData();
 </script>

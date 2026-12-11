@@ -129,6 +129,11 @@ Clés : `generated_at`, `votes_politique`, `assiduite_statut`, `sources`,
   Filtres zone et période (30 jours par défaut).
 - **Fiche député** (`ouvrirFiche` / `renderFiche`) : adresse partageable
   `#depute-PAxxxxxx`, imprimable, chiffres clés + angles pour une interview.
+- **À propos** (`#aboutView`, adresse directe `…/#a-propos`, utilisée dans
+  les mails) : fonctionnement, rôle de l'IA (aide au développement seulement,
+  aucune IA dans le traitement), limites à connaître avant de publier,
+  newsletter, contact, détail des sources. **À garder à jour** quand une règle
+  ou une limite change (comme l'encadré des votes).
 - Listes par paquets de 20 (`chronoLimite`, `boutonPlus`).
 - Encadré des limites des votes (`votesLimiteHtml`) affiché partout où il y a
   des votes : à garder à jour si la règle change.
