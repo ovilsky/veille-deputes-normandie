@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-11T10:32:01",
+  "generated_at": "2026-12-11T23:05:32",
   "votes_politique": {
     "source": "Données ouvertes de l'Assemblée nationale (data.assemblee-nationale.fr)",
     "types": "votes finaux, motions et amendements de députés normands",
     "historique_depuis": "2024-10-08",
-    "dernier_scrutin": 10418,
+    "dernier_scrutin": 10420,
     "a_jour": true,
     "date_donnees": "2026-12-11"
   },
@@ -5418,6 +5418,19 @@
         }
       ],
       "votes": [
+        {
+          "date": "11 décembre 2026",
+          "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10420",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 53
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
@@ -38344,6 +38357,19 @@
       ],
       "votes": [
         {
+          "date": "11 décembre 2026",
+          "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10420",
+          "conforme_groupe": null,
+          "detail_groupe": {
+            "Pour": 1
+          },
+          "groupe": "Non inscrit"
+        },
+        {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10395 sur l'ensemble de la proposition de loi visant à conforter la filière cinématographique en France (première lecture).",
           "type_vote": "final",
@@ -55563,6 +55589,32 @@
       ],
       "votes": [
         {
+          "date": "11 décembre 2026",
+          "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10420",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 53
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "11 décembre 2026",
+          "objet": "Scrutin public n°10419 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Mathilde Panot, Mme Cyrielle Chatelain, M. Stéphane Peu et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10419",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 5
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10384 sur l'article unique du projet de loi autorisant la ratification de l'accord de passation conjointe de marché en vue de l'acquisition d'une plateforme centrale commune pour le mécanisme d'ajustement carbone aux frontières (première lecture).",
           "type_vote": "final",
@@ -58793,6 +58845,19 @@
       ],
       "propositions": [],
       "votes": [
+        {
+          "date": "11 décembre 2026",
+          "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10420",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 53
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10384 sur l'article unique du projet de loi autorisant la ratification de l'accord de passation conjointe de marché en vue de l'acquisition d'une plateforme centrale commune pour le mécanisme d'ajustement carbone aux frontières (première lecture).",
@@ -67248,6 +67313,19 @@
       ],
       "votes": [
         {
+          "date": "11 décembre 2026",
+          "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10420",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 53
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
           "type_vote": "final",
@@ -75257,6 +75335,32 @@
       ],
       "votes": [
         {
+          "date": "11 décembre 2026",
+          "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10420",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 14
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
+          "date": "11 décembre 2026",
+          "objet": "Scrutin public n°10419 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Mathilde Panot, Mme Cyrielle Chatelain, M. Stéphane Peu et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10419",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 14
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10417 sur l'ensemble de la proposition de loi visant à renforcer la protection et l'accompagnement des dirigeants d'entreprise confrontés à la maladie (première lecture).",
           "type_vote": "final",
@@ -81530,6 +81634,19 @@
         }
       ],
       "votes": [
+        {
+          "date": "11 décembre 2026",
+          "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10420",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 53
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
@@ -96308,6 +96425,32 @@
         }
       ],
       "votes": [
+        {
+          "date": "11 décembre 2026",
+          "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10420",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 14
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
+          "date": "11 décembre 2026",
+          "objet": "Scrutin public n°10419 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Mathilde Panot, Mme Cyrielle Chatelain, M. Stéphane Peu et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10419",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 14
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
         {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10417 sur l'ensemble de la proposition de loi visant à renforcer la protection et l'accompagnement des dirigeants d'entreprise confrontés à la maladie (première lecture).",
