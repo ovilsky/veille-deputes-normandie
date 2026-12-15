@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-13T21:07:58",
+  "generated_at": "2026-12-15T01:05:22",
   "votes_politique": {
     "source": "Données ouvertes de l'Assemblée nationale (data.assemblee-nationale.fr)",
     "types": "votes finaux, motions et amendements de députés normands",
     "historique_depuis": "2024-10-08",
-    "dernier_scrutin": 10420,
+    "dernier_scrutin": 10425,
     "a_jour": true,
-    "date_donnees": "2026-12-13"
+    "date_donnees": "2026-12-15"
   },
   "note": "",
   "sources": {
@@ -221,6 +221,19 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 14
+          },
+          "groupe": "Libertés, Indépendants, Outre-mer et Territoires"
+        },
         {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10395 sur l'ensemble de la proposition de loi visant à conforter la filière cinématographique en France (première lecture).",
@@ -5218,6 +5231,30 @@
       "groupe": "Socialistes et apparentés",
       "questions": [
         {
+          "numero": "Question écrite n° 20427",
+          "date": "15 décembre 2026",
+          "rubrique": "enfants",
+          "titre": "Situation des EAJE face aux fortes chaleurs",
+          "statut": "Question sans réponse",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE20427"
+        },
+        {
+          "numero": "Question écrite n° 20390",
+          "date": "15 décembre 2026",
+          "rubrique": "automobiles",
+          "titre": "Réglementation applicable aux camping-cars",
+          "statut": "Question sans réponse",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE20390"
+        },
+        {
+          "numero": "Question écrite n° 20389",
+          "date": "15 décembre 2026",
+          "rubrique": "automobiles",
+          "titre": "Recours à la plateforme ANTS Pro",
+          "statut": "Question sans réponse",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE20389"
+        },
+        {
           "numero": "Question écrite n° 20343",
           "date": "8 décembre 2026",
           "rubrique": "professions de santé",
@@ -5262,7 +5299,7 @@
           "date": "17 novembre 2026",
           "rubrique": "consommation",
           "titre": "Dispositif Internet+",
-          "statut": "Question sans réponse",
+          "statut": "Réponse publiée le 15 décembre 2026",
           "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE19697"
         },
         {
@@ -5270,7 +5307,7 @@
           "date": "10 novembre 2026",
           "rubrique": "jeux et paris",
           "titre": "Encadrement jeux-concours télévisés",
-          "statut": "Question sans réponse",
+          "statut": "Réponse publiée le 15 décembre 2026",
           "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE19606"
         },
         {
@@ -5352,30 +5389,6 @@
           "titre": "Ventes en ligne en direct",
           "statut": "Réponse publiée le 8 septembre 2026",
           "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE16106"
-        },
-        {
-          "numero": "Question écrite n° 16077",
-          "date": "16 juin 2026",
-          "rubrique": "santé",
-          "titre": "Situation de la périnatalité et néonatologie en France",
-          "statut": "Question sans réponse",
-          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE16077"
-        },
-        {
-          "numero": "Question écrite n° 15820",
-          "date": "9 juin 2026",
-          "rubrique": "organisations internationales",
-          "titre": "Financement du fonds mondial",
-          "statut": "Réponse publiée le 25 août 2026",
-          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE15820"
-        },
-        {
-          "numero": "Question au Gouvernement n° 1612",
-          "date": "3 juin 2026",
-          "rubrique": "étrangers",
-          "titre": "Titre de séjour de Mme Xenia Fedorova",
-          "statut": "Question posée en séance",
-          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QG1612"
         }
       ],
       "rapports": [
@@ -5418,6 +5431,58 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10424 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10424",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 48
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10423 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Mathilde Panot, Mme Cyrielle Chatelain, M. Stéphane Peu et 113 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10423",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 7
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10422 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 50
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10421 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Cyrielle Chatelain, Mme Mathilde Panot, M. Stéphane Peu et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 6
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "11 décembre 2026",
           "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
@@ -9237,7 +9302,7 @@
         "valeur": 74,
         "champ_source": "semaines_presence",
         "slug": "arthur-delaporte",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA793398": {
@@ -13166,7 +13231,7 @@
         "valeur": 71,
         "champ_source": "semaines_presence",
         "slug": "jeremie-patrier-leitus",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA719024": {
@@ -13175,6 +13240,22 @@
       "circo": "Calvados 4e circ.",
       "groupe": "Les Démocrates",
       "questions": [
+        {
+          "numero": "Question écrite n° 20416",
+          "date": "15 décembre 2026",
+          "rubrique": "élections et référendums",
+          "titre": "Clarification de la portée du parrainage des élus pour l'élection présidentielle",
+          "statut": "Question sans réponse",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE20416"
+        },
+        {
+          "numero": "Question écrite n° 20404",
+          "date": "15 décembre 2026",
+          "rubrique": "crimes, délits et contraventions",
+          "titre": "Fermeture des commerces de proximité en infraction au monopole du tabac",
+          "statut": "Question sans réponse",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE20404"
+        },
         {
           "numero": "Question écrite n° 20108",
           "date": null,
@@ -13318,22 +13399,6 @@
           "titre": "Port de l'écharpe tricolore à glands à franges d'argent par les adjoints",
           "statut": "Réponse publiée le 1er septembre 2026",
           "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE14999"
-        },
-        {
-          "numero": "Question écrite n° 14871",
-          "date": "5 mai 2026",
-          "rubrique": "gendarmerie",
-          "titre": "Frais de déplacement des réservistes opérationnels de la gendarmerie nationale",
-          "statut": "Réponse publiée le 20 octobre 2026",
-          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE14871"
-        },
-        {
-          "numero": "Question écrite n° 14164",
-          "date": "7 avril 2026",
-          "rubrique": "sang et organes humains",
-          "titre": "Sensibilisation au don du sang dans le cadre de la Journée défense citoyenneté",
-          "statut": "Réponse publiée le 7 juillet 2026",
-          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE14164"
         }
       ],
       "rapports": [
@@ -13401,6 +13466,20 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 22
+          },
+          "groupe": "Les Démocrates",
+          "par_delegation": true
+        },
         {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10417 sur l'ensemble de la proposition de loi visant à renforcer la protection et l'accompagnement des dirigeants d'entreprise confrontés à la maladie (première lecture).",
@@ -17349,7 +17428,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "christophe-blanchet",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA719032": {
@@ -17459,7 +17538,7 @@
           "date": "14 juillet 2026",
           "rubrique": "pharmacie et médicaments",
           "titre": "Attractivité de l'accès précoce aux médicaments innovants",
-          "statut": "Question sans réponse",
+          "statut": "Réponse publiée le 15 décembre 2026",
           "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE16973"
         },
         {
@@ -21120,7 +21199,7 @@
         "valeur": 64,
         "champ_source": "semaines_presence",
         "slug": "bertrand-bouyx",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA717161": {
@@ -21132,6 +21211,20 @@
       "rapports": [],
       "propositions": [],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 49,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République"
+        },
         {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10400 sur l'ensemble de la proposition de loi visant à faciliter le financement de la rénovation énergétique par les économies d'énergie (première lecture).",
@@ -22777,6 +22870,30 @@
       "groupe": "Rassemblement National",
       "questions": [
         {
+          "numero": "Question écrite n° 20428",
+          "date": "15 décembre 2026",
+          "rubrique": "enseignement",
+          "titre": "Conditions d'autorisation de l'instruction en famille",
+          "statut": "Question sans réponse",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE20428"
+        },
+        {
+          "numero": "Question écrite n° 20395",
+          "date": "15 décembre 2026",
+          "rubrique": "bois et forêts",
+          "titre": "Évolution de la RE2020 et préservation des investissements de la filière bois",
+          "statut": "Question sans réponse",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE20395"
+        },
+        {
+          "numero": "Question écrite n° 20394",
+          "date": "15 décembre 2026",
+          "rubrique": "bois et forêts",
+          "titre": "Conséquences des nouvelles normes de sécurité incendie sur la construction bois",
+          "statut": "Question sans réponse",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE20394"
+        },
+        {
           "numero": "Question écrite n° 20325",
           "date": "8 décembre 2026",
           "rubrique": "personnes handicapées",
@@ -22911,30 +23028,6 @@
           "titre": "Assurance récolte : une réforme qui peine à convaincre",
           "statut": "Réponse publiée le 14 juillet 2026",
           "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE15135"
-        },
-        {
-          "numero": "Question écrite n° 15134",
-          "date": "19 mai 2026",
-          "rubrique": "agriculture",
-          "titre": "Assurance récolte : un dispositif encore trop éloigné du terrain",
-          "statut": "Réponse publiée le 14 juillet 2026",
-          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE15134"
-        },
-        {
-          "numero": "Question écrite n° 14532",
-          "date": "21 avril 2026",
-          "rubrique": "personnes handicapées",
-          "titre": "Complément de ressources AAH : situation des personnes en établissement",
-          "statut": "Question sans réponse",
-          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE14532"
-        },
-        {
-          "numero": "Question écrite n° 14063",
-          "date": "7 avril 2026",
-          "rubrique": "énergie et carburants",
-          "titre": "Flambée des prix des carburants et efficacité des dispositifs de soutien",
-          "statut": "Réponse publiée le 9 juin 2026",
-          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE14063"
         }
       ],
       "rapports": [
@@ -22962,6 +23055,20 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 64
+          },
+          "groupe": "Rassemblement National",
+          "par_delegation": true
+        },
         {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10417 sur l'ensemble de la proposition de loi visant à renforcer la protection et l'accompagnement des dirigeants d'entreprise confrontés à la maladie (première lecture).",
@@ -29400,7 +29507,7 @@
         "valeur": 72,
         "champ_source": "semaines_presence",
         "slug": "christine-loir",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA793608": {
@@ -33487,7 +33594,7 @@
         "valeur": 64,
         "champ_source": "semaines_presence",
         "slug": "katiana-levavasseur",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA793616": {
@@ -33649,6 +33756,20 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 64
+          },
+          "groupe": "Rassemblement National",
+          "par_delegation": true
+        },
         {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10400 sur l'ensemble de la proposition de loi visant à faciliter le financement de la rénovation énergétique par les économies d'énergie (première lecture).",
@@ -38151,7 +38272,7 @@
         "valeur": 75,
         "champ_source": "semaines_presence",
         "slug": "kevin-mauvieux",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA793624": {
@@ -38356,6 +38477,45 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10424 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10424",
+          "conforme_groupe": null,
+          "detail_groupe": {
+            "Pour": 1
+          },
+          "groupe": "Non inscrit"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10422 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+          "conforme_groupe": null,
+          "detail_groupe": {
+            "Pour": 1
+          },
+          "groupe": "Non inscrit"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10421 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Cyrielle Chatelain, Mme Mathilde Panot, M. Stéphane Peu et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421",
+          "conforme_groupe": null,
+          "detail_groupe": {
+            "Pour": 1
+          },
+          "groupe": "Non inscrit"
+        },
         {
           "date": "11 décembre 2026",
           "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
@@ -41418,7 +41578,7 @@
         "valeur": 76,
         "champ_source": "semaines_presence",
         "slug": "philippe-brun",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA793632": {
@@ -45853,7 +46013,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "timothee-houssin",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA266797": {
@@ -46103,6 +46263,20 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 20
+          },
+          "groupe": "Droite Républicaine",
+          "par_delegation": true
+        },
         {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
@@ -49063,7 +49237,7 @@
         "valeur": 69,
         "champ_source": "semaines_presence",
         "slug": "philippe-gosselin",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA720190": {
@@ -49082,10 +49256,10 @@
         },
         {
           "numero": "Question écrite n° 20170",
-          "date": null,
+          "date": "15 décembre 2026",
           "rubrique": "transports routiers",
           "titre": "Revalorisation du forfait kilométrique pour le transport solidaire",
-          "statut": "Question sans réponse",
+          "statut": "Réponse publiée le 15 décembre 2026",
           "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE20170"
         },
         {
@@ -52057,7 +52231,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "bertrand-sorre",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA607395": {
@@ -52262,6 +52436,21 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 49,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République",
+          "par_delegation": true
+        },
         {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10384 sur l'article unique du projet de loi autorisant la ratification de l'accord de passation conjointe de marché en vue de l'acquisition d'une plateforme centrale commune pour le mécanisme d'ajustement carbone aux frontières (première lecture).",
@@ -55368,7 +55557,7 @@
         "valeur": 69,
         "champ_source": "semaines_presence",
         "slug": "stephane-travert",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA794270": {
@@ -55470,7 +55659,7 @@
           "date": "7 juillet 2026",
           "rubrique": "politique extérieure",
           "titre": "Situation des droits humains en Tanzanie",
-          "statut": "Question sans réponse",
+          "statut": "Réponse publiée le 15 décembre 2026",
           "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE16743"
         },
         {
@@ -55588,6 +55777,71 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 37
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10424 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10424",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 48
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10423 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Mathilde Panot, Mme Cyrielle Chatelain, M. Stéphane Peu et 113 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10423",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 7
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10422 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 50
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10421 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Cyrielle Chatelain, Mme Mathilde Panot, M. Stéphane Peu et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 6
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "11 décembre 2026",
           "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
@@ -58666,7 +58920,7 @@
         "valeur": 67,
         "champ_source": "semaines_presence",
         "slug": "anna-pic",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA643192": {
@@ -58675,6 +58929,14 @@
       "circo": "Orne 1re circ.",
       "groupe": "Socialistes et apparentés",
       "questions": [
+        {
+          "numero": "Question écrite n° 20472",
+          "date": "15 décembre 2026",
+          "rubrique": "impôts locaux",
+          "titre": "Évolution du financement du service de gestion des déchets",
+          "statut": "Question sans réponse",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE20472"
+        },
         {
           "numero": null,
           "date": null,
@@ -58824,16 +59086,8 @@
           "date": "17 février 2026",
           "rubrique": "politique sociale",
           "titre": "Cumul pension d'invalidité prime d'activité",
-          "statut": "Question sans réponse",
+          "statut": "Réponse publiée le 15 décembre 2026",
           "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE13003"
-        },
-        {
-          "numero": "Question écrite n° 12429",
-          "date": "27 janvier 2026",
-          "rubrique": "examens, concours et diplômes",
-          "titre": "Valorisation de l'engagement sportif au DNB",
-          "statut": "Réponse publiée le 17 mars 2026",
-          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE12429"
         }
       ],
       "rapports": [
@@ -58845,6 +59099,33 @@
       ],
       "propositions": [],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 37
+          },
+          "groupe": "Socialistes et apparentés",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10422 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 50
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "11 décembre 2026",
           "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
@@ -63699,7 +63980,7 @@
         "valeur": 74,
         "champ_source": "semaines_presence",
         "slug": "chantal-jourdan",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA794750": {
@@ -67312,6 +67593,46 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 37
+          },
+          "groupe": "Socialistes et apparentés",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10424 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10424",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 48
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10422 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 50
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "11 décembre 2026",
           "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
@@ -75139,7 +75460,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "annie-vidal",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA796106": {
@@ -75334,6 +75655,72 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 6
+          },
+          "groupe": "Gauche Démocrate et Républicaine",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10424 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10424",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 12
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10423 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Mathilde Panot, Mme Cyrielle Chatelain, M. Stéphane Peu et 113 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10423",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 11
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10422 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 14
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10421 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Cyrielle Chatelain, Mme Mathilde Panot, M. Stéphane Peu et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 14
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
         {
           "date": "11 décembre 2026",
           "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
@@ -78587,6 +78974,72 @@
       ],
       "votes": [
         {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 54
+          },
+          "groupe": "La France insoumise - Nouveau Front Populaire",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10424 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10424",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 70
+          },
+          "groupe": "La France insoumise - Nouveau Front Populaire"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10423 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Mathilde Panot, Mme Cyrielle Chatelain, M. Stéphane Peu et 113 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10423",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 70
+          },
+          "groupe": "La France insoumise - Nouveau Front Populaire"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10422 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 69
+          },
+          "groupe": "La France insoumise - Nouveau Front Populaire"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10421 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Cyrielle Chatelain, Mme Mathilde Panot, M. Stéphane Peu et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 70
+          },
+          "groupe": "La France insoumise - Nouveau Front Populaire"
+        },
+        {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10400 sur l'ensemble de la proposition de loi visant à faciliter le financement de la rénovation énergétique par les économies d'énergie (première lecture).",
           "type_vote": "final",
@@ -81399,7 +81852,7 @@
         "valeur": 69,
         "champ_source": "semaines_presence",
         "slug": "alma-dufour",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA774958": {
@@ -81408,6 +81861,14 @@
       "circo": "Seine-Maritime 5e circ.",
       "groupe": "Socialistes et apparentés",
       "questions": [
+        {
+          "numero": "Question écrite n° 20519",
+          "date": "15 décembre 2026",
+          "rubrique": "produits dangereux",
+          "titre": "Réduction réglementée de la teneur en nicotine des produits du tabac fumé",
+          "statut": "Question sans réponse",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE20519"
+        },
         {
           "numero": "Question écrite n° 20184",
           "date": "8 décembre 2026",
@@ -81559,14 +82020,6 @@
           "titre": "Résidus de pesticides sur les fleurs coupées importées",
           "statut": "Question sans réponse",
           "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE15519"
-        },
-        {
-          "numero": "Question au Gouvernement n° 1587",
-          "date": "27 mai 2026",
-          "rubrique": "climat",
-          "titre": "Changement climatique",
-          "statut": "Question posée en séance",
-          "url": "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QG1587"
         }
       ],
       "rapports": [
@@ -81634,6 +82087,46 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 37
+          },
+          "groupe": "Socialistes et apparentés",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10424 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10424",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 48
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10422 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 50
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "11 décembre 2026",
           "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
@@ -86777,7 +87270,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "gerard-leseul",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA841825": {
@@ -86956,6 +87449,19 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 64
+          },
+          "groupe": "Rassemblement National"
+        },
         {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10400 sur l'ensemble de la proposition de loi visant à faciliter le financement de la rénovation énergétique par les économies d'énergie (première lecture).",
@@ -92750,6 +93256,21 @@
       ],
       "votes": [
         {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 10,
+            "Non votant": 1
+          },
+          "groupe": "Horizons & Indépendants",
+          "par_delegation": true
+        },
+        {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
           "type_vote": "final",
@@ -96426,6 +96947,71 @@
       ],
       "votes": [
         {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 6
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10424 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10424",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 12
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10423 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Mathilde Panot, Mme Cyrielle Chatelain, M. Stéphane Peu et 113 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10423",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 11
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10422 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 14
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10421 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Cyrielle Chatelain, Mme Mathilde Panot, M. Stéphane Peu et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 14
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
           "date": "11 décembre 2026",
           "objet": "Scrutin public n°10420 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 59 députés.",
           "type_vote": "final",
@@ -99744,7 +100330,7 @@
         "valeur": 73,
         "champ_source": "semaines_presence",
         "slug": "jean-paul-lecoq",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA795270": {
@@ -99917,6 +100503,46 @@
       "rapports": [],
       "propositions": [],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Non votant",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": null,
+          "detail_groupe": {
+            "Pour": 10,
+            "Non votant": 1
+          },
+          "groupe": "Horizons & Indépendants"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10422 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
+          "type_vote": "final",
+          "position": "Non votant",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+          "conforme_groupe": null,
+          "detail_groupe": {
+            "Non votant": 1
+          },
+          "groupe": "Horizons & Indépendants"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10421 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par Mme Cyrielle Chatelain, Mme Mathilde Panot, M. Stéphane Peu et 115 députés.",
+          "type_vote": "final",
+          "position": "Non votant",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421",
+          "conforme_groupe": null,
+          "detail_groupe": {
+            "Non votant": 1
+          },
+          "groupe": "Horizons & Indépendants"
+        },
         {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
@@ -103831,7 +104457,7 @@
         "valeur": 76,
         "champ_source": "semaines_presence",
         "slug": "marie-agnes-poussier-winsback",
-        "date_donnees": "2026-12-13"
+        "date_donnees": "2026-12-15"
       }
     },
     "PA841837": {
@@ -104010,6 +104636,19 @@
       ],
       "propositions": [],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10425",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 64
+          },
+          "groupe": "Rassemblement National"
+        },
         {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10417 sur l'ensemble de la proposition de loi visant à renforcer la protection et l'accompagnement des dirigeants d'entreprise confrontés à la maladie (première lecture).",
@@ -108424,6 +109063,6 @@
   },
   "assiduite_statut": {
     "a_jour": true,
-    "date_donnees": "2026-12-13"
+    "date_donnees": "2026-12-15"
   }
 }
