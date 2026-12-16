@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-15T01:05:22",
+  "generated_at": "2026-12-16T02:04:50",
   "votes_politique": {
     "source": "Données ouvertes de l'Assemblée nationale (data.assemblee-nationale.fr)",
     "types": "votes finaux, motions et amendements de députés normands",
     "historique_depuis": "2024-10-08",
-    "dernier_scrutin": 10425,
+    "dernier_scrutin": 10429,
     "a_jour": true,
-    "date_donnees": "2026-12-15"
+    "date_donnees": "2026-12-16"
   },
   "note": "",
   "sources": {
@@ -210,6 +210,11 @@
       ],
       "propositions": [
         {
+          "date": "15 décembre 2026",
+          "titre": "Proposition de loi visant à adapter le régime de contrôle des accélérateurs de particules (Proposition de loi n°3646)",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3646_proposition-loi"
+        },
+        {
           "date": "14 avril 2026",
           "titre": "Proposition de loi visant à encourager les partenariats entre les collectivités territoriales et les personnes morales de droit privé en matière d'acquisition, de réalisation ou de rénovation d'équipements sportifs (Proposition de loi n°2667)",
           "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b2667_proposition-loi"
@@ -221,6 +226,58 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 24
+          },
+          "groupe": "Libertés, Indépendants, Outre-mer et Territoires"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 8
+          },
+          "groupe": "Libertés, Indépendants, Outre-mer et Territoires"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 8
+          },
+          "groupe": "Libertés, Indépendants, Outre-mer et Territoires"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 14
+          },
+          "groupe": "Libertés, Indépendants, Outre-mer et Territoires"
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -5432,6 +5489,48 @@
       ],
       "votes": [
         {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 53,
+            "Abstention": 2
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 9,
+            "Abstention": 3
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 28
+          },
+          "groupe": "Socialistes et apparentés",
+          "par_delegation": true
+        },
+        {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10424 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
           "type_vote": "final",
@@ -9302,7 +9401,7 @@
         "valeur": 74,
         "champ_source": "semaines_presence",
         "slug": "arthur-delaporte",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA793398": {
@@ -9370,6 +9469,11 @@
       ],
       "rapports": [
         {
+          "date": "15 octobre 2026",
+          "titre": "Avis n°3340",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion-cedu/l17b3340-tiii_rapport-avis"
+        },
+        {
           "date": "1 avril 2026",
           "titre": "Rapport sur la proposition de loi de M. Jérémie Patrier-Leitus et plusieurs de ses collègues portant création d’une carte famille ouverte dès le deuxième enfant (2495) (Rapport n°2612)",
           "url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion-soc/l17b2612_rapport-fond"
@@ -9408,6 +9512,34 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 31,
+            "Non votant": 1
+          },
+          "groupe": "Horizons & Indépendants"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 16,
+            "Non votant": 1
+          },
+          "groupe": "Horizons & Indépendants"
+        },
         {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10395 sur l'ensemble de la proposition de loi visant à conforter la filière cinématographique en France (première lecture).",
@@ -13231,7 +13363,7 @@
         "valeur": 71,
         "champ_source": "semaines_presence",
         "slug": "jeremie-patrier-leitus",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA719024": {
@@ -13466,6 +13598,34 @@
         }
       ],
       "votes": [
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 22
+          },
+          "groupe": "Les Démocrates",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 24
+          },
+          "groupe": "Les Démocrates",
+          "par_delegation": true
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -17428,7 +17588,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "christophe-blanchet",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA719032": {
@@ -17653,6 +17813,21 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 31,
+            "Non votant": 1
+          },
+          "groupe": "Horizons & Indépendants",
+          "par_delegation": true
+        },
         {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10384 sur l'article unique du projet de loi autorisant la ratification de l'accord de passation conjointe de marché en vue de l'acquisition d'une plateforme centrale commune pour le mécanisme d'ajustement carbone aux frontières (première lecture).",
@@ -21199,7 +21374,7 @@
         "valeur": 64,
         "champ_source": "semaines_presence",
         "slug": "bertrand-bouyx",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA717161": {
@@ -21211,6 +21386,50 @@
       "rapports": [],
       "propositions": [],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 79,
+            "Abstention": 2,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 39,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 39,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République",
+          "par_delegation": true
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -23055,6 +23274,60 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 98
+          },
+          "groupe": "Rassemblement National"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 54
+          },
+          "groupe": "Rassemblement National"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 60
+          },
+          "groupe": "Rassemblement National",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 58
+          },
+          "groupe": "Rassemblement National",
+          "par_delegation": true
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -29507,7 +29780,7 @@
         "valeur": 72,
         "champ_source": "semaines_presence",
         "slug": "christine-loir",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA793608": {
@@ -29686,6 +29959,32 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 98
+          },
+          "groupe": "Rassemblement National"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 54
+          },
+          "groupe": "Rassemblement National"
+        },
         {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
@@ -33594,7 +33893,7 @@
         "valeur": 64,
         "champ_source": "semaines_presence",
         "slug": "katiana-levavasseur",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA793616": {
@@ -33756,6 +34055,60 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 98
+          },
+          "groupe": "Rassemblement National"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 54
+          },
+          "groupe": "Rassemblement National"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 60
+          },
+          "groupe": "Rassemblement National",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 58
+          },
+          "groupe": "Rassemblement National",
+          "par_delegation": true
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -38272,7 +38625,7 @@
         "valeur": 75,
         "champ_source": "semaines_presence",
         "slug": "kevin-mauvieux",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA793624": {
@@ -38477,6 +38830,19 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": null,
+          "detail_groupe": {
+            "Contre": 4
+          },
+          "groupe": "Non inscrit"
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10424 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Boris Vallaud et 60 députés.",
@@ -41578,7 +41944,7 @@
         "valeur": 76,
         "champ_source": "semaines_presence",
         "slug": "philippe-brun",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA793632": {
@@ -41751,6 +42117,32 @@
       "rapports": [],
       "propositions": [],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 98
+          },
+          "groupe": "Rassemblement National"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 54
+          },
+          "groupe": "Rassemblement National"
+        },
         {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
@@ -46013,7 +46405,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "timothee-houssin",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA266797": {
@@ -46263,6 +46655,48 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 42
+          },
+          "groupe": "Droite Républicaine",
+          "par_delegation": true
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 25
+          },
+          "groupe": "Droite Républicaine",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 16
+          },
+          "groupe": "Droite Républicaine",
+          "par_delegation": true
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -49237,7 +49671,7 @@
         "valeur": 69,
         "champ_source": "semaines_presence",
         "slug": "philippe-gosselin",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA720190": {
@@ -49447,6 +49881,35 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 79,
+            "Abstention": 2,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 41,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République"
+        },
         {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
@@ -52231,7 +52694,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "bertrand-sorre",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA607395": {
@@ -52436,6 +52899,50 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Abstention",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": false,
+          "detail_groupe": {
+            "Pour": 79,
+            "Abstention": 2,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 41,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 39,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République",
+          "par_delegation": true
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -55557,7 +56064,7 @@
         "valeur": 69,
         "champ_source": "semaines_presence",
         "slug": "stephane-travert",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA794270": {
@@ -55777,6 +56284,47 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 53,
+            "Abstention": 2
+          },
+          "groupe": "Socialistes et apparentés",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 38
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 28
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -58920,7 +59468,7 @@
         "valeur": 67,
         "champ_source": "semaines_presence",
         "slug": "anna-pic",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA643192": {
@@ -59099,6 +59647,34 @@
       ],
       "propositions": [],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 53,
+            "Abstention": 2
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 28
+          },
+          "groupe": "Socialistes et apparentés",
+          "par_delegation": true
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -63980,7 +64556,7 @@
         "valeur": 74,
         "champ_source": "semaines_presence",
         "slug": "chantal-jourdan",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA794750": {
@@ -64170,6 +64746,46 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 42
+          },
+          "groupe": "Droite Républicaine",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 16
+          },
+          "groupe": "Droite Républicaine"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 24
+          },
+          "groupe": "Droite Républicaine"
+        },
         {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10382 sur l'ensemble du projet de loi relatif à la protection des enfants (texte de la commission mixte paritaire).",
@@ -66273,6 +66889,32 @@
       ],
       "votes": [
         {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 42
+          },
+          "groupe": "Droite Républicaine"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 25
+          },
+          "groupe": "Droite Républicaine"
+        },
+        {
           "date": "10 décembre 2026",
           "objet": "Scrutin public n°10400 sur l'ensemble de la proposition de loi visant à faciliter le financement de la rénovation énergétique par les économies d'énergie (première lecture).",
           "type_vote": "final",
@@ -67593,6 +68235,20 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 53,
+            "Abstention": 2
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -71423,6 +72079,63 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 79,
+            "Abstention": 2,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 41,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 39,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 39,
+            "Non votant": 1
+          },
+          "groupe": "Ensemble pour la République"
+        },
         {
           "date": "9 décembre 2026",
           "objet": "Scrutin public n°10383 sur l'ensemble de la proposition de loi visant à mettre fin au devoir conjugal (texte de la commission mixte paritaire).",
@@ -75460,7 +76173,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "annie-vidal",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA796106": {
@@ -75655,6 +76368,47 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 13
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Abstention",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Abstention": 4
+          },
+          "groupe": "Gauche Démocrate et Républicaine",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 6
+          },
+          "groupe": "Gauche Démocrate et Républicaine",
+          "par_delegation": true
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -78974,6 +79728,35 @@
       ],
       "votes": [
         {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 63
+          },
+          "groupe": "La France insoumise - Nouveau Front Populaire",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Abstention",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 2,
+            "Abstention": 52
+          },
+          "groupe": "La France insoumise - Nouveau Front Populaire",
+          "par_delegation": true
+        },
+        {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
           "type_vote": "final",
@@ -81852,7 +82635,7 @@
         "valeur": 69,
         "champ_source": "semaines_presence",
         "slug": "alma-dufour",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA774958": {
@@ -82087,6 +82870,20 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 53,
+            "Abstention": 2
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -87270,7 +88067,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "gerard-leseul",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA841825": {
@@ -87449,6 +88246,58 @@
         }
       ],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 98
+          },
+          "groupe": "Rassemblement National"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 54
+          },
+          "groupe": "Rassemblement National"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 60
+          },
+          "groupe": "Rassemblement National"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 58
+          },
+          "groupe": "Rassemblement National"
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -93256,6 +94105,34 @@
       ],
       "votes": [
         {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 31,
+            "Non votant": 1
+          },
+          "groupe": "Horizons & Indépendants"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 17
+          },
+          "groupe": "Horizons & Indépendants",
+          "par_delegation": true
+        },
+        {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
           "type_vote": "final",
@@ -96947,6 +97824,46 @@
       ],
       "votes": [
         {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Contre",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Contre": 13
+          },
+          "groupe": "Gauche Démocrate et Républicaine",
+          "par_delegation": true
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Abstention",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Abstention": 4
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 6
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
           "type_vote": "final",
@@ -100316,21 +101233,21 @@
       ],
       "interventions": [
         {
-          "date": "jeudi 10 décembre 2026",
-          "titre": "2ème séance : Diverses propositions de loi dans le cadre de la journée réservée du groupe DEM (suite)",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19858536?timeCode=9885.9&depute=PA335612"
+          "date": "lundi 14 décembre 2026",
+          "titre": "1ère séance : Motions de censure sur le PLFSS 2027 ; Projet de loi de finances pour 2027 (nouvelle lecture)",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19871393?timeCode=3548.19&depute=PA335612"
         },
         {
           "date": "jeudi 10 décembre 2026",
           "titre": "2ème séance : Diverses propositions de loi dans le cadre de la journée réservée du groupe DEM (suite)",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19858536?timeCode=4759.11&depute=PA335612"
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19858536?timeCode=9885.9&depute=PA335612"
         }
       ],
       "assiduite": {
         "valeur": 73,
         "champ_source": "semaines_presence",
         "slug": "jean-paul-lecoq",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA795270": {
@@ -100503,6 +101420,61 @@
       "rapports": [],
       "propositions": [],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Non votant",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": null,
+          "detail_groupe": {
+            "Pour": 31,
+            "Non votant": 1
+          },
+          "groupe": "Horizons & Indépendants"
+        },
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Non votant",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10428",
+          "conforme_groupe": null,
+          "detail_groupe": {
+            "Contre": 16,
+            "Non votant": 1
+          },
+          "groupe": "Horizons & Indépendants"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10427 sur l'ensemble du projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10427",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 17
+          },
+          "groupe": "Horizons & Indépendants"
+        },
+        {
+          "date": "14 décembre 2026",
+          "objet": "Scrutin public n°10426 sur l'ensemble de la proposition de loi visant à moderniser et à rééquilibrer le fonctionnement du titre-restaurant (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Non votant",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10426",
+          "conforme_groupe": null,
+          "detail_groupe": {
+            "Pour": 16,
+            "Non votant": 1
+          },
+          "groupe": "Horizons & Indépendants"
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -104457,7 +105429,7 @@
         "valeur": 76,
         "champ_source": "semaines_presence",
         "slug": "marie-agnes-poussier-winsback",
-        "date_donnees": "2026-12-15"
+        "date_donnees": "2026-12-16"
       }
     },
     "PA841837": {
@@ -104636,6 +105608,19 @@
       ],
       "propositions": [],
       "votes": [
+        {
+          "date": "15 décembre 2026",
+          "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Adopté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10429",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 98
+          },
+          "groupe": "Rassemblement National"
+        },
         {
           "date": "14 décembre 2026",
           "objet": "Scrutin public n°10425 sur l'ensemble de la proposition de loi visant à garantir l'information et la protection effective des victimes de violences sexistes et sexuelles lors de la libération de leur agresseur (texte de la commission mixte paritaire).",
@@ -109063,6 +110048,6 @@
   },
   "assiduite_statut": {
     "a_jour": true,
-    "date_donnees": "2026-12-15"
+    "date_donnees": "2026-12-16"
   }
 }
