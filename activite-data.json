@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-16T02:04:50",
+  "generated_at": "2026-12-16T16:54:26",
   "votes_politique": {
     "source": "Données ouvertes de l'Assemblée nationale (data.assemblee-nationale.fr)",
     "types": "votes finaux, motions et amendements de députés normands",
     "historique_depuis": "2024-10-08",
-    "dernier_scrutin": 10429,
+    "dernier_scrutin": 10460,
     "a_jour": true,
     "date_donnees": "2026-12-16"
   },
@@ -5489,6 +5489,19 @@
       ],
       "votes": [
         {
+          "date": "16 décembre 2026",
+          "objet": "Scrutin public n°10460 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Stéphane Peu, Mme Mathilde Panot, Mme Cyrielle Chatelain et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10460",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 22
+          },
+          "groupe": "Socialistes et apparentés"
+        },
+        {
           "date": "15 décembre 2026",
           "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
           "type_vote": "final",
@@ -9387,14 +9400,14 @@
       ],
       "interventions": [
         {
-          "date": "mardi 8 décembre 2026",
-          "titre": "2ème séance : Questions au Gouvernement ; Projet de loi de financement de la sécurité sociale pour 2027(nouvelle lecture)",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19838085?timeCode=1368.12&depute=PA793394"
+          "date": "mardi 15 décembre 2026",
+          "titre": "Commission des affaires culturelles : Créer une amende de responsabilisation scolaire ; Autonomie des collèges et des lycées",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19876550?timeCode=11138.43&depute=PA793394"
         },
         {
-          "date": "mardi 8 décembre 2026",
-          "titre": "1ère séance : Questions orales sans débat",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19835825?timeCode=1468.51&depute=PA793394"
+          "date": "mardi 15 décembre 2026",
+          "titre": "Commission des affaires culturelles : Créer une amende de responsabilisation scolaire ; Autonomie des collèges et des lycées",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19876550?timeCode=1945.53&depute=PA793394"
         }
       ],
       "assiduite": {
@@ -13349,14 +13362,14 @@
       ],
       "interventions": [
         {
+          "date": "mardi 15 décembre 2026",
+          "titre": "1ère séance : Questions au Gouvernement ; Renforcement de l'attractivité de l'épargne salariale ; Relance et décentralisation du logement",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19875452?timeCode=1476.5&depute=PA793398"
+        },
+        {
           "date": "jeudi 10 décembre 2026",
           "titre": "1ère séance : Diverses propositions de loi dans le cadre de la journée réservée du groupe DEM",
           "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19855057?timeCode=4772.56&depute=PA793398"
-        },
-        {
-          "date": "mercredi 2 décembre 2026",
-          "titre": "Commission des affaires culturelles : Filière cinématographique en France ; Information sur les travaux de l’Assemblée parlementaire franco-allemande (APFA) ; apprentissage de la langue du partenaire",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19797986?timeCode=2486.41&depute=PA793398"
         }
       ],
       "assiduite": {
@@ -38831,6 +38844,19 @@
       ],
       "votes": [
         {
+          "date": "16 décembre 2026",
+          "objet": "Scrutin public n°10460 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Stéphane Peu, Mme Mathilde Panot, Mme Cyrielle Chatelain et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10460",
+          "conforme_groupe": null,
+          "detail_groupe": {
+            "Pour": 1
+          },
+          "groupe": "Non inscrit"
+        },
+        {
           "date": "15 décembre 2026",
           "objet": "Scrutin public n°10428 sur la motion de rejet préalable, déposée par Mme Mathilde Panot, de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
           "type_vote": "final",
@@ -56050,14 +56076,14 @@
       ],
       "interventions": [
         {
-          "date": "mardi 8 décembre 2026",
-          "titre": "Commission des affaires économiques : Relance et décentralisation du logement (nouvelle lecture) (suite)",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19841291?timeCode=3622.16&depute=PA607395"
+          "date": "mardi 15 décembre 2026",
+          "titre": "1ère séance : Questions au Gouvernement ; Renforcement de l'attractivité de l'épargne salariale ; Relance et décentralisation du logement",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19875452?timeCode=13134.66&depute=PA607395"
         },
         {
           "date": "mardi 8 décembre 2026",
           "titre": "Commission des affaires économiques : Relance et décentralisation du logement (nouvelle lecture) (suite)",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19841291?timeCode=655.87&depute=PA607395"
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19841291?timeCode=3622.16&depute=PA607395"
         }
       ],
       "assiduite": {
@@ -56284,6 +56310,19 @@
         }
       ],
       "votes": [
+        {
+          "date": "16 décembre 2026",
+          "objet": "Scrutin public n°10460 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Stéphane Peu, Mme Mathilde Panot, Mme Cyrielle Chatelain et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10460",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 22
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "15 décembre 2026",
           "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
@@ -59647,6 +59686,19 @@
       ],
       "propositions": [],
       "votes": [
+        {
+          "date": "16 décembre 2026",
+          "objet": "Scrutin public n°10460 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Stéphane Peu, Mme Mathilde Panot, Mme Cyrielle Chatelain et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10460",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 22
+          },
+          "groupe": "Socialistes et apparentés"
+        },
         {
           "date": "15 décembre 2026",
           "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
@@ -76369,6 +76421,19 @@
       ],
       "votes": [
         {
+          "date": "16 décembre 2026",
+          "objet": "Scrutin public n°10460 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Stéphane Peu, Mme Mathilde Panot, Mme Cyrielle Chatelain et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10460",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 14
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
+        {
           "date": "15 décembre 2026",
           "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
           "type_vote": "final",
@@ -79727,6 +79792,19 @@
         }
       ],
       "votes": [
+        {
+          "date": "16 décembre 2026",
+          "objet": "Scrutin public n°10460 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Stéphane Peu, Mme Mathilde Panot, Mme Cyrielle Chatelain et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10460",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 70
+          },
+          "groupe": "La France insoumise - Nouveau Front Populaire"
+        },
         {
           "date": "15 décembre 2026",
           "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
@@ -97614,14 +97692,14 @@
       ],
       "interventions": [
         {
-          "date": "mercredi 9 décembre 2026",
-          "titre": "1ère séance : Questions au Gouvernement ; Examen de diverses propositions de loi",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19857212?timeCode=6728.13&depute=PA267780"
+          "date": "mardi 15 décembre 2026",
+          "titre": "Commission des lois : Simplifier le régime des nullités en procédure pénale",
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19879441?timeCode=2610.9&depute=PA267780"
         },
         {
           "date": "mercredi 9 décembre 2026",
           "titre": "1ère séance : Questions au Gouvernement ; Examen de diverses propositions de loi",
-          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19843492?timeCode=7570.13&depute=PA267780"
+          "url": "https://www.assemblee-nationale.fr/dyn/videos/CRVANR5L17S2026IDV19857212?timeCode=6728.13&depute=PA267780"
         }
       ],
       "assiduite": null
@@ -97823,6 +97901,19 @@
         }
       ],
       "votes": [
+        {
+          "date": "16 décembre 2026",
+          "objet": "Scrutin public n°10460 sur la motion de censure déposée en application de l'article 49, alinéa 3, de la Constitution par M. Stéphane Peu, Mme Mathilde Panot, Mme Cyrielle Chatelain et 115 députés.",
+          "type_vote": "final",
+          "position": "Pour",
+          "resultat": "Rejeté",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10460",
+          "conforme_groupe": true,
+          "detail_groupe": {
+            "Pour": 14
+          },
+          "groupe": "Gauche Démocrate et Républicaine"
+        },
         {
           "date": "15 décembre 2026",
           "objet": "Scrutin public n°10429 sur l'ensemble de la proposition de loi visant au renforcement de l'attractivité de l'épargne salariale et à la mise en œuvre d'une procédure de déblocage exceptionnelle (texte de la commission mixte paritaire).",
