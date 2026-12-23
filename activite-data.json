@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-22T13:44:16",
+  "generated_at": "2026-12-23T13:25:23",
   "votes_politique": {
     "source": "Données ouvertes de l'Assemblée nationale (data.assemblee-nationale.fr)",
     "types": "votes finaux, motions et amendements de députés normands",
     "historique_depuis": "2024-10-08",
     "dernier_scrutin": 10506,
     "a_jour": true,
-    "date_donnees": "2026-12-22"
+    "date_donnees": "2026-12-23"
   },
   "note": "",
   "sources": {
@@ -9479,7 +9479,7 @@
         "valeur": 74,
         "champ_source": "semaines_presence",
         "slug": "arthur-delaporte",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA793398": {
@@ -13455,7 +13455,7 @@
         "valeur": 71,
         "champ_source": "semaines_presence",
         "slug": "jeremie-patrier-leitus",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA719024": {
@@ -17720,7 +17720,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "christophe-blanchet",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA719032": {
@@ -21519,7 +21519,7 @@
         "valeur": 64,
         "champ_source": "semaines_presence",
         "slug": "bertrand-bouyx",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA717161": {
@@ -29952,7 +29952,7 @@
         "valeur": 72,
         "champ_source": "semaines_presence",
         "slug": "christine-loir",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA793608": {
@@ -34078,7 +34078,7 @@
         "valeur": 64,
         "champ_source": "semaines_presence",
         "slug": "katiana-levavasseur",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA793616": {
@@ -38823,7 +38823,7 @@
         "valeur": 75,
         "champ_source": "semaines_presence",
         "slug": "kevin-mauvieux",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA793624": {
@@ -42233,7 +42233,7 @@
         "valeur": 76,
         "champ_source": "semaines_presence",
         "slug": "philippe-brun",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA793632": {
@@ -46708,7 +46708,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "timothee-houssin",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA266797": {
@@ -49988,7 +49988,7 @@
         "valeur": 69,
         "champ_source": "semaines_presence",
         "slug": "philippe-gosselin",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA720190": {
@@ -53025,7 +53025,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "bertrand-sorre",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA607395": {
@@ -56409,7 +56409,7 @@
         "valeur": 69,
         "champ_source": "semaines_presence",
         "slug": "stephane-travert",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA794270": {
@@ -59878,7 +59878,7 @@
         "valeur": 67,
         "champ_source": "semaines_presence",
         "slug": "anna-pic",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA643192": {
@@ -65044,7 +65044,7 @@
         "valeur": 74,
         "champ_source": "semaines_presence",
         "slug": "chantal-jourdan",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA794750": {
@@ -76764,7 +76764,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "annie-vidal",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA796106": {
@@ -76942,6 +76942,11 @@
         }
       ],
       "propositions": [
+        {
+          "date": "22 décembre 2026",
+          "titre": "Proposition de loi visant à adapter le code du travail aux conséquences du dérèglement climatique en prévenant les risques liés à l’exposition des travailleurs à la chaleur (Proposition de loi n°3679)",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b3679_proposition-loi"
+        },
         {
           "date": "11 septembre 2025",
           "titre": "Proposition de résolution visant à réunir le Parlement en Haute Cour, en vue d’engager la procédure de destitution à l’encontre du Président de la République, prévue à l’article 68 de la Constitution et à la loi organique n° 2014-1392 du 24 novembre 2014 portant application de l’article 68 de la Constitution (Proposition de résolution n°1780)",
@@ -83434,7 +83439,7 @@
         "valeur": 69,
         "champ_source": "semaines_presence",
         "slug": "alma-dufour",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA774958": {
@@ -88932,7 +88937,7 @@
         "valeur": 70,
         "champ_source": "semaines_presence",
         "slug": "gerard-leseul",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA841825": {
@@ -102251,7 +102256,7 @@
         "valeur": 73,
         "champ_source": "semaines_presence",
         "slug": "jean-paul-lecoq",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA795270": {
@@ -106446,7 +106451,7 @@
         "valeur": 76,
         "champ_source": "semaines_presence",
         "slug": "marie-agnes-poussier-winsback",
-        "date_donnees": "2026-12-22"
+        "date_donnees": "2026-12-23"
       }
     },
     "PA841837": {
@@ -111078,6 +111083,6 @@
   },
   "assiduite_statut": {
     "a_jour": true,
-    "date_donnees": "2026-12-22"
+    "date_donnees": "2026-12-23"
   }
 }
